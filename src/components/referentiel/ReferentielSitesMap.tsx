@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react'
 import * as maplibregl from 'maplibre-gl'
+import maplibreglWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import type { FeatureCollection, Point } from 'geojson'
 import type { SiteGeoJsonFeature } from '@/types/referentiel'
+
+maplibregl.setWorkerUrl(maplibreglWorkerUrl)
 
 const ANTANANARIVO: [number, number] = [47.5361, -18.9137]
 const MADAGASCAR_BOUNDS = new maplibregl.LngLatBounds(
