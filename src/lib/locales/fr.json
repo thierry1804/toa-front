@@ -2325,7 +2325,7 @@
           "evaluationStatus": "Statut d'évaluation"
         },
         "reevaluation": {
-          "title": "Réévaluation des risques",
+          "title": "Les dangers sont-ils maîtrisés ?",
           "saving": "Enregistrement…"
         },
         "progress": {
