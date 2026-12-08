@@ -4,6 +4,7 @@ import type { SectionPlanifieeItem } from '@/types'
 import type { RisqueRow } from '@/types/planPrevention'
 import type { CategorieRisque } from '@/types/referentiel'
 import RisqueMultiSelect from './RisqueMultiSelect'
+import { getNiveauTone } from '@/utils/riskTone'
 
 interface AnalyseRisquesProps {
   sections: SectionPlanifieeItem[]
@@ -17,12 +18,6 @@ const SCALE_OPTIONS = [1, 2, 3, 4, 5]
 
 function getNiveau(gravite: number, probabilite: number): number {
   return gravite * probabilite
-}
-
-function getNiveauTone(niveau: number): string {
-  if (niveau >= 15) return 'bg-red-100 text-red-800 border-red-200'
-  if (niveau >= 8) return 'bg-orange-100 text-orange-800 border-orange-200'
-  return 'bg-green-100 text-green-800 border-green-200'
 }
 
 function defaultRow(tacheId: string, localId: string): RisqueRow {
@@ -188,7 +183,7 @@ export default function AnalyseRisquesPlanning({
                               />
                             </div>
 
-                            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                            <div className="grid grid-cols-3 gap-3">
                               <ScaleSelect
                                 label="Gravité (G)"
                                 value={row.gravite}
@@ -211,27 +206,6 @@ export default function AnalyseRisquesPlanning({
                                   {niveau}
                                 </div>
                               </div>
-                              <label className="block min-w-0">
-                                <span className="mb-1 block text-xs font-medium text-gray-600">
-                                  Risque résiduel
-                                </span>
-                                <input
-                                  type="number"
-                                  min={0}
-                                  max={niveau}
-                                  value={row.risqueResiduel ?? ''}
-                                  onChange={(e) => {
-                                    const val =
-                                      e.target.value === ''
-                                        ? null
-                                        : Math.min(Number(e.target.value), niveau)
-                                    handleChange(row.localId, 'risqueResiduel', val)
-                                  }}
-                                  disabled={disabled}
-                                  placeholder="—"
-                                  className="w-full rounded-md border border-gray-300 px-2.5 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50 disabled:text-gray-600"
-                                />
-                              </label>
                             </div>
 
                             <label className="block min-w-0">
@@ -247,6 +221,32 @@ export default function AnalyseRisquesPlanning({
                                 rows={3}
                                 placeholder="Mesures préventives…"
                                 className="w-full resize-y rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-50 disabled:text-gray-600"
+                              />
+                            </label>
+
+                            <label className="block w-32">
+                              <span className="mb-1 block text-xs font-medium text-gray-600">
+                                Risque résiduel
+                              </span>
+                              <input
+                                type="number"
+                                min={0}
+                                max={niveau}
+                                value={row.risqueResiduel ?? ''}
+                                onChange={(e) => {
+                                  const val =
+                                    e.target.value === ''
+                                      ? null
+                                      : Math.min(Number(e.target.value), niveau)
+                                  handleChange(row.localId, 'risqueResiduel', val)
+                                }}
+                                disabled={disabled}
+                                placeholder="—"
+                                className={`w-full rounded-md border px-2.5 py-2 text-center text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                                  row.risqueResiduel == null
+                                    ? 'border-gray-300 disabled:bg-gray-50 disabled:text-gray-600'
+                                    : getNiveauTone(row.risqueResiduel)
+                                }`}
                               />
                             </label>
                           </div>

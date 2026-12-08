@@ -17,6 +17,7 @@ import type { Intervention } from "@/types/intervention";
 import ReferentielSitesMap from "@/components/referentiel/ReferentielSitesMap";
 import { useDashboardMap } from "@/features/dashboard/hooks/useDashboardMap";
 import { useDashboardKpis } from "@/features/dashboard/hooks/useDashboardKpis";
+import { canSeeSitesMap } from "@/features/dashboard/canSeeSitesMap";
 import { usePermitsTravail } from "@/features/permitTravail/hooks/usePermitTravail";
 import { usePermitTravailLabels } from "@/features/permitTravail/usePermitTravailLabels";
 import { usePlanPreventionCollection } from "@/features/planPrevention/hooks/usePlanPrevention";
@@ -71,14 +72,13 @@ function OverviewDashboardPage() {
   const { typeLabel } = usePermitTravailLabels();
 
   const isSuperAdmin = roles.includes("ROLE_SUPER_ADMIN");
-  const isAdmin =
-    isSuperAdmin || roles.includes("ROLE_ADMIN");
+  const showMap = canSeeSitesMap(roles);
 
   const [filterProvider, setFilterProvider] = useState("");
   const [filterProcess, setFilterProcess] = useState("");
 
   const { filteredGeoJson, prestataires, processTypes, isLoading: mapLoading } =
-    useDashboardMap(filterProvider, filterProcess, { enabled: isAdmin });
+    useDashboardMap(filterProvider, filterProcess, { enabled: showMap });
 
   const { data: kpis } = useDashboardKpis(undefined, { enabled: isSuperAdmin });
 
@@ -248,7 +248,7 @@ function OverviewDashboardPage() {
         description={t("dashboard.description")}
       />
 
-      {isAdmin && (
+      {showMap && (
         <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
           <div className="flex flex-col gap-3 border-b border-gray-200 bg-gray-50 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
             <div className="flex min-w-0 items-center gap-2">

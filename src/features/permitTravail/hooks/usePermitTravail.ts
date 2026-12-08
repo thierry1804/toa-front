@@ -373,6 +373,10 @@ export function usePermitTravail() {
     onError: (error) => { if (isOfflineQueued(error)) return
       const detail =
         (error as { response?: { data?: { detail?: string } } })?.response?.data?.detail ?? ''
+      if (detail.includes('groupe_complet')) {
+        addToast({ message: t('permitTravail.toast.permisAssocieExistant'), type: 'error' })
+        return
+      }
       if (detail.includes('general_required_first')) {
         addToast({
           message: 'Le permis Général doit être demandé en premier pour ce site.',
@@ -471,7 +475,9 @@ export function usePermitTravail() {
       addToast({
         message: detail.includes('documents_non_consultes')
           ? t('permitTravail.toast.documentsNonConsultes')
-          : 'Erreur lors de la validation du permis',
+          : detail.includes('permis_associe_requis')
+            ? t('permitTravail.toast.permisAssocieRequis')
+            : 'Erreur lors de la validation du permis',
         type: 'error',
       })
     },
@@ -608,10 +614,6 @@ export function usePermitTravail() {
       if (detail.includes('general_requis')) {
         addToast({ message: 'Un permis Général est obligatoire avant ce permis', type: 'error' })
         throw Object.assign(new Error('general_requis'), { detail })
-      }
-      if (detail.includes('2 permis requis') || detail.includes('deux_permis_requis')) {
-        addToast({ message: '2 permis requis pour un nouveau site', type: 'error' })
-        throw Object.assign(new Error('deux_permis_requis'), { detail })
       }
       addToast({ message: 'Erreur lors de la soumission du permis', type: 'error' })
       throw err

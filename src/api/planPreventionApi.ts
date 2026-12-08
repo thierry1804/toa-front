@@ -1,4 +1,5 @@
 import api from '@/lib/axios'
+import { getCollection } from '@/lib/getCollection'
 import { openBlobInNewTab, triggerBlobDownload } from '@/lib/downloadBlob'
 import { downloadCachedPdf } from '@/lib/downloadPdf'
 import { withNewestFirst } from '@/lib/listOrder'
@@ -18,17 +19,14 @@ import type {
   PlanPreventionPdfStatus,
   GeneratePdfResult,
   PlansBySiteResponse,
+  ModopImportResult,
 } from '@/types/planPrevention'
 
 export const planPreventionApi = {
   list: (params?: Record<string, string | string[]>) =>
     withSnapshotFallback(
       () =>
-        api
-          .get<HydraCollection<PlanPrevention>>('/api/plans-prevention', {
-            params: withNewestFirst(params),
-          })
-          .then((r) => r.data),
+        getCollection<PlanPrevention>('/api/plans-prevention', withNewestFirst(params)),
       () => snapshotList<PlanPrevention>('plansPrevention', params),
     ),
 
@@ -183,6 +181,26 @@ export const planPreventionApi = {
         return asHydra(sorted) as HydraCollection<ActivityPlanning>
       },
     ),
+
+  downloadModopAnalyse: async (planId: string, format: 'xlsx' | 'pdf', reference: string): Promise<void> => {
+    const r = await api.get(`/api/plans-prevention/${planId}/modop-analyse.${format}`, { responseType: 'blob' })
+    triggerBlobDownload(r.data as Blob, `MODOP_${reference}.${format}`)
+  },
+
+  downloadModopTemplate: async (): Promise<void> => {
+    const r = await api.get('/api/modop/modele.xlsx', { responseType: 'blob' })
+    triggerBlobDownload(r.data as Blob, 'modele_mode_operatoire.xlsx')
+  },
+
+  importModop: (file: File) => {
+    const formData = new FormData()
+    formData.append('file', file)
+    return api
+      .post<ModopImportResult>('/api/modop/import', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+      .then((r) => r.data)
+  },
 
   getDocumentBlob: (planId: string, documentId: string): Promise<Blob> => {
     const url = `/api/plans-prevention/${planId}/documents/${documentId}/download`

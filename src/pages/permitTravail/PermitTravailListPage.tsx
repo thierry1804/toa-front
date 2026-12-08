@@ -518,7 +518,7 @@ function PermitTravailListPage() {
           title={t('permitTravail.list.deleteModal.title', { reference: selectedForDelete.reference })}
         >
           <p className="text-sm text-gray-600">
-            {selectedForDelete.groupeId
+            {selectedForDelete.groupeId && selectedForDelete.processus === 'NOUVEAU_SITE' && selectedForDelete.typePermis === 'GENERAL'
               ? t('permitTravail.list.deleteModal.groupMessage')
               : t('permitTravail.list.deleteModal.message')}
           </p>

@@ -98,7 +98,7 @@ export default function PermitTravailDetailPage() {
   }
 
   const { soumission: docTypes, cloture: clotureDocTypes } = resolveDocumentRequirements(permit, requis)
-  const companionPermit = permit.permitsGroupe?.[0]
+  const permisAssocies = permit.permitsGroupe ?? []
   const latestDecision = permit.decisionsHse?.at(-1)
   const canCorrigerEtResoumettre =
     permit.statut === 'BROUILLON' &&
@@ -334,22 +334,20 @@ export default function PermitTravailDetailPage() {
         </div>
       </CollapsibleSection>
 
-      {/* Groupe (NOUVEAU_SITE) */}
-      {companionPermit && (
-        <CollapsibleSection title="Permis associé (Nouveau site)">
-<div>
-            <div className="flex items-center gap-4">
-              <span className="font-mono text-sm font-semibold text-blue-700">{companionPermit.reference}</span>
-              <span className="text-sm text-gray-600">{TYPE_PERMIT_LABELS[companionPermit.typePermis]}</span>
-              <StatutPermitBadge statut={companionPermit.statut} />
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => navigate(`/permits-travail/${companionPermit.id}`)}
-              >
-                Voir
-              </Button>
-            </div>
+      {/* Permis associés (Général, Hauteur, Électrique) */}
+      {permisAssocies.length > 0 && (
+        <CollapsibleSection title="Permis associés">
+          <div className="space-y-3">
+            {permisAssocies.map((associe) => (
+              <div key={associe.id} className="flex flex-wrap items-center gap-4">
+                <span className="font-mono text-sm font-semibold text-blue-700">{associe.reference}</span>
+                <span className="text-sm text-gray-600">{TYPE_PERMIT_LABELS[associe.typePermis]}</span>
+                <StatutPermitBadge statut={associe.statut} />
+                <Button size="sm" variant="outline" onClick={() => navigate(`/permits-travail/${associe.id}`)}>
+                  Voir
+                </Button>
+              </div>
+            ))}
           </div>
         </CollapsibleSection>
       )}

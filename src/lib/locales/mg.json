@@ -1986,6 +1986,8 @@
       "RENOUVELLEMENT": "Fanavaozana"
     },
     "toast": {
+      "permisAssocieExistant": "Efa misy permis io karazany io mifandray amin'ity permis Général ity.",
+      "permisAssocieRequis": "Tsy azo ekena : tsy maintsy alefa aloha ny permis Hauteur na Électrique mifandray aminy.",
       "documentsNonConsultes": "Sokafy daholo ny rakitra alohan'ny hankatoavana ny permis."
     },
     "list": {
@@ -2024,7 +2026,7 @@
       "deleteModal": {
         "title": "Hamafa ny permis {{reference}}",
         "message": "Ho voafafa tanteraka ity drafitra ity.",
-        "groupMessage": "Anisan’ny vondrona Toerana vaovao ity drafitra ity. Ho voafafa miaraka ny permis Ankapobeny sy ny permis Herinaratra na Haavony.",
+        "groupMessage": "Raha fafana ity permis Général ity dia ho voafafa koa ny permis Hauteur sy Électrique mbola volavola. Tsy azo averina izany.",
         "confirm": "Hamafa",
         "success": "Voafafa soa aman-tsara ny permis.",
         "forbidden": "Ny drafitrao ihany no azonao fafana.",
@@ -2179,9 +2181,9 @@
         "csvHeader": "Daty,Ora,Hetsika,Nataon'i,Antsipiriany"
       },
       "engagementSection": {
-        "niveauRouge": "Mena",
-        "niveauJaune": "Mavo",
-        "niveauVert": "Maitso",
+        "niveauRouge": "Avo",
+        "niveauJaune": "Antonony",
+        "niveauVert": "Ambany",
         "niveauAriaLabel": "Ambaratonga {{level}}",
         "dangersPlaceholder": "Inona avy ny loza mety hitranga?",
         "evaluationPreliminaireLabel": "Fanombanana voalohany ny loza",

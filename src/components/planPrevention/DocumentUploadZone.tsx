@@ -42,6 +42,7 @@ export default function DocumentUploadZone({
         const label = TYPES_DOCUMENT_LABELS[type]
         return (
           <DocumentTypeRow
+            showTimestamp={false}
             key={type}
             label={label}
             docs={uploadedDocuments.filter((d) => d.type === type)}

@@ -21,8 +21,6 @@ import { CollapsibleSection } from "@/components/ui/CollapsibleSection";
 import Button from "@/components/ui/Button";
 
 import PlanReference from "@/components/planPrevention/PlanReference";
-import RisqueMatrice from "@/components/planPrevention/RisqueMatrice";
-import AnalyseRisquesPlanning from "@/components/planPrevention/AnalyseRisquesPlanning";
 import EquipementsTable from "@/components/planPrevention/EquipementsTable";
 import RowPhotoCell from "@/components/planPrevention/RowPhotoCell";
 import StatutBadge from "@/components/planPrevention/StatutBadge";
@@ -54,6 +52,8 @@ import {
 } from "@/types/planPrevention";
 import type { RisqueRow } from "@/types/planPrevention";
 import { planSections } from "@/utils/planSections";
+import { buildModopRows } from "@/utils/modopTable";
+import ModopAnalyseTable from "@/components/planPrevention/ModopAnalyseTable";
 
 const STATUTS_EXAMINABLES = ["SOUMIS", "EN_COURS_DE_VALIDATION"] as const;
 
@@ -403,26 +403,28 @@ export default function PlanPreventionDetailPage() {
         )}
       </SectionCard>
 
-      {/* Risques identifiés — masqués par défaut (R-06), dépliables à la demande */}
-      <details className="group rounded-xl border border-gray-200 bg-white">
+      {/* Mode opératoire et analyse des risques — replié (R-06), ouvert tant qu'une validation est attendue */}
+      <details
+        className="group rounded-xl border border-gray-200 bg-white"
+        open={isExaminable || isDecidable || undefined}
+      >
         <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4">
           <span className="text-base font-semibold text-gray-800">
-            Risques identifiés ({risqueRows.length})
+            Mode opératoire et analyse des risques ({risqueRows.length})
           </span>
           <ChevronDown className="h-4 w-4 text-gray-400 transition-transform group-open:rotate-180" />
         </summary>
         <div className="border-t border-gray-100 px-5 py-4">
-          {planSections(plan).length > 0 ? (
-            <AnalyseRisquesPlanning
-              sections={planSections(plan)}
-              rows={risqueRows}
-              onChange={() => undefined}
-              categories={allCategories}
-              disabled
-            />
-          ) : (
-            <RisqueMatrice rows={risqueRows} onChange={() => undefined} disabled />
-          )}
+          <ModopAnalyseTable
+            planId={plan.id}
+            reference={plan.reference ?? "plan_prevention"}
+            rows={buildModopRows(
+              planSections(plan),
+              plan.planificationSections ?? [],
+              risqueRows,
+              allCategories,
+            )}
+          />
         </div>
       </details>
 
@@ -493,6 +495,7 @@ export default function PlanPreventionDetailPage() {
         <div className="space-y-3">
           {documentTypesShown.map((type) => (
             <DocumentTypeRow
+              showTimestamp={false}
               key={type}
               label={TYPES_DOCUMENT_LABELS[type]}
               docs={(plan.documents ?? []).filter((d) => d.type === type && isUnlinkedDoc(d))}

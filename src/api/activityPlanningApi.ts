@@ -1,4 +1,5 @@
 import api from '@/lib/axios'
+import { getCollection } from '@/lib/getCollection'
 import { withNewestFirst } from '@/lib/listOrder'
 import { withSnapshotFallback } from '@/offline/withSnapshotFallback'
 import { snapshotById, snapshotList } from '@/offline/snapshotRead'
@@ -8,9 +9,7 @@ export const activityPlanningApi = {
   list: (params?: { page?: number; itemsPerPage?: number }) =>
     withSnapshotFallback(
       () =>
-        api.get<HydraCollection<ActivityPlanning>>('/api/activity_plannings', {
-          params: withNewestFirst(params),
-        }).then((r) => r.data),
+        getCollection<ActivityPlanning>('/api/activity_plannings', withNewestFirst(params)),
       () => snapshotList<ActivityPlanning>('activityPlannings', params),
     ),
 

@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { activityPlanningApi } from '@/api/activityPlanningApi'
+import { planningSites } from '@/utils/planningSites'
 import { useSitesGeoJson } from '@/features/referentiel/hooks/useReferentiel'
 import type { FeatureCollection, Point } from 'geojson'
 import type { SiteGeoJsonFeature } from '@/types/referentiel'
@@ -46,7 +47,7 @@ export function useDashboardMap(
             (!filterProvider || p.provider === filterProvider) &&
             (!filterProcess || p.process === filterProcess),
         )
-        .map((p) => p.siteCode),
+        .flatMap((p) => planningSites(p).map((s) => s.codeSite)),
     )
 
     return {

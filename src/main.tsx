@@ -21,6 +21,7 @@ import PrestataireEntreprisePage from "@/pages/users/PrestataireEntreprisePage";
 import PlanningListPage from "@/pages/planning/PlanningListPage";
 import PlanningDetailPage from "@/pages/planning/PlanningDetailPage";
 import PlanningFormPage from "@/pages/planning/PlanningFormPage";
+import SiteHistoryPage from "@/pages/planning/SiteHistoryPage";
 import MenusListPage from "@/pages/menus/MenusListPage";
 import MenuFormPage from "@/pages/menus/MenuFormPage";
 import MenuAccessesListPage from "@/pages/menus/MenuAccessesListPage";
@@ -100,6 +101,7 @@ createRoot(document.getElementById("root")!).render(
             <Route element={<RouteGuard menuRoute="/planning" />}>
               <Route path="/planning" element={<PlanningListPage />} />
               <Route path="/planning/new" element={<PlanningFormPage />} />
+              <Route path="/planning/historique" element={<SiteHistoryPage />} />
               <Route path="/planning/:id" element={<PlanningDetailPage />} />
               <Route path="/planning/:id/edit" element={<PlanningFormPage />} />
             </Route>

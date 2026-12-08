@@ -32,6 +32,7 @@ import {
   Trash2,
   FileText,
   MapPin,
+  History,
 } from "lucide-react";
 import { formatDate } from "@/utils/date";
 import { STATUS_CONFIG, STATUS_VALUES } from "@/data/constant/planning";
@@ -39,6 +40,7 @@ import GanttChart from "@/features/planning/components/GanttChart";
 import { listFiltersContainerClass } from "@/components/ui/ListTable";
 import { cn } from "@/lib/utils";
 import { sortNewestFirst } from "@/lib/listOrder";
+import { planningSiteLabel, planningSites } from "@/utils/planningSites";
 
 const GANTT_ROW_H = 44;
 const GANTT_TIMELINE_HEADER_H = 32;
@@ -85,8 +87,9 @@ export default function PlanningListPage() {
       q === "" ||
       p.process.toLowerCase().includes(q) ||
       p.provider.toLowerCase().includes(q) ||
-      p.siteName.toLowerCase().includes(q) ||
-      p.siteCode.toLowerCase().includes(q);
+      planningSites(p).some(
+        (s) => s.codeSite.toLowerCase().includes(q) || s.nomSite.toLowerCase().includes(q),
+      );
     const matchStatus = statusFilter === "all" || p.status === statusFilter;
     return matchSearch && matchStatus;
   });
@@ -139,14 +142,22 @@ export default function PlanningListPage() {
         title={t("planning.title")}
         description={t("planning.description")}
         actions={
-          perms?.canCreate ? (
-            <Link to="/planning/new">
-              <Button>
-                <Plus className="mr-2 h-5 w-5" />
-                {t("planning.newPlanning")}
+          <div className="flex flex-wrap gap-2">
+            <Link to="/planning/historique">
+              <Button variant="outline">
+                <History className="mr-2 h-5 w-5" />
+                Historique par site
               </Button>
             </Link>
-          ) : undefined
+            {perms?.canCreate && (
+              <Link to="/planning/new">
+                <Button>
+                  <Plus className="mr-2 h-5 w-5" />
+                  {t("planning.newPlanning")}
+                </Button>
+              </Link>
+            )}
+          </div>
         }
       />
 
@@ -253,13 +264,17 @@ export default function PlanningListPage() {
                             </div>
                           </td>
                           <td className="px-4 py-4">
-                            <div className="flex items-center gap-1 text-sm text-gray-900">
-                              <MapPin className="h-3.5 w-3.5 text-gray-400" />
-                              {p.siteName}
+                            <div title={planningSiteLabel(p).all}>
+                              <div className="flex items-center gap-1 text-sm font-medium text-gray-900">
+                                <MapPin className="h-3.5 w-3.5 text-gray-400" />
+                                {planningSiteLabel(p).code}
+                              </div>
+                              {planningSiteLabel(p).name && (
+                                <p className="text-xs text-gray-500">
+                                  {planningSiteLabel(p).name}
+                                </p>
+                              )}
                             </div>
-                            <p className="text-xs text-gray-500">
-                              {p.siteCode}
-                            </p>
                           </td>
                           <td className="px-4 py-4">
                             <p className="text-sm text-gray-900">
@@ -371,13 +386,15 @@ export default function PlanningListPage() {
                         </div>
                       </div>
                       <div className="space-y-1.5 text-sm">
-                        <div className="flex items-center gap-1 text-gray-600">
+                        <div className="flex items-center gap-1 font-medium text-gray-900">
                           <MapPin className="h-3.5 w-3.5 text-gray-400 shrink-0" />
-                          <span className="truncate">{p.siteName}</span>
+                          <span className="truncate">{planningSiteLabel(p).code}</span>
                         </div>
-                        <p className="text-xs text-gray-500">
-                          {p.siteCode}
-                        </p>
+                        {planningSiteLabel(p).name && (
+                          <p className="text-xs text-gray-500">
+                            {planningSiteLabel(p).name}
+                          </p>
+                        )}
                         <p className="text-gray-900">{p.provider}</p>
                         {p.providerEmail && (
                           <p className="text-xs text-gray-500">

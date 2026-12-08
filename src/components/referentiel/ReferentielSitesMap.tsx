@@ -3,6 +3,7 @@ import * as maplibregl from 'maplibre-gl'
 import maplibreglWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import type { FeatureCollection, Point } from 'geojson'
 import type { SiteGeoJsonFeature } from '@/types/referentiel'
+import { buildSitePopupHtml } from '@/utils/sitePopup'
 
 maplibregl.setWorkerUrl(maplibreglWorkerUrl)
 
@@ -25,23 +26,6 @@ interface ReferentielSitesMapProps {
   showSummary?: boolean
   /** Fill parent container without extra border/radius (parent provides chrome). */
   embedded?: boolean
-}
-
-function buildPopupHtml(props: SiteGeoJsonFeature): string {
-  const badges = [props.fok, props.com, props.dis].filter(Boolean) as string[]
-  const badgeHtml = badges
-    .map(
-      (b) =>
-        `<span style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:4px;padding:1px 6px;font-size:11px;color:#1d4ed8">${b}</span>`,
-    )
-    .join('')
-
-  return `
-    <div style="min-width:180px;padding:4px;font-size:13px;line-height:1.5">
-      <p style="font-weight:600;color:#111;margin:0 0 4px">${props.n}</p>
-      ${badges.length > 0 ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px">${badgeHtml}</div>` : ''}
-      ${props.a != null ? `<p style="font-size:11px;color:#777;margin:0">Altitude : ${props.a.toFixed(0)} m</p>` : ''}
-    </div>`
 }
 
 function showMadagascarDefault(map: maplibregl.Map) {
@@ -147,7 +131,7 @@ export default function ReferentielSitesMap({
         popupRef.current?.remove()
         popupRef.current = new maplibregl.Popup({ offset: 12, closeButton: true, maxWidth: '280px' })
           .setLngLat(coords)
-          .setHTML(buildPopupHtml(props))
+          .setHTML(buildSitePopupHtml(props))
           .addTo(map)
       })
 

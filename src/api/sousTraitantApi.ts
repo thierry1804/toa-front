@@ -1,4 +1,5 @@
 import api from '@/lib/axios'
+import { getCollection } from '@/lib/getCollection'
 import { hydraMember } from '@/offline/asHydra'
 
 export interface SousTraitant {
@@ -21,9 +22,9 @@ export interface PlanificationAffectation {
 
 export const sousTraitantApi = {
   list: () =>
-    api
-      .get('/api/sous-traitants', { params: { itemsPerPage: 200 } })
-      .then((r) => hydraMember<SousTraitant>(r.data)),
+    getCollection<SousTraitant>('/api/sous-traitants', { itemsPerPage: 1000 }).then((data) =>
+      hydraMember<SousTraitant>(data),
+    ),
 
   create: (nom: string) =>
     api.post<SousTraitant>('/api/sous-traitants', { nom }).then((r) => r.data),

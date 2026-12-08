@@ -15,6 +15,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import Button from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import PermitDocumentUploadZone from '@/components/permitTravail/PermitDocumentUploadZone'
+import PermisAssociesPrompt from '@/components/permitTravail/PermisAssociesPrompt'
+import { getTypePermisOptions } from '@/features/permitTravail/utils/permisAssocies'
 import EngagementSection, { emptyEvaluation, type EvaluationData } from '@/components/permitTravail/EngagementSection'
 import SiteCodeAutocomplete from '@/components/planning/SiteCodeAutocomplete'
 import InstallationsTable from '@/components/planPrevention/InstallationsTable'
@@ -35,9 +37,7 @@ import type {
 import type { PlanBySiteResult, RisqueRow, InstallationRow } from '@/types/planPrevention'
 import {
   TYPE_PERMIT_LABELS,
-  documentRequisLignes,
   getMissingDocumentTypes,
-  getRequiredDocumentTypes,
   resolveDocumentRequirements,
 } from '@/types/permitTravail'
 
@@ -140,7 +140,12 @@ function PermitTravailCreateForm() {
   // ── Step 3 state ─────────────────────────────────────────────────────────────
   const [permit, setPermit] = useState<PermitTravail | null>(null)
   const { data: requis, isLoading: requisLoading } = usePermitDocumentsRequis(permit?.id ?? '')
-  const [companionDocs, setCompanionDocs] = useState<DocumentPermitTravail[]>([])
+  // Permis associés : question posée après la soumission d'un Général, puis
+  // saisie enchaînée des permis choisis.
+  const [proposition, setProposition] = useState<{ id: string; reference: string } | null>(null)
+  const [associes, setAssocies] = useState<{ general: { id: string; reference: string }; file: TypePermit[] } | null>(null)
+  // Le plan peut sortir de la liste une fois tous ses permis créés : on le garde.
+  const [planVerrouille, setPlanVerrouille] = useState<PlanBySiteResult | null>(null)
   const [engagementChecked, setEngagementChecked] = useState(false)
   const [evaluations, setEvaluations] = useState<EvaluationData[]>([emptyEvaluation()])
   // R-22 : « Les dangers sont-ils efficacement maîtrisés ? »
@@ -161,7 +166,9 @@ function PermitTravailCreateForm() {
     staleTime: 30_000,
   })
   const suggestedPlans: PlanBySiteResult[] = plansBySiteData?.plans ?? []
-  const selectedPlan = suggestedPlans.find((p) => p.id === selectedPlanId) ?? null
+  const selectedPlan =
+    suggestedPlans.find((p) => p.id === selectedPlanId) ??
+    (planVerrouille?.id === selectedPlanId ? planVerrouille : null)
 
   // ── Categories for risk filter ────────────────────────────────────────────────
   const { data: categoriesData } = useCategoriesRisqueAll()
@@ -179,14 +186,7 @@ function PermitTravailCreateForm() {
     showInstallationsBlock && (localInstallations.length === 0 || installationsMissingPhotos.length > 0)
   const generalPermitId = selectedPlan?.permitGeneralId ?? null
   const generalRequisAvant = isNouveauSite && !generalPermitId
-  // Hors Nouveau site : les 3 types sont toujours proposés, sans attendre qu'un
-  // autre permis du même site soit validé. Nouveau site garde Général → binôme.
-
-  const typePermisOptions: TypePermit[] = isNouveauSite
-    ? generalPermitId
-      ? ['ELECTRIQUE', 'HAUTEUR']
-      : ['GENERAL']
-    : ['GENERAL', 'ELECTRIQUE', 'HAUTEUR']
+  const typePermisOptions: TypePermit[] = associes ? [associes.file[0]] : getTypePermisOptions(selectedPlan)
 
   const matchingCatIds = useMemo(
     () => new Set(allCategories.filter((c) => c.typePermis === typePermis).map((c) => c.id)),
@@ -259,27 +259,6 @@ function PermitTravailCreateForm() {
     setPermit((prev) => (prev ? { ...prev, documents: applyNotApplicable(prev.documents, type, next, marker) } : prev))
   }
 
-  const handleCompanionDocUpload = async (type: string, file: File, capturedAt?: string) => {
-    const companionId = permit?.permitsGroupe?.[0]?.id
-    if (!companionId) return
-    const saved = await uploadDocument(companionId, type, file, capturedAt)
-    setCompanionDocs((prev) => [...withoutMarker(prev, type), saved])
-  }
-
-  const handleCompanionDocDelete = async (documentId: string) => {
-    const companionId = permit?.permitsGroupe?.[0]?.id
-    if (!companionId) return
-    await deleteDocument(companionId, documentId)
-    setCompanionDocs((prev) => prev.filter((d) => d.id !== documentId))
-  }
-
-  const handleCompanionDocNotApplicable = async (type: string, next: boolean) => {
-    const companionId = permit?.permitsGroupe?.[0]?.id
-    if (!companionId) return
-    const marker = await setDocumentNonApplicable(companionId, type, next)
-    setCompanionDocs((prev) => applyNotApplicable(prev, type, next, marker))
-  }
-
   // ── Installations et matériels utilisés ───────────────────────────────────────
   const handleInstallationsChange = async (rows: InstallationRow[]) => {
     if (permit) {
@@ -319,7 +298,6 @@ function PermitTravailCreateForm() {
   // ── Submit ────────────────────────────────────────────────────────────────────
   const resetPermitDraftState = () => {
     setPermit(null)
-    setCompanionDocs([])
     setEngagementChecked(false)
     setEvaluations([emptyEvaluation()])
     setDangersMaitrises(null)
@@ -335,21 +313,14 @@ function PermitTravailCreateForm() {
   const isPending = isCreating || isUpdating || isSubmitting
   const resolvedDocs = permit ? resolveDocumentRequirements(permit, requis) : null
   const mainDocTypes = resolvedDocs?.soumission ?? []
-  const companionPermit = permit?.permitsGroupe?.[0]
-  const companionDocTypes = companionPermit
-    ? documentRequisLignes(getRequiredDocumentTypes(permit?.planProcess ?? selectedPlan?.typeIntervention, companionPermit.typePermis, permit?.processus ?? 'NOUVEAU_SITE', resolvedDocs?.apnApi ?? false))
-    : []
   const mainMissingDocTypes = permit
     ? getMissingDocumentTypes(mainDocTypes, permit.documents)
-    : []
-  const companionMissingDocTypes = companionPermit
-    ? getMissingDocumentTypes(companionDocTypes, companionDocs)
     : []
   const dangerLigne = dangersMaitrises === 'non' ? resolvedDocs?.dangers ?? null : null
   const dangerMissing = permit && dangerLigne?.obligatoire
     ? getMissingDocumentTypes([dangerLigne], permit.documents)
     : []
-  const hasMissingDocuments = mainMissingDocTypes.length > 0 || companionMissingDocTypes.length > 0 || dangerMissing.length > 0
+  const hasMissingDocuments = mainMissingDocTypes.length > 0 || dangerMissing.length > 0
   const dangersIssue = dangersMaitrises === 'non' ? getDangersFormIssue(evaluations) : null
   const canSoumettre =
     engagementChecked && !hasMissingDocuments && !requisLoading && dangersMaitrises !== null && dangersIssue === null
@@ -364,8 +335,13 @@ function PermitTravailCreateForm() {
           : dangersIssue !== null
             ? 'Complétez le formulaire d\'évaluation des dangers.'
             : null
-  const isGeneralNouveauSiteSansBinome =
-    permit?.processus === 'NOUVEAU_SITE' && permit.typePermis === 'GENERAL' && !companionPermit
+  const demarrerAssocie = (general: { id: string; reference: string }, file: TypePermit[]) => {
+    resetPermitDraftState()
+    setProposition(null)
+    setAssocies({ general, file })
+    setTypePermis(file[0])
+    setStep(1)
+  }
 
   const handleSoumettre = async () => {
     if (!permit) return
@@ -381,42 +357,16 @@ function PermitTravailCreateForm() {
         dangers: dangers.length > 0 ? dangers : null,
       })
 
-      const companionId = permit.permitsGroupe?.[0]?.id
-
-      // Nouveau site : le permis Général seul ne peut pas être soumis tant que
-      // son binôme (Électrique/Hauteur) n'existe pas — le backend refuse avec
-      // "deux_permis_requis". On enregistre l'engagement et on enchaîne sur la
-      // création du second permis SANS naviguer : /permits-travail/new est déjà
-      // la route courante, donc react-router ne remonte pas le composant sur un
-      // simple changement de query string — le state du wizard resterait figé.
-      // On réinitialise l'état localement à la place, en gardant le site et le
-      // plan déjà sélectionnés, et on invalide le cache "plans par site" pour
-      // que permitGeneralId reflète le Général qu'on vient de créer.
-      if (permit.processus === 'NOUVEAU_SITE' && permit.typePermis === 'GENERAL' && !companionId) {
-        const generalDocuments = permit.documents
-        addToast({
-          message: 'Permis Général enregistré. Créez maintenant le permis Électrique ou Hauteur.',
-          type: 'info',
-        })
-        await queryClient.invalidateQueries({
-          queryKey: ['plans-prevention', 'by-site', codeSiteSearched],
-        })
-        resetPermitDraftState()
-        setCompanionDocs(generalDocuments)
-        setTypePermis('ELECTRIQUE')
-        setStep(0)
-        return
-      }
-
-      // Le backend soumet le binôme Nouveau site en un seul appel : soumettre
-      // l'un des deux permis fait aussi passer l'autre à SOUMIS. Un second
-      // appel /soumettre échouerait avec "statut_not_brouillon" puisque le
-      // permis n'est déjà plus en BROUILLON.
-      if (companionId) {
-        await updatePermit(companionId, { engagementAccepte: true })
-      }
       await soumettrePermit(permit.id)
-      navigate('/permits-travail')
+      await queryClient.invalidateQueries({ queryKey: ['plans-prevention', 'by-site', codeSiteSearched] })
+
+      if (permit.typePermis === 'GENERAL') {
+        setProposition({ id: permit.id, reference: permit.reference })
+      } else if (associes && associes.file.length > 1) {
+        demarrerAssocie(associes.general, associes.file.slice(1))
+      } else {
+        navigate('/permits-travail')
+      }
     } catch {
       // Toasts déjà émis par usePermitTravail / axios ; éviter un rejet non géré
       // qui laisse l'impression que le bouton ne répond pas.
@@ -482,7 +432,9 @@ function PermitTravailCreateForm() {
       planPreventionId: selectedPlanId,
       codeSite: codeSiteSearched,
       descriptionTravaux: selectedPlan?.activitePlanifiee ?? '',
+      permisGeneralId: associes?.general.id,
     })
+    setPlanVerrouille(selectedPlan)
 
     const transition = getPermitCreationTransition(processus, typePermis)
     setPermit(created)
@@ -644,8 +596,8 @@ function PermitTravailCreateForm() {
                   <div className="mt-2 flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2">
                     <AlertTriangle className="h-4 w-4 text-amber-500 flex-shrink-0 mt-0.5" />
                     <p className="text-xs text-amber-800">
-                      Plan Nouveau site — le permis Général doit être demandé en premier. Le permis
-                      Électrique ou Hauteur pourra être demandé sur ce même plan une fois le Général créé.
+                      Plan Nouveau site — le permis Général doit être demandé en premier. Les permis
+                      Hauteur et Électrique se demandent juste après sa soumission.
                     </p>
                   </div>
                 )}
@@ -653,7 +605,7 @@ function PermitTravailCreateForm() {
                   <div className="mt-2 flex items-start gap-2 rounded-lg bg-blue-50 border border-blue-100 px-3 py-2">
                     <Info className="h-4 w-4 text-blue-500 flex-shrink-0 mt-0.5" />
                     <p className="text-xs text-blue-800">
-                      Permis Général déjà demandé sur ce plan — complétez avec le permis Électrique ou Hauteur.
+                      Permis Général déjà demandé sur ce plan — complétez avec le permis Hauteur ou Électrique.
                       Pas besoin d&apos;attendre sa validation.
                     </p>
                   </div>
@@ -733,48 +685,15 @@ function PermitTravailCreateForm() {
             )}
 
             {/* Documents */}
-            {permit?.processus === 'NOUVEAU_SITE' && companionPermit ? (
-              <>
-                <div>
-                  <h3 className="text-sm font-semibold text-gray-700 mb-3">
-                    Documents — Permis {TYPE_PERMIT_LABELS[permit.typePermis]} ({permit.reference})
-                  </h3>
-                  <PermitDocumentUploadZone
-                    permitId={permit.id}
-                    documentTypes={mainDocTypes}
-                    uploadedDocuments={permit.documents}
-                    missingTypes={mainMissingDocTypes}
-                    onUpload={handleMainDocUpload}
-                    onDelete={handleMainDocDelete}
-                    onToggleNotApplicable={handleMainDocNotApplicable}
-                  />
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-gray-700 mb-3">
-                    Documents — Permis {TYPE_PERMIT_LABELS[companionPermit.typePermis]} ({companionPermit.reference})
-                  </h3>
-                  <PermitDocumentUploadZone
-                    permitId={companionPermit.id}
-                    documentTypes={companionDocTypes}
-                    uploadedDocuments={companionDocs}
-                    missingTypes={companionMissingDocTypes}
-                    onUpload={handleCompanionDocUpload}
-                    onDelete={handleCompanionDocDelete}
-                    onToggleNotApplicable={handleCompanionDocNotApplicable}
-                  />
-                </div>
-              </>
-            ) : (
-              <PermitDocumentUploadZone
-                permitId={permit?.id ?? ''}
-                documentTypes={mainDocTypes}
-                uploadedDocuments={permit?.documents ?? []}
-                missingTypes={mainMissingDocTypes}
-                onUpload={handleMainDocUpload}
-                onDelete={handleMainDocDelete}
-                onToggleNotApplicable={handleMainDocNotApplicable}
-              />
-            )}
+            <PermitDocumentUploadZone
+              permitId={permit?.id ?? ''}
+              documentTypes={mainDocTypes}
+              uploadedDocuments={permit?.documents ?? []}
+              missingTypes={mainMissingDocTypes}
+              onUpload={handleMainDocUpload}
+              onDelete={handleMainDocDelete}
+              onToggleNotApplicable={handleMainDocNotApplicable}
+            />
 
             {/* Engagement */}
             <EngagementSection
@@ -983,6 +902,21 @@ function PermitTravailCreateForm() {
         <p className="text-sm text-gray-500 mt-1">Renseignez les informations en suivant les étapes</p>
       </div>
 
+      {proposition ? (
+        <PermisAssociesPrompt
+          reference={proposition.reference}
+          obligatoire={isNouveauSite}
+          onContinue={(types) => demarrerAssocie(proposition, types)}
+          onSkip={() => navigate('/permits-travail')}
+        />
+      ) : (
+        <>
+      {associes && (
+        <p className="rounded-lg border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800">
+          Permis {TYPE_PERMIT_LABELS[associes.file[0]]} associé au Général {associes.general.reference}
+        </p>
+      )}
+
       <StepIndicator current={step} />
 
       <Card className="w-full">
@@ -997,7 +931,7 @@ function PermitTravailCreateForm() {
           variant="outline"
           onClick={() => setStep(step - 1)}
           // Une fois le permis créé, on ne revient pas changer le site ni le plan.
-          disabled={step === 0 || (step === 1 && !!permit) || isPending}
+          disabled={step === 0 || (step === 1 && (!!permit || !!associes)) || isPending}
           size="lg"
         >
           <ChevronLeft className="h-4 w-4 mr-1" />
@@ -1026,12 +960,14 @@ function PermitTravailCreateForm() {
                 loading={isPending}
                 size="lg"
               >
-                {isGeneralNouveauSiteSansBinome ? 'Enregistrer et créer le second permis' : 'Soumettre le permis'}
+                Soumettre le permis
               </Button>
             </div>
           )
         )}
       </div>
+        </>
+      )}
     </div>
   )
 }

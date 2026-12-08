@@ -166,7 +166,9 @@ export default function PermitTravailEditPage() {
     return null
   }
 
-  const docTypes = resolveDocumentRequirements(permit, requis).soumission
+  const requirements = resolveDocumentRequirements(permit, requis)
+  const docTypes = requirements.soumission
+  const dangerLigne = requirements.dangers
   const computedMissing = getMissingDocumentTypes(docTypes, localDocs)
 
   const handleDocUpload = async (type: string, file: File, capturedAt?: string) => {
@@ -362,6 +364,23 @@ export default function PermitTravailEditPage() {
                 statut="BROUILLON"
                 evaluations={evaluations}
                 onEvaluationsChange={setEvaluations}
+                evaluationExtra={
+                  dangerLigne ? (
+                    <div>
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Insérer photo des dangers</p>
+                      <PermitDocumentUploadZone
+                        permitId={permit.id}
+                        documentTypes={[dangerLigne]}
+                        uploadedDocuments={localDocs}
+                        missingTypes={missingDocTypes}
+                        onUpload={handleDocUpload}
+                        onDelete={handleDocDelete}
+                        onToggleNotApplicable={dangerLigne.obligatoire ? undefined : handleDocNotApplicable}
+                        allowDownload={true}
+                      />
+                    </div>
+                  ) : null
+                }
               />
             </div>
 

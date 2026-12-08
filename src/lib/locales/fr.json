@@ -1986,6 +1986,8 @@
       "RENOUVELLEMENT": "Renouvellement"
     },
     "toast": {
+      "permisAssocieExistant": "Un permis de ce type est déjà associé à ce permis Général.",
+      "permisAssocieRequis": "Validation impossible : un permis Hauteur ou Électrique associé doit d'abord être soumis.",
       "documentsNonConsultes": "Ouvrez chaque document du permis avant de le valider."
     },
     "list": {
@@ -2024,7 +2026,7 @@
       "deleteModal": {
         "title": "Supprimer le permis {{reference}}",
         "message": "Ce brouillon sera supprimé définitivement.",
-        "groupMessage": "Ce brouillon appartient à un groupe Nouveau site. Le permis Général et son permis Électrique ou Hauteur seront supprimés ensemble.",
+        "groupMessage": "Supprimer ce permis Général supprimera aussi ses permis Hauteur et Électrique en brouillon. Cette action est irréversible.",
         "confirm": "Supprimer",
         "success": "Permis supprimé avec succès.",
         "forbidden": "Vous ne pouvez supprimer que vos propres brouillons.",
@@ -2179,9 +2181,9 @@
         "csvHeader": "Date,Heure,Action,Déclenché par,Détails"
       },
       "engagementSection": {
-        "niveauRouge": "Rouge",
-        "niveauJaune": "Jaune",
-        "niveauVert": "Vert",
+        "niveauRouge": "Élevé",
+        "niveauJaune": "Moyenne",
+        "niveauVert": "Faible",
         "niveauAriaLabel": "Niveau {{level}}",
         "dangersPlaceholder": "Quels sont les dangers?",
         "evaluationPreliminaireLabel": "Évaluation préliminaire des risques",

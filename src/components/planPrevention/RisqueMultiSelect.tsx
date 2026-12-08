@@ -77,23 +77,18 @@ export default function RisqueMultiSelect({
     return () => document.removeEventListener('mousedown', handler)
   }, [open])
 
-  const emit = (nextIds: Set<string>) => {
-    const ids = [...nextIds]
-    onChange(ids, buildDescription(byId, ids))
-  }
+  // Un risque = une évaluation : un seul groupe et un seul sous-groupe.
+  const emit = (ids: string[]) => onChange(ids, buildDescription(byId, ids))
 
   const toggle = (id: string) => {
-    const next = new Set(selected)
-    if (next.has(id)) next.delete(id)
-    else next.add(id)
-    emit(next)
+    const parentId = byId.get(id)?.parentId
+    if (selected.has(id)) emit(parentId ? [parentId] : [])
+    else emit(parentId ? [parentId, id] : [id])
   }
 
   const remove = (id: string, e: React.MouseEvent) => {
     e.stopPropagation()
-    const next = new Set(selected)
-    next.delete(id)
-    emit(next)
+    emit(categorieIds.filter((other) => other !== id && byId.get(other)?.parentId !== id))
   }
 
   const filteredRoots = roots.filter((c) => {
@@ -152,6 +147,7 @@ export default function RisqueMultiSelect({
             </div>
           </div>
 
+          <p className="px-3 pt-2 text-xs text-gray-500">Un groupe et un sous-groupe par risque.</p>
           <div className="max-h-64 overflow-y-auto py-1">
             {roots.length === 0 ? (
               <p className="px-3 py-2 text-sm italic text-gray-400">

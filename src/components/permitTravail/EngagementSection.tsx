@@ -37,15 +37,13 @@ const getNiveauOptions = (
 ): {
   value: NiveauRisque
   label: string
-  letter: string
   bg: string
   ring: string
   filled: string
-  filledText: string
 }[] => [
-  { value: 'rouge', label: t('permitTravail.components.engagementSection.niveauRouge'), letter: 'R', bg: 'bg-white', ring: 'border-red-400',    filled: 'bg-red-400 border-red-400',    filledText: 'text-white' },
-  { value: 'jaune', label: t('permitTravail.components.engagementSection.niveauJaune'), letter: 'J', bg: 'bg-white', ring: 'border-yellow-400', filled: 'bg-yellow-400 border-yellow-400', filledText: 'text-gray-900' },
-  { value: 'vert',  label: t('permitTravail.components.engagementSection.niveauVert'),  letter: 'V', bg: 'bg-white', ring: 'border-green-500',  filled: 'bg-green-500 border-green-500', filledText: 'text-white' },
+  { value: 'rouge', label: t('permitTravail.components.engagementSection.niveauRouge'), bg: 'bg-white', ring: 'border-red-400',    filled: 'bg-red-400 border-red-400' },
+  { value: 'jaune', label: t('permitTravail.components.engagementSection.niveauJaune'), bg: 'bg-white', ring: 'border-yellow-400', filled: 'bg-yellow-400 border-yellow-400' },
+  { value: 'vert',  label: t('permitTravail.components.engagementSection.niveauVert'),  bg: 'bg-white', ring: 'border-green-500',  filled: 'bg-green-500 border-green-500' },
 ]
 
 interface NiveauPickerProps {
@@ -53,6 +51,20 @@ interface NiveauPickerProps {
   value: NiveauRisque | ''
   onChange: (v: NiveauRisque) => void
   disabled?: boolean
+}
+
+function NiveauLegende() {
+  const { t } = useTranslation()
+  return (
+    <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+      {getNiveauOptions(t).map((opt) => (
+        <li key={opt.value} className="flex items-center gap-1.5 text-xs text-gray-600">
+          <span aria-hidden="true" className={`h-3 w-3 rounded-full border ${opt.filled}`} />
+          {opt.label}
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 function NiveauPicker({ label, value, onChange, disabled }: NiveauPickerProps) {
@@ -72,11 +84,11 @@ function NiveauPicker({ label, value, onChange, disabled }: NiveauPickerProps) {
             aria-label={t('permitTravail.components.engagementSection.niveauAriaLabel', { level: opt.label })}
             aria-pressed={value === opt.value}
             onClick={() => !disabled && onChange(opt.value)}
-            className={`flex h-6 w-6 items-center justify-center rounded-full border-2 text-[10px] font-bold transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 ${
-              value === opt.value ? `${opt.filled} ${opt.filledText}` : `${opt.bg} ${opt.ring} text-gray-500`
+            title={opt.label}
+            className={`h-6 w-6 rounded-full border-2 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 ${
+              value === opt.value ? opt.filled : `${opt.bg} ${opt.ring}`
             } ${disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer hover:opacity-80'}`}
           >
-            {opt.letter}
           </button>
         ))}
       </div>
@@ -246,6 +258,8 @@ export default function EngagementSection({
             )}
           </div>
         )}
+
+        <NiveauLegende />
 
         {evaluationExtra}
 

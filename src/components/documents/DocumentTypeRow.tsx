@@ -29,6 +29,8 @@ interface DocumentTypeRowProps {
   onDelete?: (docId: string) => Promise<void>
   onToggleNotApplicable?: (next: boolean) => Promise<void>
   showConsulted?: boolean
+  /** Date et heure de prise : affichées pour les permis, masquées pour le plan de prévention. */
+  showTimestamp?: boolean
   renderExtra?: (doc: TypedDocument) => ReactNode
   footnote?: string
 }
@@ -45,6 +47,7 @@ export default function DocumentTypeRow({
   onDelete,
   onToggleNotApplicable,
   showConsulted = false,
+  showTimestamp = true,
   renderExtra,
   footnote,
 }: DocumentTypeRowProps) {
@@ -177,7 +180,7 @@ export default function DocumentTypeRow({
               </li>
             ))}
             {photos.map((doc) => {
-              const when = formatCaptureParts(doc.capturedAt, doc.uploadedAt, locale)
+              const when = showTimestamp ? formatCaptureParts(doc.capturedAt, doc.uploadedAt, locale) : null
               return (
                 <li key={doc.id}>
                   {/* Carte à deux zones : à gauche la vignette et la date (toute cette zone ouvre le document), à droite

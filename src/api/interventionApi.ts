@@ -1,5 +1,6 @@
 import { collectPages } from '@/lib/collectHydraPages'
 import api from '@/lib/axios'
+import { getCollection } from '@/lib/getCollection'
 import { withNewestFirst } from '@/lib/listOrder'
 import { withSnapshotFallback } from '@/offline/withSnapshotFallback'
 import { snapshotById, snapshotList, snapshotNestedHydra } from '@/offline/snapshotRead'
@@ -29,11 +30,7 @@ export const interventionApi = {
   getAll: (params?: { page?: number; itemsPerPage?: number }) =>
     withSnapshotFallback(
       () =>
-        api
-          .get<HydraCollection<Intervention>>('/api/interventions', {
-            params: withNewestFirst(params),
-          })
-          .then((r) => r.data),
+        getCollection<Intervention>('/api/interventions', withNewestFirst(params)),
       () => snapshotList<Intervention>('interventions', params),
     ),
 

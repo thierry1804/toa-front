@@ -49,6 +49,8 @@ export interface SiteGeoJsonFeature {
   fok: string | null
   com: string | null
   dis: string | null
+  apn?: boolean
+  api?: boolean
 }
 
 export interface CategorieRisque {

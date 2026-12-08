@@ -344,6 +344,8 @@ export interface VersionPermitTravail {
 
 export interface PermitTravailInput {
   processus: ProcessusPermit
+  /** Général auquel rattacher un permis Hauteur ou Électrique. */
+  permisGeneralId?: string
   typePermis: TypePermit
   planPreventionId?: string
   codeSite: string

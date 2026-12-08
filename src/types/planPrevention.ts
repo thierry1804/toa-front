@@ -241,6 +241,8 @@ export interface PlanBySiteResult {
   typeIntervention: string | null
   process?: string | null
   permitGeneralId?: string | null
+  permitHauteurId?: string | null
+  permitElectriqueId?: string | null
   planificationSites: { codeSite: string; nomSite: string }[]
   planificationSections: import('@/types').SectionPlanifieeItem[]
   sections?: import('@/types').SectionPlanifieeItem[]
@@ -267,4 +269,9 @@ export interface PlanPreventionPdfStatus {
 export interface GeneratePdfResult {
   jobId: string
   statut: StatutPlanPreventionPdf
+}
+
+export interface ModopImportResult {
+  sections: { libelle: string; taches: { tache: string; materiel: string; qui: string }[] }[]
+  errors: { line: number; reason: string }[]
 }

@@ -66,8 +66,8 @@ export default defineConfig({
       },
       manifest: {
         id: '/',
-        name: 'TOA HSE',
-        short_name: 'TOA',
+        name: 'T-eARO',
+        short_name: 'T-eARO',
         lang: 'fr',
         start_url: '/login',
         scope: '/',

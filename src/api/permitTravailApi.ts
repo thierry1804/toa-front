@@ -1,4 +1,5 @@
 import api from '@/lib/axios'
+import { getCollection } from '@/lib/getCollection'
 import { triggerBlobDownload } from '@/lib/downloadBlob'
 import { downloadCachedPdf } from '@/lib/downloadPdf'
 import { withNewestFirst } from '@/lib/listOrder'
@@ -30,11 +31,7 @@ export const permitTravailApi = {
   list: (params?: Record<string, string | string[]>) =>
     withSnapshotFallback(
       () =>
-        api
-          .get<HydraCollection<PermitTravail>>('/api/permits-travail', {
-            params: withNewestFirst(params),
-          })
-          .then((r) => r.data),
+        getCollection<PermitTravail>('/api/permits-travail', withNewestFirst(params)),
       () => snapshotList<PermitTravail>('permitsTravail', params),
     ),
 

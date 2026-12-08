@@ -250,6 +250,8 @@ export async function snapshotSitesGeoJson(): Promise<
         fok: site.fokontany,
         com: site.commune,
         dis: site.district,
+        apn: site.apn ?? false,
+        api: site.api ?? false,
       },
     })),
   }

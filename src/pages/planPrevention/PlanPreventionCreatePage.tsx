@@ -9,7 +9,6 @@ import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import SiteCodeAutocomplete from "@/components/planning/SiteCodeAutocomplete";
-import RisqueMatrice from "@/components/planPrevention/RisqueMatrice";
 import AnalyseRisquesPlanning from "@/components/planPrevention/AnalyseRisquesPlanning";
 import RowPhotoCell from "@/components/planPrevention/RowPhotoCell";
 import EquipementsTable from "@/components/planPrevention/EquipementsTable";
@@ -43,6 +42,9 @@ import type { SectionPayload, SectionRow, SectionPlanifieeItem } from "@/types";
 import { ownSections } from "@/utils/planSections";
 import { missingApnApiRiskTypes } from "@/utils/apnApiRisk";
 import { rowsWithoutSousRisque } from "@/utils/risqueValidation";
+import { buildModopRows } from "@/utils/modopTable";
+import ModopAnalyseTable from "@/components/planPrevention/ModopAnalyseTable";
+import ModopImport from "@/components/planPrevention/ModopImport";
 
 function iriToId(iri: string): string {
   return iri.split("/").pop() ?? iri;
@@ -965,6 +967,7 @@ export default function PlanPreventionCreatePage({
                 <h3 className="text-sm font-semibold text-gray-800">
                   {t("planning.sections.title")}
                 </h3>
+                <ModopImport value={localSections} onChange={setLocalSections} />
                 <PlanningSectionManager
                   value={localSections}
                   onChange={setLocalSections}
@@ -1201,16 +1204,19 @@ export default function PlanPreventionCreatePage({
               );
             })()}
 
-            {/* Risques recap */}
-            {activePlan?.risques && activePlan.risques.length > 0 && (
+            {/* Tableau mode opératoire + analyse des risques, relu avant soumission */}
+            {activePlan && (
               <div>
                 <h3 className="text-sm font-semibold text-gray-700 mb-2">
-                  Analyse des risques ({activePlan.risques.length})
+                  Mode opératoire et analyse des risques
                 </h3>
-                {recapSections.length > 0 ? (
-                  <AnalyseRisquesPlanning
-                    sections={recapSections}
-                    rows={activePlan.risques.map((r) => ({
+                <ModopAnalyseTable
+                  planId={activePlan.id}
+                  reference={activePlan.reference ?? "plan_prevention"}
+                  rows={buildModopRows(
+                    recapSections,
+                    activePlan.planificationSections ?? [],
+                    (activePlan.risques ?? []).map((r) => ({
                       localId: r.id,
                       tachePlanifieeId: r.tachePlanifieeId ?? null,
                       description: r.description,
@@ -1219,24 +1225,10 @@ export default function PlanPreventionCreatePage({
                       probabilite: r.probabilite,
                       mesuresPreventives: r.mesuresPreventives,
                       risqueResiduel: r.risqueResiduel ?? null,
-                    }))}
-                    onChange={() => {}}
-                    categories={allCategories}
-                    disabled
-                  />
-                ) : (
-                  <RisqueMatrice
-                    rows={activePlan.risques.map((r) => ({
-                      localId: r.id,
-                      description: r.description,
-                      gravite: r.gravite,
-                      probabilite: r.probabilite,
-                      mesuresPreventives: r.mesuresPreventives,
-                    }))}
-                    onChange={() => {}}
-                    disabled
-                  />
-                )}
+                    })),
+                    allCategories,
+                  )}
+                />
               </div>
             )}
 
