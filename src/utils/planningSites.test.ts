@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { planningSiteLabel, planningSites } from './planningSites'
+import { planningSiteLabel, planningSiteLine, planningSites } from './planningSites'
 
 const one = { siteCode: 'TAAN001', siteName: 'Antanimena', sites: null }
 const two = {
@@ -23,5 +23,10 @@ describe('planningSites', () => {
 
   it('affiche le premier code suivi de points de suspension pour plusieurs sites', () => {
     expect(planningSiteLabel(two)).toMatchObject({ code: 'TAAN001, …', name: null })
+  })
+
+  it('tient sur une ligne dans le diagramme de Gantt, code en premier', () => {
+    expect(planningSiteLine(one)).toBe('TAAN001 — Antanimena')
+    expect(planningSiteLine(two)).toBe('TAAN001, …')
   })
 })

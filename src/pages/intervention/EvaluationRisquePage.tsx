@@ -19,6 +19,7 @@ import ListPageSkeleton from '@/components/ui/ListPageSkeleton'
 import { useInterventionDetail, useIntervention } from '@/features/intervention/hooks/useIntervention'
 import { usePermitTravailDetail } from '@/features/permitTravail/hooks/usePermitTravail'
 import { usePermission } from '@/features/auth/usePermission'
+import { TYPE_PERMIT_LABELS } from '@/types/permitTravail'
 
 const nonEmptyEvaluations = (entries: EvaluationData[]) =>
   entries.filter((e) => e.dangers.trim() || e.moyensMaitrise.trim() || e.evaluationPreliminaire || e.evaluationFinale)
@@ -134,7 +135,7 @@ export default function EvaluationRisquePage() {
                   </Link>
                 }
               />
-              <InfoRow label={t('intervention.pages.evaluationRisque.permitSummary.type')} value={permit.typePermis} />
+              <InfoRow label={t('intervention.pages.evaluationRisque.permitSummary.type')} value={TYPE_PERMIT_LABELS[permit.typePermis]} />
               <InfoRow label={t('intervention.pages.evaluationRisque.permitSummary.site')} value={permit.codeSite} />
               <InfoRow
                 label={t('intervention.pages.evaluationRisque.permitSummary.period')}

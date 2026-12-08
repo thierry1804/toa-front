@@ -19,3 +19,9 @@ export function planningSiteLabel(planning: WithSites): { code: string; name: st
     all: sites.map((s) => `${s.codeSite} — ${s.nomSite}`).join('\n'),
   }
 }
+
+/** Libellé sur une seule ligne : « CODE — Nom » pour un site unique, « CODE, … » sinon. */
+export function planningSiteLine(planning: WithSites): string {
+  const { code, name } = planningSiteLabel(planning)
+  return name ? `${code} — ${name}` : code
+}

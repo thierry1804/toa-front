@@ -2,10 +2,14 @@ import { useQueries, useQuery } from '@tanstack/react-query'
 import { interventionApi } from '@/api/interventionApi'
 import { permitTravailApi } from '@/api/permitTravailApi'
 import { INTERVENTION_KEY, PERMIT_TRAVAIL_KEY, SUIVI_JOURNALIER_KEY } from '@/data/constant/query'
+import { usePermission } from '@/features/auth/usePermission'
 import { collectPages } from './model'
 
 export function useTerrainData() {
+  // Le Collaborateur a ce profil sans droit de lecture sur les interventions : ne pas les demander (403).
+  const canViewInterventions = usePermission('intervention.view')
   const interventions = useQuery({
+    enabled: canViewInterventions,
     queryKey: [...INTERVENTION_KEY, 'terrain'],
     queryFn: () => collectPages((page) => interventionApi.getAll({ page, itemsPerPage: 100 })),
     refetchInterval: 60_000,
@@ -34,6 +38,6 @@ export function useTerrainData() {
     isLoading: interventions.isLoading || permits.isLoading || details.some((q) => q.isLoading) || suiviQueries.some((q) => q.isLoading),
     isError: interventions.isError,
     isPartial: permits.isError || details.some((q) => q.isError) || suiviQueries.some((q) => q.isError),
-    retry: () => { void interventions.refetch(); void permits.refetch(); details.forEach((q) => void q.refetch()); suiviQueries.forEach((q) => void q.refetch()) },
+    retry: () => { if (canViewInterventions) void interventions.refetch(); void permits.refetch(); details.forEach((q) => void q.refetch()); suiviQueries.forEach((q) => void q.refetch()) },
   }
 }

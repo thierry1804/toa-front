@@ -2,6 +2,7 @@ import TerrainDashboardPage from "./TerrainDashboardPage";
 import { useIsFieldAgent } from "@/features/terrain/useIsFieldAgent";
 import { useMemo, useState } from "react";
 import { useAuthStore } from "@/store/auth.store";
+import { usePermission } from "@/features/auth/usePermission";
 import { useMenuStore } from "@/store/menu.store";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { StatStrip } from "@/components/ui/StatStrip";
@@ -95,7 +96,9 @@ function OverviewDashboardPage() {
 
   const showPermits = viewableRoutes.has("/permits-travail");
   const showPlans = viewableRoutes.has("/prevention");
-  const showInterventions = viewableRoutes.has("/interventions");
+  // Le menu ne suffit pas : HSE et Collaborateur le voient sans pouvoir lire les interventions (403).
+  const canViewInterventions = usePermission("intervention.view");
+  const showInterventions = viewableRoutes.has("/interventions") && canViewInterventions;
   const showPlanning = viewableRoutes.has("/planning");
   const showUsers = viewableRoutes.has("/users");
 

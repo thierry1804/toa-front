@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import type { ActivityPlanning } from '@/types'
 import { formatDate } from '@/utils/date'
 import { projectColor } from '@/utils/projectColors'
+import { planningSiteLabel, planningSiteLine } from '@/utils/planningSites'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { BarChart2 } from 'lucide-react'
 import { useTranslation } from "react-i18next";
@@ -229,7 +230,7 @@ export default function GanttChart({ activities }: Props) {
                   <p className="text-xs sm:text-sm font-medium leading-tight text-gray-900 truncate" title={a.process}>
                     {a.process}
                   </p>
-                  <p className="text-[10px] sm:text-xs leading-tight text-gray-400 truncate">{a.siteName}</p>
+                  <p className="text-[10px] sm:text-xs leading-tight text-gray-400 truncate" title={planningSiteLabel(a).all}>{planningSiteLine(a)}</p>
                   <p className="text-[10px] leading-tight text-blue-500 truncate" title={a.provider}>{a.provider}</p>
                 </div>
               ))}
@@ -352,7 +353,7 @@ export default function GanttChart({ activities }: Props) {
           <p>{formatDate(tooltip.expectedStartDate)} → {formatDate(tooltip.expectedEndDate)}</p>
           <p className="mt-1 text-gray-300">{t('planning.gantt.statutLabel')} {t(`planning.status.${tooltip.status}`)}</p>
           <p className="text-gray-300">{t('planning.gantt.prestataireLabel')} {tooltip.provider}</p>
-          {tooltip.siteName && <p className="text-gray-300">{t('planning.gantt.siteLabel')} {tooltip.siteName}</p>}
+          <p className="whitespace-pre-line text-gray-300">{t('planning.gantt.siteLabel')} {planningSiteLabel(tooltip).all}</p>
         </div>
       )}
     </Card>
