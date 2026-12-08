@@ -3,8 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowLeft,
-  ShieldCheck,
-  ClipboardList,
+  ArrowRight,
   AlertTriangle,
   CheckCircle2,
   Loader2,
@@ -12,12 +11,17 @@ import {
 import { PageHeader } from '@/components/layout/PageHeader'
 import Button from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import EvaluationRisqueTable from '@/components/intervention/EvaluationRisqueTable'
+import DangersReponse from '@/components/intervention/DangersReponse'
+import DangersMaitrisesQuestion, { type ReponseDangers } from '@/components/permitTravail/DangersMaitrisesQuestion'
+import EngagementSection, { emptyEvaluation, type EvaluationData } from '@/components/permitTravail/EngagementSection'
+import { getDangersFormIssue } from '@/features/permitTravail/utils/dangersEvaluation'
 import ListPageSkeleton from '@/components/ui/ListPageSkeleton'
-import { useInterventionDetail, useIntervention, useInterventionRisques } from '@/features/intervention/hooks/useIntervention'
+import { useInterventionDetail, useIntervention } from '@/features/intervention/hooks/useIntervention'
 import { usePermitTravailDetail } from '@/features/permitTravail/hooks/usePermitTravail'
 import { usePermission } from '@/features/auth/usePermission'
-import type { EvaluationRisqueInput } from '@/types/intervention'
+
+const nonEmptyEvaluations = (entries: EvaluationData[]) =>
+  entries.filter((e) => e.dangers.trim() || e.moyensMaitrise.trim() || e.evaluationPreliminaire || e.evaluationFinale)
 
 function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
@@ -46,13 +50,10 @@ export default function EvaluationRisquePage() {
     isLoading: loadingPermit,
   } = usePermitTravailDetail(intervention?.permitTravailId ?? '')
 
-  const {
-    data: risquesFromQuery,
-  } = useInterventionRisques(id ?? '')
+  const { validerEvaluation, isValidating } = useIntervention()
 
-  const { updateRisque, validerEvaluation, isUpdatingRisque, isValidating } = useIntervention()
-
-  const [highlightNonReevalues, setHighlightNonReevalues] = useState(false)
+  const [reponse, setReponse] = useState<ReponseDangers | null>(null)
+  const [evaluations, setEvaluations] = useState<EvaluationData[]>([emptyEvaluation()])
 
   const isLoading = loadingIntervention || loadingPermit
 
@@ -73,28 +74,20 @@ export default function EvaluationRisquePage() {
     )
   }
 
-  const risques =
-    (intervention.evaluations && intervention.evaluations.length > 0
-      ? intervention.evaluations
-      : risquesFromQuery) ?? []
-  const totalRisques = risques.length
-  const reevaluesCount = risques.filter((r) => r.estReevalue).length
-  const allReevalues = reevaluesCount === totalRisques && totalRisques > 0
-  const progressPct = totalRisques > 0 ? Math.round((reevaluesCount / totalRisques) * 100) : 0
   const isComplete = ['EVALUATION_COMPLETE', 'EN_COURS', 'TERMINEE'].includes(intervention.statut)
 
-  const handleUpdateRisque = async (risqueId: string, data: EvaluationRisqueInput) => {
-    if (!id) return
-    await updateRisque(id, risqueId, data)
-  }
+  const issue = reponse === 'non' ? getDangersFormIssue(evaluations) : null
 
-  const handleValider = async () => {
-    if (!id) return
+  const handleAvancement = async () => {
+    if (!id || reponse === null || issue !== null) return
     try {
-      await validerEvaluation(id)
-      setHighlightNonReevalues(false)
+      await validerEvaluation(id, {
+        dangersMaitrises: reponse === 'oui',
+        evaluationDangers: reponse === 'non' ? nonEmptyEvaluations(evaluations) : null,
+      })
+      if (canViewSuivis) navigate(`/interventions/${id}/suivis`)
     } catch {
-      setHighlightNonReevalues(true)
+      // Le message d'erreur est déjà affiché par le hook.
     }
   }
 
@@ -187,94 +180,35 @@ export default function EvaluationRisquePage() {
         </Card>
       )}
 
-      {/* Section 2 — Matrice réévaluation */}
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base font-semibold text-gray-800">
-            <ClipboardList className="inline mr-2 h-4 w-4 text-gray-400" />
-            {t('intervention.pages.evaluationRisque.reevaluation.title')}
-            {isUpdatingRisque && (
-              <span className="ml-3 inline-flex items-center gap-1 text-xs font-normal text-gray-400">
-                <Loader2 className="h-3 w-3 animate-spin" />
-                {t('intervention.pages.evaluationRisque.reevaluation.saving')}
-              </span>
-            )}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-0">
-          <EvaluationRisqueTable
-            risques={risques}
-            highlightNonReevalues={highlightNonReevalues}
-            disabled={isComplete}
-            onUpdate={handleUpdateRisque}
-          />
-        </CardContent>
-      </Card>
-
-      {/* Section 3 — Progression + Valider */}
+      {/* Section 2 — Question de contrôle sur les dangers */}
       {!isComplete && (
         <Card>
-          <CardContent className="pt-6">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium text-gray-700">
-                  {t('intervention.pages.evaluationRisque.progress.title')}
-                </span>
-                <span className="font-semibold text-gray-900">
-                  {t('intervention.pages.evaluationRisque.progress.count', {
-                    reevaluated: reevaluesCount,
-                    total: totalRisques,
-                  })}
-                </span>
-              </div>
-
-              <div className="h-2.5 w-full rounded-full bg-gray-200">
-                <div
-                  className={`h-2.5 rounded-full transition-all duration-300 ${allReevalues ? 'bg-green-600' : 'bg-blue-600'}`}
-                  style={{ width: `${progressPct}%` }}
-                />
-              </div>
-
-              {highlightNonReevalues && !allReevalues && (
-                <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span>
-                    {t('intervention.pages.evaluationRisque.progress.warning')}
-                  </span>
-                </div>
-              )}
-
-              {canValider && (
-                <div className="flex items-center gap-3">
-                  <div className="relative group">
-                    <Button
-                      onClick={() => void handleValider()}
-                      disabled={!allReevalues || isValidating}
-                    >
-                      {isValidating ? (
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      ) : (
-                        <ShieldCheck className="mr-2 h-4 w-4" />
-                      )}
-                      {t('intervention.pages.evaluationRisque.progress.validateButton')}
-                    </Button>
-                    {!allReevalues && (
-                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block w-56 rounded-lg bg-gray-800 px-3 py-2 text-center text-xs text-white shadow-lg">
-                        {t('intervention.pages.evaluationRisque.progress.validateTooltip')}
-                        <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-gray-800" />
-                      </div>
-                    )}
-                  </div>
-
-                  {allReevalues && (
-                    <span className="flex items-center gap-1.5 text-sm text-green-600 font-medium">
-                      <CheckCircle2 className="h-4 w-4" />
-                      {t('intervention.pages.evaluationRisque.progress.allDone')}
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
+          <CardContent className="space-y-4 pt-6">
+            <DangersMaitrisesQuestion value={reponse} onChange={setReponse} disabled={!canValider} />
+            {reponse === 'non' && (
+              <EngagementSection
+                checked={false}
+                onChange={() => {}}
+                evaluations={evaluations}
+                onEvaluationsChange={setEvaluations}
+                showCertification={false}
+                hideSaveButton
+                evaluationError={issue ? t(`intervention.pages.evaluationRisque.dangersIssue.${issue}`) : null}
+              />
+            )}
+            {canValider && (
+              <Button
+                onClick={() => void handleAvancement()}
+                disabled={reponse === null || issue !== null || isValidating}
+              >
+                {isValidating ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                  <ArrowRight className="mr-2 h-4 w-4" />
+                )}
+                {t('intervention.pages.evaluationRisque.advance')}
+              </Button>
+            )}
           </CardContent>
         </Card>
       )}
@@ -282,7 +216,15 @@ export default function EvaluationRisquePage() {
       {isComplete && (
         <Card>
           <CardContent className="pt-6">
-            <div className="flex items-center justify-between gap-3">
+            {intervention.dangersMaitrises != null && (
+              <div className="mb-4 border-b border-gray-100 pb-4">
+                <DangersReponse
+                  maitrises={intervention.dangersMaitrises}
+                  evaluation={intervention.evaluationDangers}
+                />
+              </div>
+            )}
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3 text-green-700">
                 <CheckCircle2 className="h-6 w-6 shrink-0" />
                 <div>
@@ -294,8 +236,8 @@ export default function EvaluationRisquePage() {
               </div>
               {canViewSuivis && (
                 <Button onClick={() => navigate(`/interventions/${id}/suivis`)}>
-                  <ClipboardList className="mr-2 h-4 w-4" />
-                  {t('intervention.pages.evaluationRisque.complete.viewSuivis')}
+                  <ArrowRight className="mr-2 h-4 w-4" />
+                  {t('intervention.pages.evaluationRisque.advance')}
                 </Button>
               )}
             </div>

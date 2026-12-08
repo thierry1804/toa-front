@@ -34,6 +34,11 @@ export interface PermitTravailSummary {
   }
 }
 
+export interface ReponseEvaluationInput {
+  dangersMaitrises: boolean
+  evaluationDangers: DangerEntry[] | null
+}
+
 export interface Intervention {
   '@id'?: string
   id: string
@@ -43,6 +48,8 @@ export interface Intervention {
   createdBy: { id: number; email: string; name: string; firstname?: string }
   createdAt: string
   evaluations: EvaluationRisque[]
+  dangersMaitrises?: boolean | null
+  evaluationDangers?: DangerEntry[] | null
   suivisJournaliers?: SuiviJournalier[]
   suiviTerrainVersion?: number
 }
@@ -282,6 +289,8 @@ export interface InterventionDetailHse {
     id: string
     statut: StatutIntervention
     createdAt: string
+    dangersMaitrises?: boolean | null
+    evaluationDangers?: DangerEntry[] | null
   }
   permitTravail: {
     id: string

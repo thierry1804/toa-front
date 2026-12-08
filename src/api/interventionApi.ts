@@ -11,6 +11,7 @@ import type {
   EvaluationRisque,
   EvaluationRisqueInput,
   SuiviJournalier,
+  ReponseEvaluationInput,
   SuiviJournalierInput,
   SuiviJournalierUpdateInput,
   SuiviJournalierDocument,
@@ -65,8 +66,8 @@ export const interventionApi = {
       )
       .then((r) => r.data),
 
-  validerEvaluation: (id: string) =>
-    api.post<Intervention>(`/api/interventions/${id}/valider-evaluation`).then((r) => r.data),
+  validerEvaluation: (id: string, reponse: ReponseEvaluationInput) =>
+    api.post<Intervention>(`/api/interventions/${id}/valider-evaluation`, reponse).then((r) => r.data),
 
   getSuivis: (interventionId: string) =>
     withSnapshotFallback(

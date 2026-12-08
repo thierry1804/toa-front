@@ -2314,7 +2314,7 @@
         "notFound": "Intervention introuvable",
         "backToPermits": "Retour aux permis de travail",
         "title": "Évaluation des risques",
-        "description": "Réévaluation des risques identifiés pour cette intervention",
+        "description": "Vérification de la maîtrise des dangers avant de suivre l'avancement",
         "backToPermit": "Retour au permis",
         "permitSummary": {
           "title": "Résumé du permis de travail",
@@ -2326,17 +2326,11 @@
           "viewPlan": "Voir le plan",
           "evaluationStatus": "Statut d'évaluation"
         },
-        "reevaluation": {
-          "title": "Les dangers sont-ils maîtrisés ?",
-          "saving": "Enregistrement…"
-        },
-        "progress": {
-          "title": "Progression de la réévaluation",
-          "count": "{{reevaluated}} / {{total}} risques réévalués",
-          "warning": "Tous les risques doivent être réévalués avant validation",
-          "validateButton": "Valider l'évaluation",
-          "validateTooltip": "Complétez la réévaluation de tous les risques",
-          "allDone": "Tous les risques ont été réévalués"
+        "advance": "Avancement",
+        "dangersIssue": {
+          "empty": "Renseignez au moins un danger.",
+          "incomplete": "Complétez les quatre champs de chaque danger.",
+          "no_reduction": "L'évaluation finale doit réduire le niveau de risque."
         },
         "complete": {
           "title": "Évaluation complète",
@@ -2395,25 +2389,6 @@
         "avance": "Avancé",
         "enCours": "En cours",
         "faible": "Faible"
-      },
-      "evaluationRisqueTable": {
-        "empty": "Aucun risque à réévaluer.",
-        "headers": {
-          "description": "Risque",
-          "gravite": "Gravité",
-          "probabilite": "Probabilité",
-          "niveauRisque": "Niveau de risque",
-          "mesuresConfirmees": "Mesures confirmées",
-          "reevalue": "Réévalué"
-        },
-        "mesuresPlaceholder": "Décrire les mesures confirmées…",
-        "oui": "Oui",
-        "non": "Non",
-        "legend": {
-          "faible": "Faible",
-          "modere": "Modéré",
-          "eleve": "Élevé"
-        }
       },
       "niveauRisqueBadge": {
         "faible": "Faible",

@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { Card, CardContent } from '@/components/ui/Card'
 import Button from '@/components/ui/Button'
 import AvancementBadge from '@/components/intervention/AvancementBadge'
+import DangersReponse from '@/components/intervention/DangersReponse'
 import NiveauRisqueBadge from '@/components/intervention/NiveauRisqueBadge'
 import { usePermission } from '@/features/auth/usePermission'
 import { useInterventionSuiviHse } from '@/features/intervention/hooks/useIntervention'
@@ -79,6 +80,7 @@ export default function InterventionDetailHsePage() {
   }
 
   const { intervention, permitTravail, planPrevention, suiviJournaliers, evaluationRisques, avancementMoyen } = data
+  const hasReevaluations = evaluationRisques.items.some((e) => e.estReevalue)
 
   return (
     <div className="space-y-6">
@@ -188,6 +190,14 @@ export default function InterventionDetailHsePage() {
         </CardContent>
       </Card>
 
+      {intervention.dangersMaitrises != null && (
+        <Card>
+          <CardContent className="pt-4">
+            <DangersReponse maitrises={intervention.dangersMaitrises} evaluation={intervention.evaluationDangers} />
+          </CardContent>
+        </Card>
+      )}
+
       {/* Section 3 — Matrice risques (readonly) */}
       {evaluationRisques.count > 0 && (
         <Card>
@@ -208,7 +218,9 @@ export default function InterventionDetailHsePage() {
                   <th className="px-4 py-3 font-medium text-gray-600">{t('intervention.pages.detailHse.risquesSection.headers.gravite')}</th>
                   <th className="px-4 py-3 font-medium text-gray-600">{t('intervention.pages.detailHse.risquesSection.headers.probabilite')}</th>
                   <th className="px-4 py-3 font-medium text-gray-600">{t('intervention.pages.detailHse.risquesSection.headers.niveauRisque')}</th>
-                  <th className="px-4 py-3 font-medium text-gray-600">{t('intervention.pages.detailHse.risquesSection.headers.reevalue')}</th>
+                  {hasReevaluations && (
+                    <th className="px-4 py-3 font-medium text-gray-600">{t('intervention.pages.detailHse.risquesSection.headers.reevalue')}</th>
+                  )}
                   <th className="px-4 py-3 font-medium text-gray-600">{t('intervention.pages.detailHse.risquesSection.headers.mesures')}</th>
                 </tr>
               </thead>
@@ -221,11 +233,13 @@ export default function InterventionDetailHsePage() {
                     <td className="px-4 py-3">
                       <NiveauRisqueBadge niveauRisque={eval_.niveauRisque} />
                     </td>
-                    <td className="px-4 py-3 text-center">
-                      {eval_.estReevalue
-                        ? <CheckCircle className="h-4 w-4 text-green-600 inline" />
-                        : <span className="text-gray-400">—</span>}
-                    </td>
+                    {hasReevaluations && (
+                      <td className="px-4 py-3 text-center">
+                        {eval_.estReevalue
+                          ? <CheckCircle className="h-4 w-4 text-green-600 inline" />
+                          : <span className="text-gray-400">—</span>}
+                      </td>
+                    )}
                     <td className="px-4 py-3 text-xs text-gray-600 max-w-xs truncate">
                       {eval_.mesuresConfirmees ?? '—'}
                     </td>

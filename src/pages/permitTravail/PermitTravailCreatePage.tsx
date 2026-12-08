@@ -29,6 +29,7 @@ import { planPreventionApi } from '@/api/planPreventionApi'
 import { permitTravailApi } from '@/api/permitTravailApi'
 import { getPermitCreationTransition } from './permitCreationTransition'
 import { getDangersFormIssue } from '@/features/permitTravail/utils/dangersEvaluation'
+import DangersMaitrisesQuestion from '@/components/permitTravail/DangersMaitrisesQuestion'
 import type {
   PermitTravail,
   TypePermit,
@@ -828,31 +829,11 @@ function PermitTravailCreateForm() {
             )}
 
             {/* Question de contrôle avant soumission (R-22) */}
-            <div className="rounded-lg border-2 border-blue-200 bg-blue-50/40 px-4 py-4">
-              <p className="mb-3 text-sm font-semibold text-gray-900">Les dangers sont-ils efficacement maîtrisés ?</p>
-              <div className="flex gap-3">
-                {(['oui', 'non'] as const).map((answer) => (
-                  <button
-                    key={answer}
-                    type="button"
-                    aria-pressed={dangersMaitrises === answer}
-                    onClick={() => setDangersMaitrises(answer)}
-                    className={`min-w-24 rounded-lg border px-5 py-2 text-sm font-medium transition-colors ${
-                      dangersMaitrises === answer
-                        ? answer === 'oui'
-                          ? 'border-green-500 bg-green-500 text-white'
-                          : 'border-red-500 bg-red-500 text-white'
-                        : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400'
-                    }`}
-                  >
-                    {answer === 'oui' ? 'Oui' : 'Non'}
-                  </button>
-                ))}
-              </div>
-              {dangersMaitrises === 'oui' && (
-                <p className="mt-3 text-xs text-gray-600">Aucune saisie complémentaire : vous pouvez soumettre directement la demande.</p>
-              )}
-            </div>
+            <DangersMaitrisesQuestion
+              value={dangersMaitrises}
+              onChange={setDangersMaitrises}
+              yesHint="Aucune saisie complémentaire : vous pouvez soumettre directement la demande."
+            />
 
             {/* Formulaire d'évaluation des dangers — réponse « Non » (R-22) */}
             {dangersMaitrises === 'non' && (

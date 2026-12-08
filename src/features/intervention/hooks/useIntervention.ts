@@ -26,6 +26,7 @@ import type {
   ControleJournalierInput,
   ControleJournalierUpdateInput,
   Take5RecordInput,
+  ReponseEvaluationInput,
 } from '@/types/intervention'
 
 const SUIVI_REFETCH_MS = 60_000
@@ -128,7 +129,8 @@ export function useIntervention() {
   })
 
   const validerMutation = useMutation({
-    mutationFn: (id: string) => interventionApi.validerEvaluation(id),
+    mutationFn: ({ id, reponse }: { id: string; reponse: ReponseEvaluationInput }) =>
+      interventionApi.validerEvaluation(id, reponse),
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: [...INTERVENTION_KEY, data.id] })
       addToast({ message: 'Évaluation validée avec succès', type: 'success' })
@@ -148,18 +150,11 @@ export function useIntervention() {
     return updateRisqueMutation.mutateAsync({ interventionId, risqueId, data })
   }
 
-  const validerEvaluation = async (id: string): Promise<Intervention> => {
+  const validerEvaluation = async (id: string, reponse: ReponseEvaluationInput): Promise<Intervention> => {
     try {
-      return await validerMutation.mutateAsync(id)
+      return await validerMutation.mutateAsync({ id, reponse })
     } catch (err: unknown) {
-      const response = (err as { response?: { data?: { detail?: string; violations?: { risqueId: string; description: string }[] } } })
-        ?.response?.data
-      const detail = response?.detail ?? ''
-      if (detail.includes('risques non réévalués') || detail.includes('non_reevalues')) {
-        addToast({ message: 'Certains risques ne sont pas encore réévalués', type: 'error' })
-      } else {
-        addToast({ message: "Erreur lors de la validation de l'évaluation", type: 'error' })
-      }
+      addToast({ message: "Erreur lors de la validation de l'évaluation", type: 'error' })
       throw err
     }
   }

@@ -2314,7 +2314,7 @@
         "notFound": "Tsy hita ny fandraisana anjara",
         "backToPermits": "Miverina any amin'ny fahazoan-dalana asa",
         "title": "Fanombanana ny loza",
-        "description": "Fanombanana indray ny loza hita ho an'ity fandraisana anjara ity",
+        "description": "Fanamarinana ny fifehezana ny loza alohan'ny fanaraha-maso ny fandrosoana",
         "backToPermit": "Miverina any amin'ny fahazoan-dalana",
         "permitSummary": {
           "title": "Famintinana ny fahazoan-dalana asa",
@@ -2326,17 +2326,11 @@
           "viewPlan": "Jereo ny drafitra",
           "evaluationStatus": "Satan'ny fanombanana"
         },
-        "reevaluation": {
-          "title": "Voafehy ve ny loza ?",
-          "saving": "Mitahiry…"
-        },
-        "progress": {
-          "title": "Fandrosoan'ny fanombanana indray",
-          "count": "{{reevaluated}} / {{total}} loza voamboarina indray",
-          "warning": "Ny loza rehetra dia tsy maintsy voamboarina indray alohan'ny fanamarinana",
-          "validateButton": "Hamarino ny fanombanana",
-          "validateTooltip": "Fenoy ny fanombanana indray ny loza rehetra",
-          "allDone": "Voamboarina indray ny loza rehetra"
+        "advance": "Fandrosoana",
+        "dangersIssue": {
+          "empty": "Fenoy loza iray farafahakeliny.",
+          "incomplete": "Fenoy ny saha efatra ho an'ny loza tsirairay.",
+          "no_reduction": "Tokony hampihena ny haavon'ny loza ny tombana farany."
         },
         "complete": {
           "title": "Fanombanana vita",
@@ -2395,25 +2389,6 @@
         "avance": "Mandroso",
         "enCours": "Mandeha",
         "faible": "Ambany"
-      },
-      "evaluationRisqueTable": {
-        "empty": "Tsy misy risika hotombanana indray.",
-        "headers": {
-          "description": "Risika",
-          "gravite": "Halehiben'ny fahavoazana",
-          "probabilite": "Mety hitranga",
-          "niveauRisque": "Ambaratongan'ny risika",
-          "mesuresConfirmees": "Fepetra voamarina",
-          "reevalue": "Notombanana indray"
-        },
-        "mesuresPlaceholder": "Farito ny fepetra voamarina…",
-        "oui": "Eny",
-        "non": "Tsia",
-        "legend": {
-          "faible": "Ambany",
-          "modere": "Antonony",
-          "eleve": "Avo"
-        }
       },
       "niveauRisqueBadge": {
         "faible": "Ambany",
