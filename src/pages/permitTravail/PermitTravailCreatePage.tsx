@@ -22,7 +22,6 @@ import SiteCodeAutocomplete from '@/components/planning/SiteCodeAutocomplete'
 import InstallationsTable from '@/components/planPrevention/InstallationsTable'
 import RowPhotoCell from '@/components/planPrevention/RowPhotoCell'
 import { usePermitTravail, usePermitDocumentsRequis } from '@/features/permitTravail/hooks/usePermitTravail'
-import { useCategoriesRisqueAll } from '@/features/referentiel/hooks/useCategorieRisque'
 import { usePermission, useHasRole } from '@/features/auth/usePermission'
 import { useUiStore } from '@/store/ui.store'
 import { planPreventionApi } from '@/api/planPreventionApi'
@@ -35,7 +34,7 @@ import type {
   TypePermit,
   DocumentPermitTravail,
 } from '@/types/permitTravail'
-import type { PlanBySiteResult, RisqueRow, InstallationRow } from '@/types/planPrevention'
+import type { PlanBySiteResult, InstallationRow } from '@/types/planPrevention'
 import {
   TYPE_PERMIT_LABELS,
   getMissingDocumentTypes,
@@ -171,10 +170,6 @@ function PermitTravailCreateForm() {
     suggestedPlans.find((p) => p.id === selectedPlanId) ??
     (planVerrouille?.id === selectedPlanId ? planVerrouille : null)
 
-  // ── Categories for risk filter ────────────────────────────────────────────────
-  const { data: categoriesData } = useCategoriesRisqueAll()
-  const allCategories = useMemo(() => categoriesData?.member ?? [], [categoriesData?.member])
-
   // ── Derived ───────────────────────────────────────────────────────────────────
   const isNouveauSite = selectedPlan?.typeIntervention === 'Nouveau site'
   // Liste des installations et matériels utilisés : Permis Général, Nouveau site
@@ -188,36 +183,6 @@ function PermitTravailCreateForm() {
   const generalPermitId = selectedPlan?.permitGeneralId ?? null
   const generalRequisAvant = isNouveauSite && !generalPermitId
   const typePermisOptions: TypePermit[] = associes ? [associes.file[0]] : getTypePermisOptions(selectedPlan)
-
-  const matchingCatIds = useMemo(
-    () => new Set(allCategories.filter((c) => c.typePermis === typePermis).map((c) => c.id)),
-    [allCategories, typePermis],
-  )
-
-  const showAllRisks = isNouveauSite || typePermis === 'GENERAL' || matchingCatIds.size === 0
-
-  const allRisqueRows = useMemo((): RisqueRow[] =>
-    (selectedPlan?.risques ?? []).map((r) => ({
-      localId: r.id,
-      tachePlanifieeId: r.tachePlanifieeId ?? null,
-      description: r.description ?? '',
-      categorieIds: (r.categoriesRisque ?? []).map((iri) => iri.split('/').pop() ?? iri),
-      gravite: r.gravite ?? 1,
-      probabilite: r.probabilite ?? 1,
-      mesuresPreventives: r.mesuresPreventives ?? '',
-      risqueResiduel: r.risqueResiduel ?? null,
-    })),
-    [selectedPlan],
-  )
-
-  // Le filtre porte sur la relation categorieIds (categoriesRisque), pas sur le texte
-  // libre de description : un risque de mode operatoire (Modop) decrit le danger en
-  // prose et ne contient jamais de noms de categorie, donc un filtre texte l'excluait
-  // toujours a tort du prereplissage du permis Electrique/Hauteur (R-50).
-  const filteredRisqueRows = useMemo((): RisqueRow[] => {
-    if (showAllRisks) return allRisqueRows
-    return allRisqueRows.filter((r) => (r.categorieIds ?? []).some((id) => matchingCatIds.has(id)))
-  }, [allRisqueRows, showAllRisks, matchingCatIds])
 
   const siteInfo = useMemo(
     () =>
@@ -439,17 +404,6 @@ function PermitTravailCreateForm() {
 
     const transition = getPermitCreationTransition(processus, typePermis)
     setPermit(created)
-    // Reprend les risques identifiés du plan de prévention (description +
-    // mesures préventives) pour pré-remplir le champ "dangers" du permis —
-    // l'utilisateur peut toujours le modifier, ce n'est qu'un point de
-    // départ pour éviter une ressaisie complète.
-    const risqueSummary = filteredRisqueRows
-      .filter((r) => r.description)
-      .map((r) => (r.mesuresPreventives ? `${r.description} — ${r.mesuresPreventives}` : r.description))
-      .join('\n')
-    if (risqueSummary) {
-      setEvaluations((prev) => [{ ...prev[0], dangers: risqueSummary }, ...prev.slice(1)])
-    }
     setStep(transition.step)
   }
 
