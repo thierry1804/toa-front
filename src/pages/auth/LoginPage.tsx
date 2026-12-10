@@ -71,18 +71,11 @@ export default function LoginPage() {
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-bottom opacity-90"
       />
       <PwaReloadBanner />
-      <div className="relative z-10 flex justify-end px-4 pt-4 md:absolute md:right-[8%] md:top-8 md:p-0">
-        <img
-          src="/images/toa-logo.webp"
-          alt="TOA"
-          className="h-12 w-auto object-contain md:h-24"
-        />
-      </div>
       <div className="relative z-10 min-h-0 flex-1 flex items-center justify-center p-4">
         <div className="w-full max-w-md">
           <div className="mb-4 flex justify-center">
             <img
-              src="/images/te-aro-logo.svg"
+              src="/images/TOA.png"
               alt="T-eARO"
               className="h-40 w-auto object-contain"
             />
