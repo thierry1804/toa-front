@@ -58,6 +58,7 @@ export default function GestionListesPage() {
   const [nomError, setNomError] = useState('')
   const [typePermisInput, setTypePermisInput] = useState<'ELECTRIQUE' | 'HAUTEUR' | ''>('')
   const [parentIdInput, setParentIdInput] = useState('')
+  const [typeSiteInput, setTypeSiteInput] = useState<'APN' | 'API' | ''>('')
 
   const [deleteTarget, setDeleteTarget] = useState<CategorieRisque | null>(null)
 
@@ -74,6 +75,10 @@ export default function GestionListesPage() {
     : orderedCategories
   const totalItems = categories.length
 
+  const typeSiteById = new Map(allCategories.map((c) => [c.id, c.typeSite]))
+  const effectiveTypeSite = (c: CategorieRisque) =>
+    c.typeSite ?? (c.parentId ? typeSiteById.get(c.parentId) : null)
+
   const parentOptions = allCategories.filter((c) => !c.parentId && c.id !== editTarget?.id)
 
   const { mutate: create, isPending: creating } = useCreateCategorieRisque()
@@ -88,6 +93,7 @@ export default function GestionListesPage() {
     setNomError('')
     setTypePermisInput('')
     setParentIdInput('')
+    setTypeSiteInput('')
     setModalOpen(true)
   }
 
@@ -97,6 +103,7 @@ export default function GestionListesPage() {
     setNomError('')
     setTypePermisInput((cat.typePermis as 'ELECTRIQUE' | 'HAUTEUR' | '') ?? '')
     setParentIdInput(cat.parentId ?? '')
+    setTypeSiteInput(cat.typeSite ?? '')
     setModalOpen(true)
   }
 
@@ -107,6 +114,7 @@ export default function GestionListesPage() {
     setNomError('')
     setTypePermisInput('')
     setParentIdInput('')
+    setTypeSiteInput('')
   }
 
   const handleSave = () => {
@@ -123,6 +131,8 @@ export default function GestionListesPage() {
     const payload = {
       nom: trimmed,
       typePermis: typePermisInput || null,
+      // Les sous-catégories héritent du type de leur catégorie racine.
+      typeSite: parentIdInput ? null : typeSiteInput || null,
       parent: parentIdInput ? `/api/referentiel/categories-risque/${parentIdInput}` : null,
     }
 
@@ -254,6 +264,9 @@ export default function GestionListesPage() {
                         {t('referentiel.listes.headers.typePermis')}
                       </th>
                       <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">
+                        {t('referentiel.listes.headers.typeSite')}
+                      </th>
+                      <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">
                         {t('referentiel.listes.headers.createdAt')}
                       </th>
                       <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">
@@ -301,6 +314,18 @@ export default function GestionListesPage() {
                             <span className="text-xs text-gray-400">
                               {t('referentiel.listes.typePermis.none')}
                             </span>
+                          )}
+                        </td>
+                        <td className="px-4 py-3">
+                          {effectiveTypeSite(cat) ? (
+                            <span
+                              data-testid="type-site"
+                              className="inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800"
+                            >
+                              {effectiveTypeSite(cat)}
+                            </span>
+                          ) : (
+                            <span className="text-xs text-gray-400">—</span>
                           )}
                         </td>
                         <td className="px-4 py-3 text-sm text-gray-600">{formatDate(cat.createdAt)}</td>
@@ -375,6 +400,7 @@ export default function GestionListesPage() {
               {t('referentiel.listes.modal.parentLabel')}
             </label>
             <select
+              name="parent"
               value={parentIdInput}
               onChange={(e) => setParentIdInput(e.target.value)}
               className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
@@ -403,6 +429,24 @@ export default function GestionListesPage() {
             </select>
             <p className="mt-1 text-xs text-gray-500">{t('referentiel.listes.modal.typePermisHint')}</p>
           </div>
+          {!parentIdInput && (
+            <div>
+              <label className="mb-1 block text-sm font-medium text-gray-700">
+                {t('referentiel.listes.modal.typeSiteLabel')}
+              </label>
+              <select
+                name="typeSite"
+                value={typeSiteInput}
+                onChange={(e) => setTypeSiteInput(e.target.value as 'APN' | 'API' | '')}
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              >
+                <option value="">{t('referentiel.listes.modal.typeSiteNone')}</option>
+                <option value="APN">APN</option>
+                <option value="API">API</option>
+              </select>
+              <p className="mt-1 text-xs text-gray-500">{t('referentiel.listes.modal.typeSiteHint')}</p>
+            </div>
+          )}
           <div className="flex justify-end gap-3">
             <Button variant="secondary" onClick={closeModal} disabled={isSaving}>
               {t('referentiel.shared.cancel')}

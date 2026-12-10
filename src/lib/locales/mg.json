@@ -1080,6 +1080,7 @@
         "nom": "Anarana",
         "parent": "Sokajy ray aman-dreny",
         "typePermis": "Karazana fahazoan-dalana",
+        "typeSite": "Faritra arovana",
         "createdAt": "Daty famoronana",
         "updatedAt": "Daty fanovana"
       },
@@ -1099,7 +1100,10 @@
         "parentHint": "Avelao foana raha sokajy fototra ; raha tsy izany, safidio ny sokajy hisehoan'ity sokajy zana-tsokajy ity",
         "typePermisLabel": "Karazana fahazoan-dalana mifandray",
         "typePermisNone": "— Tsy misy (anjibeny) —",
-        "typePermisHint": "Ampiasaina hisivana ny loza amin'ny famoronana fahazoan-dalana"
+        "typePermisHint": "Ampiasaina hisivana ny loza amin'ny famoronana fahazoan-dalana",
+        "typeSiteLabel": "Faritra arovana (APN / API)",
+        "typeSiteNone": "— Tsy misy —",
+        "typeSiteHint": "APN : faritra arovana nasionaly ; API : iraisam-pirenena. Mihatra amin'ny zana-tsokajy, izay tsy maintsy foronina : tsy maintsy misafidy iray amin'ireo ny mpanome tolotra."
       },
       "deleteModal": {
         "title": "Fafana ny sokajy",

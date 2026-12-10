@@ -67,6 +67,7 @@ export interface CategorieRisque {
 export interface CategorieRisqueInput {
   nom: string
   typePermis?: 'ELECTRIQUE' | 'HAUTEUR' | null
+  typeSite?: 'APN' | 'API' | null
   parent?: string | null
 }
 
