@@ -9,6 +9,11 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
+      // Enregistrement géré à la main par useRegisterSW() dans PwaReloadBanner —
+      // l'auto-injection par défaut créait un second enregistrement du service
+      // worker, désynchronisé du premier : le clic sur "Recharger" agissait sur
+      // la mauvaise registration et ne faisait rien.
+      injectRegister: null,
       devOptions: {
         // Le service worker en dev masque les changements (cache) : activer explicitement avec
         // VITE_PWA_DEV=true uniquement pour tester le PWA / le hors-ligne.
