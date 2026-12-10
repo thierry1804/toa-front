@@ -115,14 +115,14 @@ function PermitRow({
       <ListTableCell compact className="text-gray-500">
         {permit.soumisAt
           ? new Date(permit.soumisAt).toLocaleString(locale)
-          : <span className="text-gray-400">—</span>}
+          : <span className="text-gray-400">-</span>}
       </ListTableCell>
       {showHseColumns && (
         <ListTableCell compact>
           {['VALIDE_HSE', 'EN_COURS', 'VALIDE'].includes(permit.statut) && permit.dateFinPrevue ? (
             <ExpirationBadge expiresAt={permit.dateFinPrevue} />
           ) : (
-            <span className="text-gray-400 text-sm">—</span>
+            <span className="text-gray-400 text-sm">-</span>
           )}
         </ListTableCell>
       )}

@@ -6,7 +6,7 @@ interface Props {
   evaluation?: DangerEntry[] | null
 }
 
-const NIVEAUX = { rouge: 'Élevé', jaune: 'Moyenne', vert: 'Faible', '': '—' } as const
+const NIVEAUX = { rouge: 'Élevé', jaune: 'Moyenne', vert: 'Faible', '': '-' } as const
 
 /** Réponse enregistrée à la question des dangers, avec l'évaluation saisie si « Non ». */
 export default function DangersReponse({ maitrises, evaluation }: Props) {

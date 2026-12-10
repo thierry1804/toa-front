@@ -169,13 +169,13 @@ function OverviewDashboardPage() {
   );
 
   const superAdminStatItems = [
-    { label: t("dashboard.kpis.plansValides"), value: kpis?.nbPlansValides ?? "—", href: "/prevention?statut=valides" },
-    { label: t("dashboard.kpis.nbPermis"), value: kpis?.nbPermisTotal ?? "—", href: "/permits-travail" },
-    { label: t("dashboard.kpis.permisValides"), value: kpis?.nbPermisValides ?? "—", href: "/permits-travail?statut=valides" },
-    { label: t("dashboard.kpis.permisClotures"), value: kpis?.nbPermisClotures ?? "—", href: "/permits-travail?statut=clotures" },
+    { label: t("dashboard.kpis.plansValides"), value: kpis?.nbPlansValides ?? "-", href: "/prevention?statut=valides" },
+    { label: t("dashboard.kpis.nbPermis"), value: kpis?.nbPermisTotal ?? "-", href: "/permits-travail" },
+    { label: t("dashboard.kpis.permisValides"), value: kpis?.nbPermisValides ?? "-", href: "/permits-travail?statut=valides" },
+    { label: t("dashboard.kpis.permisClotures"), value: kpis?.nbPermisClotures ?? "-", href: "/permits-travail?statut=clotures" },
     {
       label: t("dashboard.kpis.tauxCloture"),
-      value: kpis ? `${Math.round(kpis.tauxCloture * 100)}%` : "—",
+      value: kpis ? `${Math.round(kpis.tauxCloture * 100)}%` : "-",
       href: "/permits-travail?statut=clotures",
     },
   ];
@@ -225,7 +225,7 @@ function OverviewDashboardPage() {
 
   const profileStatItems = profileKpis.map((item) => ({
     label: t(`dashboard.kpis.${item.key}`),
-    value: item.value ?? "—",
+    value: item.value ?? "-",
     href: PROFILE_KPI_HREF[item.key],
   }));
 

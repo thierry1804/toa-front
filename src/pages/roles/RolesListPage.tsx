@@ -178,7 +178,7 @@ function RolesListPage() {
                           )}
                         </td>
                         <td className="hidden px-4 py-3 xl:table-cell">
-                          <span className="text-sm text-gray-500">{role.description ?? '—'}</span>
+                          <span className="text-sm text-gray-500">{role.description ?? '-'}</span>
                         </td>
                         <td className="hidden px-4 py-3 text-sm text-gray-600 md:table-cell">
                           {formatDate(role.createdAt)}

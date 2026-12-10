@@ -366,13 +366,13 @@ export default function PlanningFormPage() {
                 <Input
                   label={t('planning.form.actualStartDate')}
                   type={existing?.actualStartDate ? "datetime-local" : "text"}
-                  value={existing?.actualStartDate ? toLocalDatetimeInput(existing.actualStartDate) : "—"}
+                  value={existing?.actualStartDate ? toLocalDatetimeInput(existing.actualStartDate) : "-"}
                   disabled
                 />
                 <Input
                   label={t('planning.form.actualEndDate')}
                   type={existing?.actualEndDate ? "datetime-local" : "text"}
-                  value={existing?.actualEndDate ? toLocalDatetimeInput(existing.actualEndDate) : "—"}
+                  value={existing?.actualEndDate ? toLocalDatetimeInput(existing.actualEndDate) : "-"}
                   disabled
                 />
               </div>

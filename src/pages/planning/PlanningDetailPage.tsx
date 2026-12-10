@@ -119,8 +119,8 @@ export default function PlanningDetailPage() {
             {(plan.actualStartDate || plan.actualEndDate) && (
               <InfoRow
                 label={t("planning.detail.actualDates")}
-                value={`${plan.actualStartDate ? formatDate(plan.actualStartDate) : "—"} → ${
-                  plan.actualEndDate ? formatDate(plan.actualEndDate) : "—"
+                value={`${plan.actualStartDate ? formatDate(plan.actualStartDate) : "-"} → ${
+                  plan.actualEndDate ? formatDate(plan.actualEndDate) : "-"
                 }`}
               />
             )}

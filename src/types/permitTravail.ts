@@ -110,7 +110,7 @@ export const DOCUMENT_TYPE_LABELS: Record<TypeDocumentPermitTravail, string> = {
   PHOTO_AVANT_TRAVAUX:         "Photo avant travaux",
   PHOTO_APRES_TRAVAUX:         "Photo après travaux",
   PHOTO_DANGERS:               "Photos des dangers",
-  PHOTOS_INSTALLATIONS:        "Photos — installations et matériels utilisés",
+  PHOTOS_INSTALLATIONS:        "Photos - installations et matériels utilisés",
   ENV_TRI_DECHETS:             "Mise en place du tri des déchets",
   ENV_DELIMITATION_SITE:       "Délimitation du site avant travaux",
   ENV_ACCES_EXISTANT:          "Accès déjà existant sur site avant chantier",

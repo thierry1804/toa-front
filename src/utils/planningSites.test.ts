@@ -26,7 +26,7 @@ describe('planningSites', () => {
   })
 
   it('tient sur une ligne dans le diagramme de Gantt, code en premier', () => {
-    expect(planningSiteLine(one)).toBe('TAAN001 — Antanimena')
+    expect(planningSiteLine(one)).toBe('TAAN001 - Antanimena')
     expect(planningSiteLine(two)).toBe('TAAN001, …')
   })
 })

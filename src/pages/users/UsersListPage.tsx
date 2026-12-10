@@ -307,7 +307,7 @@ export default function UsersListPage() {
           <p className="mt-0.5 text-xs text-gray-500">
             {isPrestataireScoped
               ? t("users.listSubtitleEntreprise", {
-                  entreprise: scopedEntrepriseName ?? "—",
+                  entreprise: scopedEntrepriseName ?? "-",
                 })
               : t("users.listSubtitle", { count: stats.prestataires })}
           </p>

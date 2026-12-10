@@ -86,7 +86,7 @@ export default function MenusListPage() {
           </button>
           <span className="shrink-0">{hasChildren ? <Folder className="h-4 w-4 text-blue-500" /> : <File className="h-4 w-4 text-gray-400" />}</span>
           <span className="min-w-0 shrink text-sm text-gray-900 truncate">{menuItem.name}</span>
-          <span className="hidden sm:inline text-xs text-gray-400 shrink-0 truncate max-w-[120px]">{menuItem.route ?? '—'}</span>
+          <span className="hidden sm:inline text-xs text-gray-400 shrink-0 truncate max-w-[120px]">{menuItem.route ?? '-'}</span>
           <span className="hidden sm:inline text-xs text-gray-400 shrink-0">pos:{menuItem.position}</span>
           <div className="flex items-center gap-1 shrink-0 ml-auto">
             <TableIconButton

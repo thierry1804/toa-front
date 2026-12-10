@@ -142,7 +142,7 @@
       "noPlanMatch": "Tsy misy fandaharam-potoana mifanaraka amin'ny fikarohana",
       "saved": "Voatahiry ny fametrahana",
       "saveError": "Tsy voatahiry",
-      "none": "Tsy misy — hitan'ny mpandraharaha ny orinasa iray manontolo"
+      "none": "Tsy misy - hitan'ny mpandraharaha ny orinasa iray manontolo"
     },
     "description": "Fitantanana ny mpampiasa sy ny fidirana amin'ny sehatra",
     "stats": {
@@ -265,7 +265,7 @@
       "signatureChoisir": "Misafidy rakitra",
       "signatureUpload": "Tehirizo",
       "signatureApresCreation": "Azo atao ny manampy sonia aorian'ny famoronana ny kaonty.",
-      "signatureHint": "Endrika ekena: PNG, WebP — max 2 Mo",
+      "signatureHint": "Endrika ekena: PNG, WebP - max 2 Mo",
       "keepPassword": "Avelao banga ireo saha mba hitazona ny tenimiafina ankehitriny.",
       "prestataireInfo": "TOA miara-miasa amin'ny mpiasa mpiara-miombon'antoka. Ny mpiasa tsirairay dia tsy maintsy mameno drafitra fisorohana ary mahazo permis alohan'ny fitsabahana rehetra.",
       "entrepriseScopeHint": "Ny mpampiasa avy amin'ny {{entreprise}} ihany no azonao mitantana.",
@@ -430,7 +430,7 @@
       "all": "Ny sata rehetra"
     },
     "interventionTypes": {
-      "choose": "— Misafidiana karazana —",
+      "choose": "Misafidiana karazana",
       "values": {
         "Nouveau site": "Toerana vaovao",
         "Vie de Réseau": "Fiainan'ny tambajotra",
@@ -614,7 +614,7 @@
     },
     "detail": {
       "title": "Antsipirihin'ny drafitry ny fisorohana",
-      "description": "Vakiana ihany — tsy misy fanovana azo atao",
+      "description": "Vakiana ihany - tsy misy fanovana azo atao",
       "back": "Hiverina",
       "examinerBtn": "Hanamafy",
       "createPermitBtn": "Mamorona alalana",
@@ -690,7 +690,7 @@
       "modopRequired": "Tsy maintsy misy mode opératoire (MODOP) iray farafahakeliny alohan'ny handrosoana amin'ny dingana manaraka."
     },
     "toast": {
-      "refused": "Nolanihanina ny drafitra — notifian'ny mpanome tolotra",
+      "refused": "Nolanihanina ny drafitra - notifian'ny mpanome tolotra",
       "errorValidate": "Hadisoana tamin'ny fanamarinana HSE ny drafitra",
       "errorRefuse": "Hadisoana tamin'ny fandavana HSE ny drafitra",
       "errorExamine": "Hadisoana tamin'ny fitsirihana ny drafitra",
@@ -734,8 +734,8 @@
     },
     "charts": {
       "evolution": "Fivoarana nandritra ny {{nbMois}} volana",
-      "evolutionSite": " — {{site}}",
-      "evolutionAllSites": " — toerana rehetra",
+      "evolutionSite": " - {{site}}",
+      "evolutionAllSites": " - toerana rehetra",
       "noEvolution": "Tsy misy angona fandrosoan",
       "barSite": "Fandrosoana ankapoben'ny toerana",
       "pie": "Fizarana araka ny sata"
@@ -828,7 +828,7 @@
     "pending_one": "{{count}} miandry",
     "pending_other": "{{count}} miandry",
     "queued": "Voarakitra hors-ligne ny hetsika",
-    "planPending": "Novaina voarakitra hors-ligne — miandry ny fandrindrana amin'ny mpizara.",
+    "planPending": "Novaina voarakitra hors-ligne - miandry ny fandrindrana amin'ny mpizara.",
     "createRequiresNetwork": "Tsy maintsy misy tambajotra ny fanombohana drafitra vaovao (ny mpizara no manome ny laharana). Azo tanterahina kosa ary alefa hors-ligne ireo drafitra efa misy.",
     "synced_one": "{{count}} hetsika voarindra",
     "synced_other": "{{count}} hetsika voarindra",
@@ -892,7 +892,7 @@
     "view": "Jereo",
     "delete": "Fafao ny sary",
     "notApplicable": "N/A",
-    "notApplicableTitle": "Tsy ampiharina — tsy ilaina ny antontan-taratasy ho an'ity andalana ity",
+    "notApplicableTitle": "Tsy ampiharina - tsy ilaina ny antontan-taratasy ho an'ity andalana ity",
     "notApplicableDone": "Tsy ampiharina",
     "missing": "Tsy mbola misy",
     "photoCount_one": "{{count}} sary",
@@ -901,15 +901,15 @@
     "uploadedAtTime": "Nampiana tamin’ny {{time}}",
     "openDocument": "Sokafy",
     "capturedAt": "Nalaina tamin'ny {{date}}",
-    "cameraHint": "Sary alaina mivantana avy amin'ny fitaovana — azo atao ny maromaro",
+    "cameraHint": "Sary alaina mivantana avy amin'ny fitaovana - azo atao ny maromaro",
     "consulted": "Nojerena",
     "notConsulted": "Tokony hojerena",
     "uploadErrors": {
-      "capturedAtInvalid": "Tsy mety ny daty nakalana ny sary — tsy nalefa ny rakitra.",
-      "capturedAtInFuture": "Any aloha ny daty nakalana ny sary — jereo ny ora amin'ny fitaovana.",
+      "capturedAtInvalid": "Tsy mety ny daty nakalana ny sary - tsy nalefa ny rakitra.",
+      "capturedAtInFuture": "Any aloha ny daty nakalana ny sary - jereo ny ora amin'ny fitaovana.",
       "capturedAtTooOld": "Nolavina ny rakitra : mihoatra ny 30 andro ny daty nakalana azy. Makà sary vaovao.",
-      "unsupportedType": "Tsy ekena ity karazana rakitra ity ({{name}}) — PDF, JPEG, PNG na WebP no azo ampiasaina.",
-      "tooLarge": "Lehibe loatra ny rakitra ({{name}}) — 10 Mo no fara-fahamehana."
+      "unsupportedType": "Tsy ekena ity karazana rakitra ity ({{name}}) - PDF, JPEG, PNG na WebP no azo ampiasaina.",
+      "tooLarge": "Lehibe loatra ny rakitra ({{name}}) - 10 Mo no fara-fahamehana."
     }
   },
   "errors": {
@@ -1008,7 +1008,7 @@
       "import": {
         "button": "Hampiditra fichier KMZ",
         "loading": "Fandefasana ...",
-        "hint": "Format ekena : .kmz (Google Earth) — max 20 MB",
+        "hint": "Format ekena : .kmz (Google Earth) - max 20 MB",
         "success": "{{count}} toerana nampidirina",
         "ignored": "· {{count}} tsy nampidirina (tsy misy coordinates)",
         "error": "Nisy olana tamin'ny fampidirana",
@@ -1017,7 +1017,7 @@
       "importSpreadsheet": {
         "button": "Hampiditra fichier CSV/Excel",
         "loading": "Famakafakana ...",
-        "hint": "Format ekena : .csv, .xlsx — max 20 MB",
+        "hint": "Format ekena : .csv, .xlsx - max 20 MB",
         "success": "{{count}} toerana nampidirina",
         "error": "Nisy olana tamin'ny fampidirana",
         "formatError": "Format CSV na XLSX ilaina (.csv, .xlsx)",
@@ -1084,11 +1084,11 @@
         "createdAt": "Daty famoronana",
         "updatedAt": "Daty fanovana"
       },
-      "rootCategory": "— Sokajy fototra —",
+      "rootCategory": "Sokajy fototra",
       "typePermis": {
         "electrique": "Herinaratra",
         "hauteur": "Haavo",
-        "none": "—"
+        "none": "-"
       },
       "modal": {
         "createTitle": "Sokajy loza vaovao",
@@ -1096,14 +1096,15 @@
         "nomLabel": "Anarana",
         "nomPlaceholder": "Oh. : Loza herinaratra",
         "parentLabel": "Sokajy ray aman-dreny",
-        "parentNone": "— Tsy misy (sokajy fototra) —",
+        "parentNone": "Tsy misy (sokajy fototra)",
         "parentHint": "Avelao foana raha sokajy fototra ; raha tsy izany, safidio ny sokajy hisehoan'ity sokajy zana-tsokajy ity",
         "typePermisLabel": "Karazana fahazoan-dalana mifandray",
-        "typePermisNone": "— Tsy misy (anjibeny) —",
+        "typePermisNone": "Tsy misy (anjibeny)",
         "typePermisHint": "Ampiasaina hisivana ny loza amin'ny famoronana fahazoan-dalana",
         "typeSiteLabel": "Faritra arovana (APN / API)",
-        "typeSiteNone": "— Tsy misy —",
-        "typeSiteHint": "APN : faritra arovana nasionaly ; API : iraisam-pirenena. Mihatra amin'ny zana-tsokajy, izay tsy maintsy foronina : tsy maintsy misafidy iray amin'ireo ny mpanome tolotra."
+        "typeSiteNone": "Tsy misy",
+        "typeSiteInherit": "Mitovy amin'ny sokajy ray aman-dreny ({{type}})",
+        "typeSiteHint": "APN : faritra arovana nasionaly ; API : iraisam-pirenena. Ny zana-tsokajy tsy misy sanda dia maka ny an'ny sokajy ray aman-dreny."
       },
       "deleteModal": {
         "title": "Fafana ny sokajy",
@@ -1161,7 +1162,7 @@
       "create": "Hamorona",
       "saving": "Mitahiry…",
       "deleting": "Mamafa…",
-      "pagination": "Pejy {{page}} / {{totalPages}} — {{count}} fidirana",
+      "pagination": "Pejy {{page}} / {{totalPages}} - {{count}} fidirana",
       "prev": "Teo aloha",
       "next": "Manaraka",
       "nomRequired": "Ny anarana dia tsy maintsy fenoina",
@@ -1839,7 +1840,7 @@
   "layout": {
     "routeGuard": {
       "unauthorized": "Tsy manan-jo hiditra amin'ity pejy ity",
-      "permissionsUnavailable": "Tsy azo atao ny fanamarinana ny alalana — fidirana tsy voafetra vonjimaika."
+      "permissionsUnavailable": "Tsy azo atao ny fanamarinana ny alalana - fidirana tsy voafetra vonjimaika."
     },
     "sidebar": {
       "menuUnavailable": "Tsy azo ampiasaina ny menio",
@@ -2047,7 +2048,7 @@
       }
     },
     "suivi": {
-      "title": "Fanaraha-maso ny fampiasana — Permis asa",
+      "title": "Fanaraha-maso ny fampiasana - Permis asa",
       "description": "Tabilao hetsika, havaozina isaky ny 60 segondra",
       "applyFilters": "Ampiharo",
       "resetFilters": "Averina",
@@ -2097,7 +2098,7 @@
         "commentPlaceholder": "Antony fanakatonana, fanamarihana amin'ny fandraisana…",
         "accordClientLabel": "Nahazoana ny faneken'ny mpanjifa",
         "confirmLabel": "Handefa ny fanakatonana",
-        "errorMessage": "Nisy hadisoana tamin'ny fanakatonana — hamarino ny zo na ny satan'ny permis."
+        "errorMessage": "Nisy hadisoana tamin'ny fanakatonana - hamarino ny zo na ny satan'ny permis."
       },
       "refuserModal": {
         "title": "Hanilika ny permis {{reference}}",
@@ -2119,7 +2120,7 @@
         "expirationLabel": "Daty fahataperana"
       },
       "pvRefuserModal": {
-        "title": "Hanilika ny PV — {{reference}}",
+        "title": "Hanilika ny PV - {{reference}}",
         "banner": "Ho avoitran'ny mailaka ny mpanome tolotra ary tsy maintsy hanakatona indray ny permis.",
         "commentLabel": "Antony ny fandavana",
         "commentRequiredMessage": "Ilaina ny antony ny fandavana.",
@@ -2128,7 +2129,7 @@
         "errorMessage": "Nisy hadisoana tamin'ny fandavana ny PV fandraisana."
       },
       "pvValiderModal": {
-        "title": "Hanamafy ny PV — {{reference}}",
+        "title": "Hanamafy ny PV - {{reference}}",
         "descriptionPrefix": "Hamarina ny fanamarinana ny PV fandraisana ho an'ny permis",
         "commentPlaceholder": "Fanamarihana amin'ny fandraisana...",
         "confirmLabel": "Hanamafy ny PV",
@@ -2159,7 +2160,7 @@
       },
       "documentUploadZone": {
         "uploadedCheck": "Antontan-taratasy nalefa ✓",
-        "formatsHint": "PDF, JPG/JPEG — tarihina eto na tsindrio mba hisafidianana",
+        "formatsHint": "PDF, JPG/JPEG - tarihina eto na tsindrio mba hisafidianana",
         "downloadButton": "Hisintona",
         "uploading": "Alefa...",
         "replaceButton": "Soloina",
@@ -2173,7 +2174,7 @@
           "statutChange": "Fiovan'ny sata",
           "pdfGenere": "PDF noforonina"
         },
-        "titleWithRef": "Tantara — {{reference}}",
+        "titleWithRef": "Tantara - {{reference}}",
         "titleDefault": "Tantara",
         "dateLabel": "Daty",
         "csvButton": "CSV",
@@ -2195,7 +2196,7 @@
         "evaluationFinaleLabel": "Fanombanana farany ny loza",
         "saveButtonSaving": "Tehirizina…",
         "saveButtonSaved": "✓ Voarakitra",
-        "saveButtonError": "Hadisoana — andramo indray",
+        "saveButtonError": "Hadisoana - andramo indray",
         "saveButtonDefault": "Tehirizo",
         "saveErrorText": "Tsy voarakitra. Hamarino ny fifandraisanao aterineto.",
         "certifyPrefix": "Izaho, mpanao sonia etsy ambany,",
@@ -2310,7 +2311,7 @@
           "doublon": "Fanaraha-maso ny {{date}} efa voarakitra.",
           "evaluationRequise": "Fanombanana loza ilaina alohan'ny fidirana amin'ny fanaraha-maso.",
           "motifRequis": "Antony tsy vita tsy maintsy fenoina.",
-          "avancementInvalide": "Isan-jato fandrosoana tsy mety (0–100)."
+          "avancementInvalide": "Isan-jato fandrosoana tsy mety (0-100)."
         }
       },
       "evaluationRisque": {
@@ -2345,7 +2346,7 @@
       "detailHse": {
         "notFound": "Tsy hita ny fandraisana anjara",
         "headerFallbackTitle": "Fandraisana anjara {{id}}",
-        "headerDescription": "Fanaraha-maso HSE — toerana {{site}}",
+        "headerDescription": "Fanaraha-maso HSE - toerana {{site}}",
         "statutLabel": "Sata",
         "permitReferenceLabel": "Laharana fahazoan-dalana",
         "typeLabel": "Karazana",
@@ -2462,8 +2463,8 @@
           "introElectrique": "Mila fanamarinana isan'andro alohan'ny fanamarinana ny fandraisana anjara ity fahazoan-dalana momba ny asa herinaratra ity.",
           "introHauteur": "Mila fanamarinana isan'andro alohan'ny fanamarinana ny fandraisana anjara ity fahazoan-dalana momba ny asa avo ity.",
           "button": "Manao ny fanamarinana isan'andro",
-          "titleElectrique": "Fanamarinana isan'andro — Asa herinaratra",
-          "titleHauteur": "Fanamarinana isan'andro — Asa avo"
+          "titleElectrique": "Fanamarinana isan'andro - Asa herinaratra",
+          "titleHauteur": "Fanamarinana isan'andro - Asa avo"
         },
         "finalValidationSection": {
           "label": "Manamarina ity andro fandraisana anjara ity",
@@ -2475,7 +2476,7 @@
       },
       "take5Form": {
         "header": {
-          "title": "Take 5 — Fandinihana alohan'ny fandraisana anjara",
+          "title": "Take 5 - Fandinihana alohan'ny fandraisana anjara",
           "subtitle": "Ajanona, Jereo, Diniho, Fehezo, Mandehana"
         },
         "generalInfo": {
@@ -2651,7 +2652,7 @@
         "delaiCdp": "Faharetan'ny fanamarinana CdP"
       },
       "statsJournalieres": {
-        "title": "Statistika isan'andro — {{site}} ({{date}})",
+        "title": "Statistika isan'andro - {{site}} ({{date}})",
         "actives": "Fandraisana anjara mavitrika",
         "avancementMoyen": "Fandrosoana salan'isa",
         "suivisJour": "Fanaraha-maso voarakitra androany"

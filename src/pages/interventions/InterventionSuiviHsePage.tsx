@@ -55,7 +55,7 @@ function StatutBadge({ statut }: { statut: StatutIntervention }) {
 }
 
 function relativeDays(dateStr: string | null, t: (key: string, opts?: Record<string, unknown>) => string): string {
-  if (!dateStr) return '—'
+  if (!dateStr) return '-'
   const diff = Math.floor((Date.now() - new Date(dateStr).getTime()) / 86_400_000)
   if (diff === 0) return t('interventions.suiviHse.relativeDays.today')
   if (diff === 1) return t('interventions.suiviHse.relativeDays.oneDay')
@@ -222,10 +222,10 @@ export default function InterventionSuiviHsePage() {
 
       <StatStrip
         items={[
-          { label: t('interventions.suiviHse.stats.total'), value: dashboard?.totalInterventions ?? '—' },
+          { label: t('interventions.suiviHse.stats.total'), value: dashboard?.totalInterventions ?? '-' },
           {
             label: t('interventions.suiviHse.stats.avancementMoyen'),
-            value: avancementMoyen !== undefined ? `${avancementMoyen}%` : '—',
+            value: avancementMoyen !== undefined ? `${avancementMoyen}%` : '-',
           },
           { label: t('interventions.suiviHse.stats.enCours'), value: parStatut.EN_COURS ?? 0 },
           { label: t('interventions.suiviHse.stats.terminees'), value: parStatut.TERMINEE ?? 0 },
@@ -234,14 +234,14 @@ export default function InterventionSuiviHsePage() {
 
       <StatStrip
         items={[
-          { label: t('interventions.suiviHse.stats.pvValides'), value: kpis?.nbPermisCloturesValides ?? '—' },
+          { label: t('interventions.suiviHse.stats.pvValides'), value: kpis?.nbPermisCloturesValides ?? '-' },
           {
             label: t('interventions.suiviHse.stats.tauxCloture'),
-            value: kpis !== undefined ? `${Math.round(kpis.tauxCloture * 100)}%` : '—',
+            value: kpis !== undefined ? `${Math.round(kpis.tauxCloture * 100)}%` : '-',
           },
           {
             label: t('interventions.suiviHse.stats.delaiCdp'),
-            value: kpis !== undefined ? `${Math.round(kpis.delaiMoyenValidationCdp)} j` : '—',
+            value: kpis !== undefined ? `${Math.round(kpis.delaiMoyenValidationCdp)} j` : '-',
           },
         ]}
       />
@@ -319,9 +319,9 @@ export default function InterventionSuiviHsePage() {
                     onClick={() => navigate(`/interventions/${item.id}/suivi-hse`)}
                   >
                     <td className="px-4 py-3 font-mono text-xs font-medium text-gray-900">
-                      {item.permitReference ?? '—'}
+                      {item.permitReference ?? '-'}
                     </td>
-                    <td className="px-4 py-3 text-gray-600">{item.codeSite ?? '—'}</td>
+                    <td className="px-4 py-3 text-gray-600">{item.codeSite ?? '-'}</td>
                     <td className="px-4 py-3">
                       <StatutBadge statut={item.statut} />
                     </td>

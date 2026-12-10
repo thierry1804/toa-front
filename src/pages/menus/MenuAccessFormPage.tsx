@@ -54,7 +54,7 @@ export default function MenuAccessFormPage() {
 
   const menuOptions = (allMenus ?? []).map((m) => ({
     value: m['@id'],
-    label: `${'— '.repeat(m.parent ? 1 : 0)}${m.name}`,
+    label: `${'- '.repeat(m.parent ? 1 : 0)}${m.name}`,
   }))
 
   const handleSubmit = (e: React.FormEvent) => {

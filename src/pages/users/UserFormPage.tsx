@@ -635,7 +635,7 @@ export default function UserFormPage() {
                 error={errors.entrepriseId}
                 required
                 options={[
-                  { value: "", label: "— Sélectionner une entreprise —" },
+                  { value: "", label: "Sélectionner une entreprise" },
                   ...entreprises.map((ent) => ({
                     value: ent["@id"],
                     label: ent.nom,
@@ -687,7 +687,7 @@ export default function UserFormPage() {
                       }}
                       disabled={isPrestataireScoped}
                       options={[
-                        { value: "", label: "— Sélectionner une entreprise —" },
+                        { value: "", label: "Sélectionner une entreprise" },
                         ...selectableEntreprises.map((ent) => ({
                           value: ent['@id'],
                           label: ent.nom,

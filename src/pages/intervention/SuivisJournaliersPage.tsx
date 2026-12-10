@@ -136,8 +136,8 @@ export default function SuivisJournaliersPage() {
                     {filtered.map((intervention) => {
                       const permit =
                         typeof intervention.permitTravail === 'object' ? intervention.permitTravail : null
-                      const ref = permit?.reference ?? intervention.permitTravailId ?? '—'
-                      const site = permit?.codeSite ?? '—'
+                      const ref = permit?.reference ?? intervention.permitTravailId ?? '-'
+                      const site = permit?.codeSite ?? '-'
 
                       return (
                         <tr key={intervention.id} className="hover:bg-gray-50">
@@ -172,8 +172,8 @@ export default function SuivisJournaliersPage() {
                 {filtered.map((intervention) => {
                   const permit =
                     typeof intervention.permitTravail === 'object' ? intervention.permitTravail : null
-                  const ref = permit?.reference ?? intervention.permitTravailId ?? '—'
-                  const site = permit?.codeSite ?? '—'
+                  const ref = permit?.reference ?? intervention.permitTravailId ?? '-'
+                  const site = permit?.codeSite ?? '-'
 
                   return (
                     <ClickableCard

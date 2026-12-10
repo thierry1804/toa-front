@@ -234,15 +234,15 @@ export default function ProfilePage() {
           <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <dt className="text-xs font-medium text-gray-500">{t("profile.identity.name")}</dt>
-              <dd className="text-sm text-gray-900">{fullName || "—"}</dd>
+              <dd className="text-sm text-gray-900">{fullName || "-"}</dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-gray-500">{t("profile.identity.email")}</dt>
-              <dd className="text-sm text-gray-900">{authUser?.email ?? "—"}</dd>
+              <dd className="text-sm text-gray-900">{authUser?.email ?? "-"}</dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-gray-500">{t("profile.identity.role")}</dt>
-              <dd className="text-sm text-gray-900">{roleLabel || "—"}</dd>
+              <dd className="text-sm text-gray-900">{roleLabel || "-"}</dd>
             </div>
             {!isLoading && me?.entrepriseName && (
               <div>

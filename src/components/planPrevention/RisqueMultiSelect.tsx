@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronDown, X, Search } from 'lucide-react'
 import type { CategorieRisque } from '@/types/referentiel'
+import { resolveTypeSite } from '@/utils/apnApiRisk'
 
 interface Props {
   categories: CategorieRisque[]
@@ -15,6 +16,19 @@ function buildDescription(byId: Map<string, CategorieRisque>, ids: string[]): st
     .map((id) => byId.get(id)?.nom)
     .filter((nom): nom is string => Boolean(nom))
     .join(', ')
+}
+
+function ApnApiBadge({ category, byId }: { category: CategorieRisque; byId: Map<string, CategorieRisque> }) {
+  const type = resolveTypeSite(category, byId)
+  if (!type) return null
+  return (
+    <span
+      data-testid="type-site"
+      className="shrink-0 rounded-full bg-green-100 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-green-800"
+    >
+      {type}
+    </span>
+  )
 }
 
 export default function RisqueMultiSelect({
@@ -106,14 +120,15 @@ export default function RisqueMultiSelect({
     return (
       <div className="flex min-h-[36px] flex-wrap gap-1.5">
         {selectedItems.length === 0 ? (
-          <span className="text-sm italic text-gray-400">—</span>
+          <span className="text-sm italic text-gray-400">-</span>
         ) : (
           selectedItems.map((c) => (
             <span
               key={c.id}
-              className="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs text-blue-800"
+              className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-1 text-xs text-blue-800"
             >
               {c.nom}
+              <ApnApiBadge category={c} byId={byId} />
             </span>
           ))
         )}
@@ -171,6 +186,7 @@ export default function RisqueMultiSelect({
                         className="h-4 w-4 shrink-0 rounded border-gray-300 text-blue-600"
                       />
                       <span className="text-sm font-medium text-gray-800">{root.nom}</span>
+                      <ApnApiBadge category={root} byId={byId} />
                     </label>
                     {expanded && children.length > 0 && (
                       <div className="pb-1">
@@ -186,6 +202,7 @@ export default function RisqueMultiSelect({
                               className="h-4 w-4 shrink-0 rounded border-gray-300 text-blue-600"
                             />
                             <span className="text-sm text-gray-600">{child.nom}</span>
+                            <ApnApiBadge category={child} byId={byId} />
                           </label>
                         ))}
                       </div>
@@ -231,6 +248,7 @@ export default function RisqueMultiSelect({
                 className="inline-flex max-w-full items-center gap-1 rounded-md bg-blue-50 px-2 py-0.5 text-xs text-blue-800"
               >
                 <span className="truncate">{c.nom}</span>
+                <ApnApiBadge category={c} byId={byId} />
                 <button
                   type="button"
                   onClick={(e) => remove(c.id, e)}

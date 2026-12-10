@@ -77,7 +77,7 @@ export default function PlanningSectionManager({
             <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {readonly ? (
                 <p className="text-sm font-semibold text-gray-900 col-span-2">
-                  {(lang === 'mg' && section.libelleMg) ? section.libelleMg : section.libelle || '—'}
+                  {(lang === 'mg' && section.libelleMg) ? section.libelleMg : section.libelle || '-'}
                 </p>
               ) : (
                 <div className="col-span-2">

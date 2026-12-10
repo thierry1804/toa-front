@@ -142,7 +142,7 @@
       "noPlanMatch": "Aucune planification ne correspond à la recherche",
       "saved": "Affectation enregistrée",
       "saveError": "Enregistrement impossible",
-      "none": "Aucun — l'agent voit toute l'entreprise"
+      "none": "Aucun - l'agent voit toute l'entreprise"
     },
     "description": "Gestion des utilisateurs et des accès à la plateforme",
     "stats": {
@@ -265,7 +265,7 @@
       "signatureChoisir": "Choisir un fichier",
       "signatureUpload": "Enregistrer",
       "signatureApresCreation": "La signature peut être ajoutée après la création du compte.",
-      "signatureHint": "Formats acceptés : PNG, WebP — max 2 Mo",
+      "signatureHint": "Formats acceptés : PNG, WebP - max 2 Mo",
       "keepPassword": "Laissez les champs vides pour conserver le mot de passe actuel.",
       "prestataireInfo": "TOA travaille avec des prestataires partenaires. Chaque prestataire doit remplir un plan de prévention et obtenir un permis avant chaque intervention.",
       "entrepriseScopeHint": "Vous ne pouvez gérer que les utilisateurs de {{entreprise}}.",
@@ -430,7 +430,7 @@
       "all": "Tous les statuts"
     },
     "interventionTypes": {
-      "choose": "— Choisir un type —",
+      "choose": "Choisir un type",
       "values": {
         "Nouveau site": "Nouveau site",
         "Vie de Réseau": "Vie de Réseau",
@@ -614,7 +614,7 @@
     },
     "detail": {
       "title": "Détail du plan de prévention",
-      "description": "Lecture seule — aucune modification possible",
+      "description": "Lecture seule - aucune modification possible",
       "back": "Retour",
       "examinerBtn": "Valider",
       "createPermitBtn": "Créer un permis",
@@ -690,7 +690,7 @@
       "modopRequired": "Au moins un mode opératoire (MODOP) est obligatoire avant de passer à l'étape suivante."
     },
     "toast": {
-      "refused": "Plan refusé — prestataire notifié",
+      "refused": "Plan refusé - prestataire notifié",
       "errorValidate": "Erreur lors de la validation HSE du plan",
       "errorRefuse": "Erreur lors du refus HSE du plan",
       "errorExamine": "Erreur lors de l'examen du plan",
@@ -734,8 +734,8 @@
     },
     "charts": {
       "evolution": "Évolution sur {{nbMois}} mois",
-      "evolutionSite": " — {{site}}",
-      "evolutionAllSites": " — tous sites",
+      "evolutionSite": " - {{site}}",
+      "evolutionAllSites": " - tous sites",
       "noEvolution": "Aucune donnée d'évolution",
       "barSite": "Avancement moyen par site",
       "pie": "Répartition par statut"
@@ -828,7 +828,7 @@
     "pending_one": "{{count}} en attente",
     "pending_other": "{{count}} en attente",
     "queued": "Action sauvegardée hors ligne",
-    "planPending": "Modifications enregistrées hors ligne — en attente de synchronisation avec le serveur.",
+    "planPending": "Modifications enregistrées hors ligne - en attente de synchronisation avec le serveur.",
     "createRequiresNetwork": "Un nouveau plan doit être démarré avec une connexion (la référence est attribuée par le serveur). Vous pouvez en revanche compléter et soumettre vos brouillons existants hors ligne.",
     "synced_one": "{{count}} action synchronisée",
     "synced_other": "{{count}} actions synchronisées",
@@ -892,7 +892,7 @@
     "view": "Voir",
     "delete": "Supprimer la photo",
     "notApplicable": "N/A",
-    "notApplicableTitle": "Non applicable — aucune pièce requise pour cette ligne",
+    "notApplicableTitle": "Non applicable - aucune pièce requise pour cette ligne",
     "notApplicableDone": "Non applicable",
     "missing": "Pièce manquante",
     "photoCount_one": "{{count}} photo",
@@ -901,15 +901,15 @@
     "capturedAtTime": "Prise à {{time}}",
     "uploadedAtTime": "Ajoutée à {{time}}",
     "openDocument": "Ouvrir",
-    "cameraHint": "Photo prise directement depuis l'appareil — plusieurs photos possibles",
+    "cameraHint": "Photo prise directement depuis l'appareil - plusieurs photos possibles",
     "consulted": "Consulté",
     "notConsulted": "À consulter",
     "uploadErrors": {
-      "capturedAtInvalid": "Date de prise de vue invalide — le fichier n'a pas été envoyé.",
-      "capturedAtInFuture": "La date de prise de vue est dans le futur — vérifiez l'heure de l'appareil.",
+      "capturedAtInvalid": "Date de prise de vue invalide - le fichier n'a pas été envoyé.",
+      "capturedAtInFuture": "La date de prise de vue est dans le futur - vérifiez l'heure de l'appareil.",
       "capturedAtTooOld": "Fichier refusé : sa date de prise de vue dépasse 30 jours. Prenez une nouvelle photo.",
-      "unsupportedType": "Format non accepté ({{name}}) — utilisez PDF, JPEG, PNG ou WebP.",
-      "tooLarge": "Fichier trop volumineux ({{name}}) — 10 Mo maximum."
+      "unsupportedType": "Format non accepté ({{name}}) - utilisez PDF, JPEG, PNG ou WebP.",
+      "tooLarge": "Fichier trop volumineux ({{name}}) - 10 Mo maximum."
     }
   },
   "errors": {
@@ -1008,7 +1008,7 @@
       "import": {
         "button": "Importer un fichier KMZ",
         "loading": "Import en cours...",
-        "hint": "Format accepté : .kmz (Google Earth) — max 20 MB",
+        "hint": "Format accepté : .kmz (Google Earth) - max 20 MB",
         "success": "{{count}} site(s) importé(s) avec succès",
         "ignored": "· {{count}} ignoré(s) (sans coordonnées)",
         "error": "Erreur lors de l'import du fichier KMZ",
@@ -1017,7 +1017,7 @@
       "importSpreadsheet": {
         "button": "Importer un fichier CSV/Excel",
         "loading": "Analyse en cours...",
-        "hint": "Formats acceptés : .csv, .xlsx — max 20 MB",
+        "hint": "Formats acceptés : .csv, .xlsx - max 20 MB",
         "success": "{{count}} site(s) importé(s) avec succès",
         "error": "Erreur lors de l'import du fichier",
         "formatError": "Format CSV ou XLSX requis (.csv, .xlsx)",
@@ -1084,11 +1084,11 @@
         "createdAt": "Date création",
         "updatedAt": "Date modification"
       },
-      "rootCategory": "— Catégorie racine —",
+      "rootCategory": "Catégorie racine",
       "typePermis": {
         "electrique": "Électrique",
         "hauteur": "Hauteur",
-        "none": "—"
+        "none": "-"
       },
       "modal": {
         "createTitle": "Nouvelle catégorie de risque",
@@ -1096,14 +1096,15 @@
         "nomLabel": "Nom",
         "nomPlaceholder": "Ex. : Risque électrique",
         "parentLabel": "Catégorie parente",
-        "parentNone": "— Aucune (catégorie racine) —",
+        "parentNone": "Aucune (catégorie racine)",
         "parentHint": "Laisser vide pour créer une catégorie racine ; sinon, choisissez la catégorie sous laquelle cette sous-catégorie doit apparaître",
         "typePermisLabel": "Type permis associé",
-        "typePermisNone": "— Aucun (général) —",
+        "typePermisNone": "Aucun (général)",
         "typePermisHint": "Utilisé pour filtrer les risques lors de la création de permis",
         "typeSiteLabel": "Aire protégée (APN / API)",
-        "typeSiteNone": "— Aucune —",
-        "typeSiteHint": "APN : aire protégée nationale ; API : internationale. S'applique aux sous-catégories, qu'il faut créer : le prestataire doit en sélectionner une."
+        "typeSiteNone": "Aucune",
+        "typeSiteInherit": "Comme la catégorie parente ({{type}})",
+        "typeSiteHint": "APN : aire protégée nationale ; API : internationale. Une sous-catégorie sans valeur reprend celle de sa catégorie parente."
       },
       "deleteModal": {
         "title": "Supprimer la catégorie",
@@ -1161,7 +1162,7 @@
       "create": "Créer",
       "saving": "Enregistrement…",
       "deleting": "Suppression…",
-      "pagination": "Page {{page}} / {{totalPages}} — {{count}} entrées",
+      "pagination": "Page {{page}} / {{totalPages}} - {{count}} entrées",
       "prev": "Précédent",
       "next": "Suivant",
       "nomRequired": "Le nom est obligatoire",
@@ -1839,7 +1840,7 @@
   "layout": {
     "routeGuard": {
       "unauthorized": "Accès non autorisé à cette page",
-      "permissionsUnavailable": "Vérification des permissions indisponible — accès temporairement non restreint."
+      "permissionsUnavailable": "Vérification des permissions indisponible - accès temporairement non restreint."
     },
     "sidebar": {
       "menuUnavailable": "Menu indisponible",
@@ -2047,7 +2048,7 @@
       }
     },
     "suivi": {
-      "title": "Suivi utilisation — Permis de Travail",
+      "title": "Suivi utilisation - Permis de Travail",
       "description": "Tableau de bord d'activité, actualisé toutes les 60 secondes",
       "applyFilters": "Appliquer",
       "resetFilters": "Réinitialiser",
@@ -2097,7 +2098,7 @@
         "commentPlaceholder": "Motif de clôture, remarques de réception…",
         "accordClientLabel": "Accord client obtenu",
         "confirmLabel": "Soumettre la clôture",
-        "errorMessage": "Erreur lors de la clôture — vérifiez les droits ou le statut du permis."
+        "errorMessage": "Erreur lors de la clôture - vérifiez les droits ou le statut du permis."
       },
       "refuserModal": {
         "title": "Refuser le permis {{reference}}",
@@ -2119,7 +2120,7 @@
         "expirationLabel": "Date d'expiration"
       },
       "pvRefuserModal": {
-        "title": "Refuser le PV — {{reference}}",
+        "title": "Refuser le PV - {{reference}}",
         "banner": "Le prestataire sera notifié par email et devra re-clôturer le permis.",
         "commentLabel": "Motif du refus",
         "commentRequiredMessage": "Le motif de refus est obligatoire.",
@@ -2128,7 +2129,7 @@
         "errorMessage": "Erreur lors du refus du PV de réception."
       },
       "pvValiderModal": {
-        "title": "Valider le PV — {{reference}}",
+        "title": "Valider le PV - {{reference}}",
         "descriptionPrefix": "Confirmer la validation du PV de réception pour le permis",
         "commentPlaceholder": "Observations de réception...",
         "confirmLabel": "Valider le PV",
@@ -2159,7 +2160,7 @@
       },
       "documentUploadZone": {
         "uploadedCheck": "Document téléversé ✓",
-        "formatsHint": "PDF, JPG/JPEG — glissez-déposez ou cliquez pour sélectionner",
+        "formatsHint": "PDF, JPG/JPEG - glissez-déposez ou cliquez pour sélectionner",
         "downloadButton": "Télécharger",
         "uploading": "Envoi...",
         "replaceButton": "Remplacer",
@@ -2173,7 +2174,7 @@
           "statutChange": "Changement de statut",
           "pdfGenere": "PDF généré"
         },
-        "titleWithRef": "Logs — {{reference}}",
+        "titleWithRef": "Logs - {{reference}}",
         "titleDefault": "Logs",
         "dateLabel": "Date",
         "csvButton": "CSV",
@@ -2195,7 +2196,7 @@
         "evaluationFinaleLabel": "Évaluation finale des risques",
         "saveButtonSaving": "Enregistrement…",
         "saveButtonSaved": "✓ Enregistré",
-        "saveButtonError": "Erreur — réessayer",
+        "saveButtonError": "Erreur - réessayer",
         "saveButtonDefault": "Enregistrer",
         "saveErrorText": "Impossible de sauvegarder. Vérifiez votre connexion.",
         "certifyPrefix": "Je soussigné(e)",
@@ -2310,7 +2311,7 @@
           "doublon": "Suivi du {{date}} déjà renseigné.",
           "evaluationRequise": "Évaluation des risques requise avant de saisir un suivi.",
           "motifRequis": "Motif de non-réalisation obligatoire.",
-          "avancementInvalide": "Pourcentage d'avancement invalide (0–100)."
+          "avancementInvalide": "Pourcentage d'avancement invalide (0-100)."
         }
       },
       "evaluationRisque": {
@@ -2345,7 +2346,7 @@
       "detailHse": {
         "notFound": "Intervention introuvable",
         "headerFallbackTitle": "Intervention {{id}}",
-        "headerDescription": "Suivi HSE — site {{site}}",
+        "headerDescription": "Suivi HSE - site {{site}}",
         "statutLabel": "Statut",
         "permitReferenceLabel": "Référence permis",
         "typeLabel": "Type",
@@ -2462,8 +2463,8 @@
           "introElectrique": "Ce permis de travail électrique nécessite un contrôle journalier avant de valider l'intervention.",
           "introHauteur": "Ce permis de travail en hauteur nécessite un contrôle journalier avant de valider l'intervention.",
           "button": "Effectuer le contrôle journalier",
-          "titleElectrique": "Contrôle journalier — Travaux électriques",
-          "titleHauteur": "Contrôle journalier — Travaux en hauteur"
+          "titleElectrique": "Contrôle journalier - Travaux électriques",
+          "titleHauteur": "Contrôle journalier - Travaux en hauteur"
         },
         "finalValidationSection": {
           "label": "Valider cette journée d'intervention",
@@ -2475,7 +2476,7 @@
       },
       "take5Form": {
         "header": {
-          "title": "Take 5 — Analyse avant intervention",
+          "title": "Take 5 - Analyse avant intervention",
           "subtitle": "Arrêter, Observer, Analyser, Contrôler, Procéder"
         },
         "generalInfo": {
@@ -2651,7 +2652,7 @@
         "delaiCdp": "Délai moyen validation CdP"
       },
       "statsJournalieres": {
-        "title": "Stats journalières — {{site}} ({{date}})",
+        "title": "Stats journalières - {{site}} ({{date}})",
         "actives": "Interventions actives",
         "avancementMoyen": "Avancement moyen",
         "suivisJour": "Suivis renseignés aujourd'hui"

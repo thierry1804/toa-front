@@ -20,7 +20,7 @@ const HEADERS = [
 function LevelCell({ value }: { value: number | null }) {
   return (
     <td className={`border border-gray-200 px-2 py-1.5 text-center font-semibold ${value == null ? '' : getNiveauTone(value)}`}>
-      {value ?? '—'}
+      {value ?? '-'}
     </td>
   )
 }
@@ -70,16 +70,16 @@ export default function ModopAnalyseTable({ planId, reference, rows }: Props) {
           <tbody>
             {rows.map((row) => (
               <tr key={row.key} className="align-top">
-                <td className={cell}>{row.phase || '—'}</td>
-                <td className={cell}>{row.mode || '—'}</td>
-                <td className={cell}>{row.materiel || '—'}</td>
-                <td className={cell}>{row.qui || '—'}</td>
-                <td className={cell}>{row.groupe || '—'}</td>
-                <td className={cell}>{row.sousGroupe || '—'}</td>
-                <td className={`${cell} text-center`}>{row.gravite ?? '—'}</td>
-                <td className={`${cell} text-center`}>{row.probabilite ?? '—'}</td>
+                <td className={cell}>{row.phase || '-'}</td>
+                <td className={cell}>{row.mode || '-'}</td>
+                <td className={cell}>{row.materiel || '-'}</td>
+                <td className={cell}>{row.qui || '-'}</td>
+                <td className={cell}>{row.groupe || '-'}</td>
+                <td className={cell}>{row.sousGroupe || '-'}</td>
+                <td className={`${cell} text-center`}>{row.gravite ?? '-'}</td>
+                <td className={`${cell} text-center`}>{row.probabilite ?? '-'}</td>
                 <LevelCell value={row.niveau} />
-                <td className={`${cell} min-w-[14rem] whitespace-pre-wrap`}>{row.mesures || '—'}</td>
+                <td className={`${cell} min-w-[14rem] whitespace-pre-wrap`}>{row.mesures || '-'}</td>
                 <LevelCell value={row.residuel} />
               </tr>
             ))}

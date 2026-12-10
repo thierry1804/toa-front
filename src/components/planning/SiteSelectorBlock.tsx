@@ -200,7 +200,7 @@ export default function SiteSelectorBlock({
                             disabled={disabled}
                           />
                         ) : (
-                          <span className="text-gray-800">{site.nomSite || '—'}</span>
+                          <span className="text-gray-800">{site.nomSite || '-'}</span>
                         )}
                       </td>
                       <td className="px-4 py-2 text-center">
@@ -211,7 +211,7 @@ export default function SiteSelectorBlock({
                           <XCircle className="mx-auto h-4 w-4 text-red-400" />
                         )}
                         {site.found === null && (
-                          <span className="text-gray-300 text-xs">—</span>
+                          <span className="text-gray-300 text-xs">-</span>
                         )}
                       </td>
                       <td className="px-4 py-2 text-right">

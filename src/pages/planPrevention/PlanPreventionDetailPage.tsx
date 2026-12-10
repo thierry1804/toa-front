@@ -239,10 +239,10 @@ export default function PlanPreventionDetailPage() {
 
   const dateDebut = plan.dateDebut
     ? new Date(plan.dateDebut).toLocaleDateString("fr-FR")
-    : "—";
+    : "-";
   const dateFin = plan.dateFin
     ? new Date(plan.dateFin).toLocaleDateString("fr-FR")
-    : "—";
+    : "-";
 
   return (
     <div className="space-y-6">
@@ -320,7 +320,7 @@ export default function PlanPreventionDetailPage() {
             />
             <InfoRow
               label={t("planPrevention.detail.fields.processus")}
-              value={plan.typeIntervention ?? "—"}
+              value={plan.typeIntervention ?? "-"}
             />
             <InfoRow
               label={t("planPrevention.detail.fields.periode")}
@@ -337,7 +337,7 @@ export default function PlanPreventionDetailPage() {
               value={
                 <span className="flex items-center gap-1.5">
                   <User className="h-4 w-4 text-gray-400" />
-                  {plan.createdBy?.name ?? "—"}
+                  {plan.createdBy?.name ?? "-"}
                 </span>
               }
             />
@@ -391,7 +391,7 @@ export default function PlanPreventionDetailPage() {
                       <div key={tache.id} className="px-4 py-3">
                         <p className="text-sm font-medium text-gray-900">{tache.tache}</p>
                         <p className="mt-0.5 text-xs text-gray-500">
-                          {[tache.materiel, tache.qui].filter(Boolean).join(" · ") || "—"}
+                          {[tache.materiel, tache.qui].filter(Boolean).join(" · ") || "-"}
                         </p>
                       </div>
                     ))}
@@ -634,8 +634,8 @@ export default function PlanPreventionDetailPage() {
                     </td>
                     <td className="py-2 pr-4 text-gray-700">{permitTypeLabel(permit.typePermis)}</td>
                     <td className="py-2 pr-4"><StatutPermitBadge statut={permit.statut} /></td>
-                    <td className="py-2 pr-4 text-gray-600">{permit.dateDebutPrevue ? formatDate(permit.dateDebutPrevue) : "—"}</td>
-                    <td className="py-2 pr-4 text-gray-600">{permit.dateFinPrevue ? formatDate(permit.dateFinPrevue) : "—"}</td>
+                    <td className="py-2 pr-4 text-gray-600">{permit.dateDebutPrevue ? formatDate(permit.dateDebutPrevue) : "-"}</td>
+                    <td className="py-2 pr-4 text-gray-600">{permit.dateFinPrevue ? formatDate(permit.dateFinPrevue) : "-"}</td>
                     <td className="py-2 text-right">
                       <Link to={`/permits-travail/${permit.id}`} className="text-sm font-medium text-blue-700 hover:underline">
                         Voir

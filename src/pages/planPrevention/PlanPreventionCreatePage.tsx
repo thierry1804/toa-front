@@ -774,13 +774,13 @@ export default function PlanPreventionCreatePage({
                       disabled={!canEdit}
                     >
                       <option value="">
-                        — Sélectionner une planification —
+                        Sélectionner une planification
                       </option>
                       {planificationsDisponibles
                         .filter((p) => p.disponible !== false && p.status === 'planifie')
                         .map((p) => (
                           <option key={p.id} value={p.id}>
-                            {p.process} — {p.siteCode} (
+                            {p.process} - {p.siteCode} (
                             {p.expectedStartDate?.slice(0, 10)} →{" "}
                             {p.expectedEndDate?.slice(0, 10)})
                           </option>
@@ -953,7 +953,7 @@ export default function PlanPreventionCreatePage({
                       {apnApiSites.map((s) => (
                         <li key={s.codeSite}>
                           {s.codeSite}
-                          {s.nomSite ? ` — ${s.nomSite}` : ""} (
+                          {s.nomSite ? ` - ${s.nomSite}` : ""} (
                           {[s.apn && "APN", s.api && "API"].filter(Boolean).join(" / ")})
                         </li>
                       ))}
@@ -1135,7 +1135,7 @@ export default function PlanPreventionCreatePage({
                 },
                 {
                   label: "Référence d'activité",
-                  value: activePlan?.referenceActivite ?? "—",
+                  value: activePlan?.referenceActivite ?? "-",
                 },
                 {
                   label: "Date de début",
@@ -1156,7 +1156,7 @@ export default function PlanPreventionCreatePage({
                     {label}
                   </p>
                   <p className="font-medium text-gray-900 mt-0.5">
-                    {value ?? "—"}
+                    {value ?? "-"}
                   </p>
                 </div>
               ))}

@@ -232,7 +232,7 @@ export default function SitesKmzMap({
       <div className="relative overflow-hidden rounded-lg border border-gray-200" style={{ height }}>
         {sites.length === 0 && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-gray-50 text-sm text-gray-400 italic">
-            Aucun site importé — importez un fichier KMZ
+            Aucun site importé - importez un fichier KMZ
           </div>
         )}
         <div ref={containerRef} style={{ width: '100%', height: '100%' }} />

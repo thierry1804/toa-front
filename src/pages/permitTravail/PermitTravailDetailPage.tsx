@@ -157,7 +157,7 @@ export default function PermitTravailDetailPage() {
             <StatutPermitBadge statut={permit.statut} />
           </span>
         }
-        description={`${TYPE_PERMIT_LABELS[permit.typePermis]} — ${PROCESSUS_LABELS[permit.processus]}`}
+        description={`${TYPE_PERMIT_LABELS[permit.typePermis]} - ${PROCESSUS_LABELS[permit.processus]}`}
         actions={
           <div className="flex items-center gap-2">
             {canRenouveler && (
@@ -217,7 +217,7 @@ export default function PermitTravailDetailPage() {
               value={
                 <span className="inline-flex items-center gap-2">
                   <Calendar className="h-3.5 w-3.5 text-gray-400" />
-                  {permit.validatedAt ? new Date(permit.validatedAt).toLocaleDateString('fr-FR') : '—'}
+                  {permit.validatedAt ? new Date(permit.validatedAt).toLocaleDateString('fr-FR') : '-'}
                 </span>
               }
             />
@@ -226,7 +226,7 @@ export default function PermitTravailDetailPage() {
               value={
                 clotureData?.dateClotureEffective
                   ? new Date(clotureData.dateClotureEffective).toLocaleDateString('fr-FR')
-                  : '—'
+                  : '-'
               }
             />
             {permit.dateFinPrevue && ['VALIDE_HSE', 'EN_COURS', 'VALIDE'].includes(permit.statut) && (
@@ -286,7 +286,7 @@ export default function PermitTravailDetailPage() {
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
                     Quels sont les dangers ?
                   </p>
-                  <p className="text-gray-800 whitespace-pre-wrap">{danger.dangers || <span className="italic text-gray-400">—</span>}</p>
+                  <p className="text-gray-800 whitespace-pre-wrap">{danger.dangers || <span className="italic text-gray-400">-</span>}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-semibold uppercase tracking-wide text-gray-600 flex-1">
@@ -302,14 +302,14 @@ export default function PermitTravailDetailPage() {
                       <span className="text-gray-700 capitalize">{danger.evaluationPreliminaire}</span>
                     </>
                   ) : (
-                    <span className="italic text-gray-400">—</span>
+                    <span className="italic text-gray-400">-</span>
                   )}
                 </div>
                 <div className="border-t border-gray-200 pt-3 border-b border-gray-200 pb-3">
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">
                     Quels sont les moyens de maîtriser les dangers en sécurité ?
                   </p>
-                  <p className="text-gray-800 whitespace-pre-wrap">{danger.moyensMaitrise || <span className="italic text-gray-400">—</span>}</p>
+                  <p className="text-gray-800 whitespace-pre-wrap">{danger.moyensMaitrise || <span className="italic text-gray-400">-</span>}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-xs font-semibold uppercase tracking-wide text-gray-600 flex-1">
@@ -325,7 +325,7 @@ export default function PermitTravailDetailPage() {
                       <span className="text-gray-700 capitalize">{danger.evaluationFinale}</span>
                     </>
                   ) : (
-                    <span className="italic text-gray-400">—</span>
+                    <span className="italic text-gray-400">-</span>
                   )}
                 </div>
               </div>
@@ -529,7 +529,7 @@ export default function PermitTravailDetailPage() {
               <div className="flex items-start gap-2 rounded-lg border border-orange-200 bg-orange-50 px-4 py-3">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" />
                 <p className="text-xs text-orange-800">
-                  <strong>Clôture automatique</strong> — la date de fin prévue a été dépassée.
+                  <strong>Clôture automatique</strong> - la date de fin prévue a été dépassée.
                 </p>
               </div>
             )}
@@ -594,7 +594,7 @@ export default function PermitTravailDetailPage() {
 
       {/* Validation PV — Chef de Projet */}
       {['CLOTURE', 'PV_VALIDE', 'PV_REFUSE'].includes(permit.statut) && (canValiderPv || canRefuserPv || !!latestPvDecision) && (
-        <CollapsibleSection title="Validation PV — Chef de Projet" defaultOpen>
+        <CollapsibleSection title="Validation PV - Chef de Projet" defaultOpen>
 <div className="space-y-4">
             {permit.statut === 'CLOTURE' && (canValiderPv || canRefuserPv) && (
               <div className="flex items-center gap-3">
@@ -639,7 +639,7 @@ export default function PermitTravailDetailPage() {
                   value={
                     latestPvDecision.decidePar
                       ? `${latestPvDecision.decidePar.firstname ?? ''} ${latestPvDecision.decidePar.name}`.trim()
-                      : '—'
+                      : '-'
                   }
                 />
                 <InfoRow

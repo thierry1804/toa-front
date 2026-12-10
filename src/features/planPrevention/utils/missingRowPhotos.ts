@@ -13,5 +13,5 @@ export function formatMissingRowPhotos(errorMessage: string): string | null {
       const numbers = lines.split(",").map((n) => n.trim()).filter(Boolean);
       return `${labels[list] ?? list} : ligne${numbers.length > 1 ? "s" : ""} ${numbers.join(", ")}`;
     })
-    .join(" — ");
+    .join(" - ");
 }

@@ -36,3 +36,29 @@ describe('RisqueMultiSelect : un groupe et un sous-groupe', () => {
     expect(await choose(['a', 'a1'], 'Chute de hauteur')).toEqual(['a'])
   })
 })
+
+describe('RisqueMultiSelect : badge APN / API', () => {
+  const typed = [
+    { id: 'r', nom: 'Aire protégée', typeSite: 'APN' },
+    { id: 'r1', nom: 'Faune', parentId: 'r' },
+    { id: 's', nom: 'Social' },
+    { id: 's1', nom: 'Riverains', parentId: 's', typeSite: 'API' },
+  ] as CategorieRisque[]
+  const badges = (root: ParentNode) => [...root.querySelectorAll('[data-testid="type-site"]')].map((b) => b.textContent)
+
+  it('marque le groupe et le sous-groupe qui en hérite, dans la liste et les étiquettes', async () => {
+    const { container } = await render(
+      <RisqueMultiSelect categories={typed} categorieIds={['r', 'r1']} onChange={vi.fn()} />,
+    )
+    expect(badges(container)).toEqual(['APN', 'APN'])
+    await click(container.querySelector('[role="combobox"]')!)
+    expect([...document.body.querySelectorAll('label')].map((l) => badges(l))).toEqual([['APN'], ['APN'], []])
+  })
+
+  it('marque un sous-groupe typé lui-même sous un groupe non typé', async () => {
+    const { container } = await render(
+      <RisqueMultiSelect categories={typed} categorieIds={['s', 's1']} onChange={vi.fn()} disabled />,
+    )
+    expect(badges(container)).toEqual(['API'])
+  })
+})

@@ -231,7 +231,7 @@ export default function InstallationsEquipementsPage() {
                         </td>
                         <td className="px-4 py-3 text-sm text-gray-600">{formatDate(item.createdAt)}</td>
                         <td className="px-4 py-3 text-sm text-gray-600">
-                          {item.updatedAt ? formatDate(item.updatedAt) : '—'}
+                          {item.updatedAt ? formatDate(item.updatedAt) : '-'}
                         </td>
                         {(perms?.canEdit || perms?.canDelete) && (
                           <td className="px-4 py-3 text-right">

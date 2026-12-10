@@ -595,11 +595,11 @@ export default function SuiviJournalierPage() {
   const permit_ref =
     typeof intervention.permitTravail === 'object'
       ? intervention.permitTravail.reference
-      : permit?.reference ?? '—'
+      : permit?.reference ?? '-'
   const permit_site =
     typeof intervention.permitTravail === 'object'
       ? intervention.permitTravail.codeSite
-      : permit?.codeSite ?? '—'
+      : permit?.codeSite ?? '-'
   const statutLabel = t(
     STATUT_LABEL_KEYS[intervention.statut] ?? 'intervention.pages.shared.statut.enPreparation',
   )

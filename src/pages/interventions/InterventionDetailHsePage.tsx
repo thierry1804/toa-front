@@ -204,7 +204,7 @@ export default function InterventionDetailHsePage() {
           <div className="border-b border-gray-200 bg-gray-50 px-4 py-3">
             <h2 className="text-sm font-semibold text-gray-900">
               {t('intervention.pages.detailHse.risquesSection.title', { count: evaluationRisques.count })}
-              {' — '}
+              {' - '}
               <span className="text-gray-500 font-normal">
                 {t('intervention.pages.detailHse.risquesSection.averageLevel', { value: evaluationRisques.niveauMoyen.toFixed(1) })}
               </span>
@@ -237,11 +237,11 @@ export default function InterventionDetailHsePage() {
                       <td className="px-4 py-3 text-center">
                         {eval_.estReevalue
                           ? <CheckCircle className="h-4 w-4 text-green-600 inline" />
-                          : <span className="text-gray-400">—</span>}
+                          : <span className="text-gray-400">-</span>}
                       </td>
                     )}
                     <td className="px-4 py-3 text-xs text-gray-600 max-w-xs truncate">
-                      {eval_.mesuresConfirmees ?? '—'}
+                      {eval_.mesuresConfirmees ?? '-'}
                     </td>
                   </tr>
                 ))}

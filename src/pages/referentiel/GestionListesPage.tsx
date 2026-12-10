@@ -17,6 +17,7 @@ import Input from '@/components/ui/Input'
 import { listFilterControlClass } from '@/components/ui/ListTable'
 import Modal from '@/components/ui/Modal'
 import { formatDate } from '@/utils/date'
+import { resolveTypeSite } from '@/utils/apnApiRisk'
 
 /**
  * Orders categories as a tree (each root category immediately followed by
@@ -75,9 +76,9 @@ export default function GestionListesPage() {
     : orderedCategories
   const totalItems = categories.length
 
-  const typeSiteById = new Map(allCategories.map((c) => [c.id, c.typeSite]))
-  const effectiveTypeSite = (c: CategorieRisque) =>
-    c.typeSite ?? (c.parentId ? typeSiteById.get(c.parentId) : null)
+  const byId = new Map(allCategories.map((c) => [c.id, c]))
+  const effectiveTypeSite = (c: CategorieRisque) => resolveTypeSite(c, byId)
+  const inheritedTypeSite = byId.get(parentIdInput)?.typeSite
 
   const parentOptions = allCategories.filter((c) => !c.parentId && c.id !== editTarget?.id)
 
@@ -131,8 +132,7 @@ export default function GestionListesPage() {
     const payload = {
       nom: trimmed,
       typePermis: typePermisInput || null,
-      // Les sous-catégories héritent du type de leur catégorie racine.
-      typeSite: parentIdInput ? null : typeSiteInput || null,
+      typeSite: typeSiteInput || null,
       parent: parentIdInput ? `/api/referentiel/categories-risque/${parentIdInput}` : null,
     }
 
@@ -325,12 +325,12 @@ export default function GestionListesPage() {
                               {effectiveTypeSite(cat)}
                             </span>
                           ) : (
-                            <span className="text-xs text-gray-400">—</span>
+                            <span className="text-xs text-gray-400">-</span>
                           )}
                         </td>
                         <td className="px-4 py-3 text-sm text-gray-600">{formatDate(cat.createdAt)}</td>
                         <td className="px-4 py-3 text-sm text-gray-600">
-                          {cat.updatedAt ? formatDate(cat.updatedAt) : '—'}
+                          {cat.updatedAt ? formatDate(cat.updatedAt) : '-'}
                         </td>
                         {(perms?.canEdit || perms?.canDelete) && (
                           <td className="px-4 py-3 text-right">
@@ -429,24 +429,26 @@ export default function GestionListesPage() {
             </select>
             <p className="mt-1 text-xs text-gray-500">{t('referentiel.listes.modal.typePermisHint')}</p>
           </div>
-          {!parentIdInput && (
-            <div>
-              <label className="mb-1 block text-sm font-medium text-gray-700">
-                {t('referentiel.listes.modal.typeSiteLabel')}
-              </label>
-              <select
-                name="typeSite"
-                value={typeSiteInput}
-                onChange={(e) => setTypeSiteInput(e.target.value as 'APN' | 'API' | '')}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-              >
-                <option value="">{t('referentiel.listes.modal.typeSiteNone')}</option>
-                <option value="APN">APN</option>
-                <option value="API">API</option>
-              </select>
-              <p className="mt-1 text-xs text-gray-500">{t('referentiel.listes.modal.typeSiteHint')}</p>
-            </div>
-          )}
+          <div>
+            <label className="mb-1 block text-sm font-medium text-gray-700">
+              {t('referentiel.listes.modal.typeSiteLabel')}
+            </label>
+            <select
+              name="typeSite"
+              value={typeSiteInput}
+              onChange={(e) => setTypeSiteInput(e.target.value as 'APN' | 'API' | '')}
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            >
+              <option value="">
+                {inheritedTypeSite
+                  ? t('referentiel.listes.modal.typeSiteInherit', { type: inheritedTypeSite })
+                  : t('referentiel.listes.modal.typeSiteNone')}
+              </option>
+              <option value="APN">APN</option>
+              <option value="API">API</option>
+            </select>
+            <p className="mt-1 text-xs text-gray-500">{t('referentiel.listes.modal.typeSiteHint')}</p>
+          </div>
           <div className="flex justify-end gap-3">
             <Button variant="secondary" onClick={closeModal} disabled={isSaving}>
               {t('referentiel.shared.cancel')}

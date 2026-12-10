@@ -106,15 +106,15 @@ export default function SiteHistoryPage() {
                 <div className="flex items-start justify-between gap-3">
                   {work.planificationId ? (
                     <Link to={`/planning/${work.planificationId}`} className="text-sm font-medium text-blue-700 hover:underline">
-                      {work.projet ?? '—'}
+                      {work.projet ?? '-'}
                     </Link>
                   ) : (
-                    <p className="text-sm font-medium text-gray-900">{work.projet ?? '—'}</p>
+                    <p className="text-sm font-medium text-gray-900">{work.projet ?? '-'}</p>
                   )}
                   <Badge variant={ETATS[work.etat].variant}>{ETATS[work.etat].label}</Badge>
                 </div>
                 <p className="text-xs text-gray-500">
-                  {work.dateDebut ? formatDate(work.dateDebut) : '—'} → {work.dateFin ? formatDate(work.dateFin) : '—'}
+                  {work.dateDebut ? formatDate(work.dateDebut) : '-'} → {work.dateFin ? formatDate(work.dateFin) : '-'}
                   {work.prestataire ? ` · ${work.prestataire}` : ''}
                 </p>
                 {work.permis.length > 0 && (

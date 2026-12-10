@@ -118,7 +118,7 @@ export default function DocumentTypeRow({
         : missing
           ? t('documents.missing')
           : disabled
-            ? '—'
+            ? '-'
             : ''
   const statusTone = hasPending ? 'text-amber-700' : !satisfied && missing && !isNotApplicable ? 'font-medium text-red-700' : 'text-gray-500'
 
@@ -188,7 +188,7 @@ export default function DocumentTypeRow({
                   <div className="flex items-stretch overflow-hidden rounded-xl border border-gray-200 bg-white">
                     <PressableCard
                       onOpen={() => onView(doc)}
-                      label={`${t('documents.view')} — ${label}`}
+                      label={`${t('documents.view')} - ${label}`}
                       chevron={false}
                       className="min-w-0 flex-1 items-center rounded-none border-0 py-3 pl-3 pr-2"
                     >

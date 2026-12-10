@@ -293,9 +293,9 @@ export default function EntreprisesPage() {
                       <td className="px-4 py-3">
                         <div className="font-medium text-gray-900">{e.nom}</div>
                       </td>
-                      <td className="px-4 py-3 text-gray-600">{e.numeroRegistreCommerce ?? '—'}</td>
-                      <td className="px-4 py-3 text-gray-600">{e.siegeSocial ?? '—'}</td>
-                      <td className="px-4 py-3 text-gray-600">{e.qualiteRepresentant ?? '—'}</td>
+                      <td className="px-4 py-3 text-gray-600">{e.numeroRegistreCommerce ?? '-'}</td>
+                      <td className="px-4 py-3 text-gray-600">{e.siegeSocial ?? '-'}</td>
+                      <td className="px-4 py-3 text-gray-600">{e.qualiteRepresentant ?? '-'}</td>
                       <td className="px-4 py-3">
                         <div className="flex justify-end gap-2">
                           {perms?.canEdit && (

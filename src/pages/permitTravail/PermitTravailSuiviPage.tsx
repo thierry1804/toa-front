@@ -48,7 +48,7 @@ function StatCard({
           <Icon className="h-5 w-5" />
         </span>
         <div>
-          <p className="text-2xl font-bold text-gray-900">{value ?? '—'}</p>
+          <p className="text-2xl font-bold text-gray-900">{value ?? '-'}</p>
           <p className="text-xs text-gray-500">{label}</p>
         </div>
       </CardContent>
@@ -347,13 +347,13 @@ export default function PermitTravailSuiviPage() {
                         {permit.statut === 'VALIDE_HSE' && permit.dateFinPrevue ? (
                           <ExpirationBadge expiresAt={permit.dateFinPrevue} />
                         ) : (
-                          <span className="text-gray-400">—</span>
+                          <span className="text-gray-400">-</span>
                         )}
                       </td>
                       <td className="px-4 py-3 text-gray-500">
                         {permit.soumisAt
                           ? new Date(permit.soumisAt).toLocaleString(locale)
-                          : <span className="text-gray-400">—</span>}
+                          : <span className="text-gray-400">-</span>}
                       </td>
                       {canLogs && (
                         <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>

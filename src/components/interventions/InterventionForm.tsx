@@ -66,7 +66,7 @@ export default function InterventionForm() {
 
   const permitOptions = permits.map((p) => ({
     value: p.id,
-    label: `${p.reference} — ${typeLabel(p.typePermis)} — ${p.codeSite}`,
+    label: `${p.reference} - ${typeLabel(p.typePermis)} - ${p.codeSite}`,
   }));
 
   return (

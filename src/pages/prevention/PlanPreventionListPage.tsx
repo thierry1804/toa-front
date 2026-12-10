@@ -121,7 +121,7 @@ function PlanRow({
       </ListTableCell>
       <ListTableCell compact className="text-gray-800">{plan.codeSite}</ListTableCell>
       <ListTableCell className="text-gray-600">
-        {plan.typeIntervention ?? <span className="text-gray-400 italic">—</span>}
+        {plan.typeIntervention ?? <span className="text-gray-400 italic">-</span>}
       </ListTableCell>
       <ListTableCell className="text-gray-600">{plan.activitePlanifiee}</ListTableCell>
       <ListTableCell compact>
@@ -138,13 +138,13 @@ function PlanRow({
                 <p className="text-xs text-gray-500">{plan.chefProjet.email}</p>
               </div>
             ) : (
-              <span className="text-gray-400 italic">—</span>
+              <span className="text-gray-400 italic">-</span>
             )}
           </ListTableCell>
           <ListTableCell compact className="text-sm text-gray-500">
             {latestExamen
               ? new Date(latestExamen.examineAt).toLocaleDateString('fr-FR')
-              : <span className="text-gray-400">—</span>}
+              : <span className="text-gray-400">-</span>}
           </ListTableCell>
         </>
       )}

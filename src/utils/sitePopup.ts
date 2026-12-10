@@ -20,9 +20,9 @@ export function buildSitePopupHtml(props: SiteGeoJsonFeature): string {
 
   return `
     <div style="min-width:180px;padding:4px;font-size:13px;line-height:1.5">
-      <p style="font-weight:600;color:#111;margin:0">${escapeHtml(props.cs ?? '—')}</p>
-      <p style="color:#111;margin:0 0 4px">${escapeHtml(props.n ?? '—')}</p>
-      ${line('District', props.dis ? escapeHtml(props.dis) : '—')}
+      <p style="font-weight:600;color:#111;margin:0">${escapeHtml(props.cs ?? '-')}</p>
+      <p style="color:#111;margin:0 0 4px">${escapeHtml(props.n ?? '-')}</p>
+      ${line('District', props.dis ? escapeHtml(props.dis) : '-')}
       ${line('APN', yesNo(props.apn))}
       ${line('API', yesNo(props.api))}
       ${badges ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0">${badges}</div>` : ''}

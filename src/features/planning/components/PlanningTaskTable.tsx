@@ -56,7 +56,7 @@ export default function PlanningTaskTable({ value, onChange, readonly = false }:
               <tr key={row.localId} className="hover:bg-gray-50">
                 <td className="px-3 py-2">
                   {readonly ? (
-                    <span className="text-gray-900">{row.tache || '—'}</span>
+                    <span className="text-gray-900">{row.tache || '-'}</span>
                   ) : (
                     <div>
                       <textarea
@@ -78,7 +78,7 @@ export default function PlanningTaskTable({ value, onChange, readonly = false }:
                 </td>
                 <td className="px-3 py-2">
                   {readonly ? (
-                    <span className="text-gray-700">{row.materiel || '—'}</span>
+                    <span className="text-gray-700">{row.materiel || '-'}</span>
                   ) : (
                     <textarea
                       value={row.materiel}
@@ -91,7 +91,7 @@ export default function PlanningTaskTable({ value, onChange, readonly = false }:
                 </td>
                 <td className="px-3 py-2">
                   {readonly ? (
-                    <span className="text-gray-700">{row.qui || '—'}</span>
+                    <span className="text-gray-700">{row.qui || '-'}</span>
                   ) : (
                     <textarea
                       value={row.qui}

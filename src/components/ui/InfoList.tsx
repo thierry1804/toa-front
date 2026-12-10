@@ -24,7 +24,7 @@ export function InfoItem({
       <dt className="text-xs font-medium uppercase tracking-wide text-gray-500 sm:w-48 sm:shrink-0 sm:text-sm sm:normal-case sm:tracking-normal">
         {label}
       </dt>
-      <dd className="mt-0.5 break-words text-sm font-medium text-gray-900 sm:mt-0 sm:font-normal">{value ?? '—'}</dd>
+      <dd className="mt-0.5 break-words text-sm font-medium text-gray-900 sm:mt-0 sm:font-normal">{value ?? '-'}</dd>
     </div>
   )
 }

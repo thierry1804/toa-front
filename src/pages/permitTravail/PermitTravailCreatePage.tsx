@@ -551,7 +551,7 @@ function PermitTravailCreateForm() {
                   <div className="mt-2 flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2">
                     <AlertTriangle className="h-4 w-4 text-amber-500 flex-shrink-0 mt-0.5" />
                     <p className="text-xs text-amber-800">
-                      Plan Nouveau site — le permis Général doit être demandé en premier. Les permis
+                      Plan Nouveau site - le permis Général doit être demandé en premier. Les permis
                       Hauteur et Électrique se demandent juste après sa soumission.
                     </p>
                   </div>
@@ -560,7 +560,7 @@ function PermitTravailCreateForm() {
                   <div className="mt-2 flex items-start gap-2 rounded-lg bg-blue-50 border border-blue-100 px-3 py-2">
                     <Info className="h-4 w-4 text-blue-500 flex-shrink-0 mt-0.5" />
                     <p className="text-xs text-blue-800">
-                      Permis Général déjà demandé sur ce plan — complétez avec le permis Hauteur ou Électrique.
+                      Permis Général déjà demandé sur ce plan - complétez avec le permis Hauteur ou Électrique.
                       Pas besoin d&apos;attendre sa validation.
                     </p>
                   </div>
@@ -594,7 +594,7 @@ function PermitTravailCreateForm() {
             <div className="rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 space-y-1">
               <p>
                 <span className="text-gray-500">Travaux :</span>{' '}
-                <span className="font-medium text-gray-900">{selectedPlan?.activitePlanifiee ?? '—'}</span>
+                <span className="font-medium text-gray-900">{selectedPlan?.activitePlanifiee ?? '-'}</span>
               </p>
               <p className="text-xs text-gray-500">
                 Les dates ne sont pas saisissables : la date de début réelle est la date de validation du permis,
@@ -703,7 +703,7 @@ function PermitTravailCreateForm() {
               <div className="rounded-lg border border-gray-200 px-4 py-2.5 text-sm">
                 <span className="font-medium text-gray-900">{siteInfo.codeSite}</span>
                 {siteInfo.nomSite && (
-                  <span className="text-gray-500 ml-2">— {siteInfo.nomSite}</span>
+                  <span className="text-gray-500 ml-2">- {siteInfo.nomSite}</span>
                 )}
               </div>
             </div>
@@ -720,7 +720,7 @@ function PermitTravailCreateForm() {
                       <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-gray-400 flex-shrink-0" />
                       <span className="font-medium">{inst.description}</span>
                       {inst.conditionsUtilisation && (
-                        <span className="text-gray-500">— {inst.conditionsUtilisation}</span>
+                        <span className="text-gray-500">- {inst.conditionsUtilisation}</span>
                       )}
                     </li>
                   ))}
@@ -743,7 +743,7 @@ function PermitTravailCreateForm() {
                       <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-gray-400 flex-shrink-0" />
                       <span className="font-medium">{eq.description}</span>
                       {eq.conditionsUtilisation && (
-                        <span className="text-gray-500">— {eq.conditionsUtilisation}</span>
+                        <span className="text-gray-500">- {eq.conditionsUtilisation}</span>
                       )}
                     </li>
                   ))}
@@ -758,8 +758,8 @@ function PermitTravailCreateForm() {
                 <div className="flex gap-2"><dt className="text-gray-500">Permis :</dt><dd className="font-medium text-gray-900">{TYPE_PERMIT_LABELS[typePermis]}{permit?.reference ? ` (${permit.reference})` : ''}</dd></div>
                 <div className="flex gap-2"><dt className="text-gray-500">Site :</dt><dd className="font-medium text-gray-900">{codeSiteSearched}</dd></div>
                 <div className="flex gap-2"><dt className="text-gray-500">Plan :</dt><dd className="font-medium text-gray-900">{selectedPlan?.reference}</dd></div>
-                <div className="flex gap-2"><dt className="text-gray-500">Processus :</dt><dd className="font-medium text-gray-900">{selectedPlan?.typeIntervention ?? '—'}</dd></div>
-                <div className="flex gap-2 sm:col-span-2"><dt className="text-gray-500">Travaux :</dt><dd className="font-medium text-gray-900">{selectedPlan?.activitePlanifiee ?? '—'}</dd></div>
+                <div className="flex gap-2"><dt className="text-gray-500">Processus :</dt><dd className="font-medium text-gray-900">{selectedPlan?.typeIntervention ?? '-'}</dd></div>
+                <div className="flex gap-2 sm:col-span-2"><dt className="text-gray-500">Travaux :</dt><dd className="font-medium text-gray-900">{selectedPlan?.activitePlanifiee ?? '-'}</dd></div>
                 <div className="flex gap-2 sm:col-span-2"><dt className="text-gray-500">Documents joints :</dt><dd className="font-medium text-gray-900">{permit?.documents.filter((d) => !d.nonApplicable).length ?? 0}</dd></div>
               </dl>
             </div>

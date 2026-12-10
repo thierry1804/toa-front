@@ -89,7 +89,7 @@ function StatCard({
         </span>
         <div>
           <p className="text-2xl font-bold text-gray-900">
-            {value !== undefined ? `${value}${suffix}` : '—'}
+            {value !== undefined ? `${value}${suffix}` : '-'}
           </p>
           <p className="text-xs text-gray-500">{label}</p>
         </div>

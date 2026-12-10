@@ -28,7 +28,7 @@ function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-4">
       <dt className="w-48 shrink-0 text-sm font-medium text-gray-500">{label}</dt>
-      <dd className="text-sm text-gray-900">{value ?? '—'}</dd>
+      <dd className="text-sm text-gray-900">{value ?? '-'}</dd>
     </div>
   )
 }
@@ -141,9 +141,9 @@ export default function EvaluationRisquePage() {
                 label={t('intervention.pages.evaluationRisque.permitSummary.period')}
                 value={
                   <span>
-                    {permit.dateDebutPrevue ? new Date(permit.dateDebutPrevue).toLocaleDateString('fr-FR') : '—'}
+                    {permit.dateDebutPrevue ? new Date(permit.dateDebutPrevue).toLocaleDateString('fr-FR') : '-'}
                     {' → '}
-                    {permit.dateFinPrevue ? new Date(permit.dateFinPrevue).toLocaleDateString('fr-FR') : '—'}
+                    {permit.dateFinPrevue ? new Date(permit.dateFinPrevue).toLocaleDateString('fr-FR') : '-'}
                   </span>
                 }
               />

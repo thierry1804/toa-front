@@ -103,12 +103,12 @@ export default function InstallationsTable({
             {value.map((row, index) => (
               <tr key={index} className="hover:bg-gray-50 align-top">
                 <td className="px-3 py-2.5">
-                  <span className="text-sm font-medium text-gray-900">{row.description || '—'}</span>
+                  <span className="text-sm font-medium text-gray-900">{row.description || '-'}</span>
                 </td>
                 <td className="px-3 py-2">
                   {readonly ? (
                     <p className="text-sm text-gray-700 whitespace-pre-wrap">
-                      {row.conditionsUtilisation || '—'}
+                      {row.conditionsUtilisation || '-'}
                     </p>
                   ) : (
                     <textarea

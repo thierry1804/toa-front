@@ -56,16 +56,15 @@ describe('GestionListesPage – aire protégée APN/API', () => {
     expect(mocks.create.mock.calls[0][0]).toMatchObject({ nom: 'Aire internationale', typeSite: 'API', parent: null })
   })
 
-  it('hides the field for a sub-category, which inherits from its parent', async () => {
+  it('flags a sub-category on its own', async () => {
     await render(<GestionListesPage />)
     click(button('referentiel.listes.newCategory'))
     type(nomInput(), 'Sous-risque')
-    type(typeSiteSelect()!, 'APN')
     type(parentSelect(), 'r1')
-
-    expect(typeSiteSelect()).toBeNull()
+    type(typeSiteSelect()!, 'API')
     click(button('referentiel.shared.create'))
-    expect(mocks.create.mock.calls[0][0]).toMatchObject({ typeSite: null })
+
+    expect(mocks.create.mock.calls[0][0]).toMatchObject({ typeSite: 'API', parent: '/api/referentiel/categories-risque/r1' })
   })
 
   it('keeps the flag when an existing root is edited', async () => {

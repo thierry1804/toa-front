@@ -28,8 +28,8 @@ export const TYPES_DOCUMENT_LABELS: Record<TypeDocumentPrevention, string> = {
   ATTESTATION_HSE: 'Attestation HSE',
   FICHE_CONFORMITE: 'Fiche de conformité',
   LISTE_VEHICULES: 'Liste des véhicules et des chauffeurs',
-  PHOTOS_INSTALLATIONS: 'Photos — installations et matériels utilisés',
-  PHOTOS_EQUIPEMENTS: 'Photos — matériels, équipements et outillages',
+  PHOTOS_INSTALLATIONS: 'Photos - installations et matériels utilisés',
+  PHOTOS_EQUIPEMENTS: 'Photos - matériels, équipements et outillages',
 }
 
 /** Documents de l'étape « Documents obligatoires » (tous processus). */

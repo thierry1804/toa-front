@@ -47,7 +47,7 @@ export default function ChantierNotebookPage() {
 
   return <div className="space-y-5">
     <Link to="/dashboard" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-blue-700"><ArrowLeft className="h-4 w-4" />{t('terrain.myDay')}</Link>
-    <PageHeader title={`${t('terrain.notebook')} · ${permit?.codeSite ?? '—'}`} description={plan ? `${plan.reference} · ${plan.activitePlanifiee}` : permit?.descriptionTravaux || t('terrain.teamScope')} actions={<TerrainSyncStatus />} />
+    <PageHeader title={`${t('terrain.notebook')} · ${permit?.codeSite ?? '-'}`} description={plan ? `${plan.reference} · ${plan.activitePlanifiee}` : permit?.descriptionTravaux || t('terrain.teamScope')} actions={<TerrainSyncStatus />} />
     {(data.isPartial || planError) && <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{t('terrain.partial')} <button className="underline" onClick={retry}>{t('terrain.retry')}</button></p>}
     <section className="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white" aria-label={t('terrain.dailyFollowups')}>
       {interventions.map((intervention) => {

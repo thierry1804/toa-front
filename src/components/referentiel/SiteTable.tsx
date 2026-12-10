@@ -64,16 +64,16 @@ export default function SiteTable({
                     </div>
                   </div>
                 </td>
-                <td className="px-4 py-3 text-gray-600">{site.fokontany ?? '—'}</td>
-                <td className="px-4 py-3 text-gray-600">{site.commune ?? '—'}</td>
-                <td className="px-4 py-3 text-gray-600">{site.district ?? '—'}</td>
+                <td className="px-4 py-3 text-gray-600">{site.fokontany ?? '-'}</td>
+                <td className="px-4 py-3 text-gray-600">{site.commune ?? '-'}</td>
+                <td className="px-4 py-3 text-gray-600">{site.district ?? '-'}</td>
                 <td className="px-4 py-3">
                   {site.apn || site.api ? (
                     <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
                       {[site.apn && 'APN', site.api && 'API'].filter(Boolean).join(' / ')}
                     </span>
                   ) : (
-                    <span className="text-gray-400">—</span>
+                    <span className="text-gray-400">-</span>
                   )}
                 </td>
                 <td className="px-4 py-3 font-mono text-xs text-gray-500">
@@ -85,7 +85,7 @@ export default function SiteTable({
                       {site.importKmz.nomFichier}
                     </span>
                   ) : (
-                    '—'
+                    '-'
                   )}
                 </td>
               </tr>

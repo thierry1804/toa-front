@@ -10,27 +10,27 @@ export default function AvancementBadge({ pct }: AvancementBadgeProps) {
   if (pct === 100) {
     return (
       <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-semibold text-green-800">
-        {pct}% — {t('intervention.components.avancementBadge.termine')}
+        {pct}% - {t('intervention.components.avancementBadge.termine')}
       </span>
     )
   }
   if (pct >= 76) {
     return (
       <span className="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-800">
-        {pct}% — {t('intervention.components.avancementBadge.avance')}
+        {pct}% - {t('intervention.components.avancementBadge.avance')}
       </span>
     )
   }
   if (pct >= 26) {
     return (
       <span className="inline-flex items-center rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-orange-800">
-        {pct}% — {t('intervention.components.avancementBadge.enCours')}
+        {pct}% - {t('intervention.components.avancementBadge.enCours')}
       </span>
     )
   }
   return (
     <span className="inline-flex items-center rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-red-800">
-      {pct}% — {t('intervention.components.avancementBadge.faible')}
+      {pct}% - {t('intervention.components.avancementBadge.faible')}
     </span>
   )
 }

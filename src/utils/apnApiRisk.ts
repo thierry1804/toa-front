@@ -24,7 +24,8 @@ export function requiredApnApiTypes(sites: SiteFlags[]): ApnApiType[] {
   return types
 }
 
-function resolveTypeSite(category: CategoryLike, byId: Map<string, CategoryLike>): ApnApiType | null {
+/** Type APN/API d'une catégorie : le sien, sinon celui de son plus proche parent qui en porte un. */
+export function resolveTypeSite(category: CategoryLike, byId: Map<string, CategoryLike>): ApnApiType | null {
   const seen = new Set<string>()
   for (let current: CategoryLike | undefined = category; current && !seen.has(current.id); current = current.parentId ? byId.get(current.parentId) : undefined) {
     seen.add(current.id)

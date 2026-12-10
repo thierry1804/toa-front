@@ -161,7 +161,7 @@ function throwIfMissingRowPhotos(
 ): void {
   const lines = formatMissingRowPhotos(detail);
   if (lines === null) return;
-  addToast({ message: `Photo manquante — ${lines}`, type: "error" });
+  addToast({ message: `Photo manquante - ${lines}`, type: "error" });
   throw new Error("photos_lignes_manquantes");
 }
 
@@ -390,7 +390,7 @@ export function usePlanPrevention() {
     onSuccess: (result) => {
       queryClient.invalidateQueries({ queryKey: PLAN_PREVENTION_KEY });
       addToast({
-        message: `Import KMZ réussi — ${result.sitesImportes} site(s) importé(s)`,
+        message: `Import KMZ réussi - ${result.sitesImportes} site(s) importé(s)`,
         type: "success",
       });
     },
@@ -467,7 +467,7 @@ export function usePlanPrevention() {
       addToast(
         plan.pendingSync
           ? { message: t("offline.queued"), type: "info" }
-          : { message: "Plan resoumis — équipe HSE notifiée", type: "success" },
+          : { message: "Plan resoumis - équipe HSE notifiée", type: "success" },
       );
     },
   });

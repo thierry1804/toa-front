@@ -54,14 +54,14 @@ export default function VehiculesTable({
               <tr key={index} className="hover:bg-gray-50 align-top">
                 <td className="px-3 py-2">
                   {readonly ? (
-                    <p className="text-sm text-gray-900">{row.vehicule || '—'}</p>
+                    <p className="text-sm text-gray-900">{row.vehicule || '-'}</p>
                   ) : (
                     <>
                       <input
                         type="text"
                         value={row.vehicule}
                         onChange={(e) => handleChange(index, 'vehicule', e.target.value)}
-                        placeholder="Ex. : Toyota Hilux — MG-1234-TX"
+                        placeholder="Ex. : Toyota Hilux - MG-1234-TX"
                         className={`w-full rounded border px-2 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 ${
                           errors[index] ? 'border-red-400 bg-red-50' : 'border-gray-300'
                         }`}
@@ -74,7 +74,7 @@ export default function VehiculesTable({
                 </td>
                 <td className="px-3 py-2">
                   {readonly ? (
-                    <p className="text-sm text-gray-900">{row.chauffeur || '—'}</p>
+                    <p className="text-sm text-gray-900">{row.chauffeur || '-'}</p>
                   ) : (
                     <input
                       type="text"

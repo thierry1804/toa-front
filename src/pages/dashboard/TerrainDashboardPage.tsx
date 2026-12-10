@@ -53,7 +53,7 @@ function TaskCard({ row, today }: { row: TaskRow; today: string }) {
   const canViewSuivi = usePermission('suivi_journalier.view')
   const { intervention, permit, suivis, state } = row
   const embedded = typeof intervention.permitTravail === 'object' ? intervention.permitTravail : null
-  const site = permit?.codeSite ?? embedded?.codeSite ?? '—'
+  const site = permit?.codeSite ?? embedded?.codeSite ?? '-'
   const reference = permit?.reference ?? embedded?.reference ?? intervention.id
   const typeName = permit?.typePermis ? typeLabel(permit.typePermis) : ''
   const entry = suivis?.find((s) => s.date.slice(0, 10) === today)
@@ -74,7 +74,7 @@ function TaskCard({ row, today }: { row: TaskRow; today: string }) {
             : null
 
   return (
-    <ClickableCard to={cta?.to ?? `/interventions/${intervention.id}/carnet`} label={`${site} — ${reference}${typeName ? ` — ${typeName}` : ''}`} chevron={false} className="block">
+    <ClickableCard to={cta?.to ?? `/interventions/${intervention.id}/carnet`} label={`${site} - ${reference}${typeName ? ` - ${typeName}` : ''}`} chevron={false} className="block">
       <div className="flex items-start justify-between gap-3">
         <h3 className="flex min-w-0 items-center gap-2 text-lg font-semibold text-gray-900">
           <MapPin className="h-4 w-4 shrink-0 text-gray-500" aria-hidden />

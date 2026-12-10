@@ -134,7 +134,7 @@ export default function AnalyseRisquesPlanning({
                     <div className="mb-4 border-b border-gray-100 pb-3">
                       <p className="text-sm font-medium text-gray-900">{tache.tache}</p>
                       <p className="mt-1 text-xs text-gray-500">
-                        {[tache.materiel, tache.qui].filter(Boolean).join(' · ') || '—'}
+                        {[tache.materiel, tache.qui].filter(Boolean).join(' · ') || '-'}
                       </p>
                     </div>
 
@@ -241,7 +241,7 @@ export default function AnalyseRisquesPlanning({
                                   handleChange(row.localId, 'risqueResiduel', val)
                                 }}
                                 disabled={disabled}
-                                placeholder="—"
+                                placeholder="-"
                                 className={`w-full rounded-md border px-2.5 py-2 text-center text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                                   row.risqueResiduel == null
                                     ? 'border-gray-300 disabled:bg-gray-50 disabled:text-gray-600'
@@ -279,7 +279,7 @@ export default function AnalyseRisquesPlanning({
         </span>
         <span className="flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-full bg-orange-500" />
-          8–14 Moyen
+          8-14 Moyen
         </span>
         <span className="flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-2.5 rounded-full bg-red-500" />

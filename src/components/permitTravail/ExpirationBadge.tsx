@@ -29,7 +29,7 @@ export default function ExpirationBadge({ expiresAt }: ExpirationBadgeProps) {
     return () => clearInterval(timer)
   }, [])
 
-  if (!expiresAt) return <span className="text-gray-400 text-sm">—</span>
+  if (!expiresAt) return <span className="text-gray-400 text-sm">-</span>
 
   const remaining = new Date(expiresAt).getTime() - now
   const dateLabel = new Date(expiresAt).toLocaleDateString('fr-FR')

@@ -26,7 +26,7 @@ export default function NiveauRisqueBadge({ niveauRisque, showLabel = true }: Ni
       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${className}`}
     >
       <span className="font-mono">{niveauRisque}</span>
-      {showLabel && <span>— {label}</span>}
+      {showLabel && <span>- {label}</span>}
     </span>
   )
 }

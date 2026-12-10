@@ -500,7 +500,7 @@ export function usePermitTravail() {
       permitTravailApi.cloturerPermit(id, { commentaire, accordClient }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PERMIT_TRAVAIL_KEY })
-      addToast({ message: 'Permis clôturé — PV de réception en cours de génération', type: 'success' })
+      addToast({ message: 'Permis clôturé - PV de réception en cours de génération', type: 'success' })
     },
     onError: (error) => { if (isOfflineQueued(error)) return
       addToast({ message: 'Erreur lors de la clôture du permis', type: 'error' })
@@ -512,7 +512,7 @@ export function usePermitTravail() {
       permitTravailApi.resoumettre(id, motif),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PERMIT_TRAVAIL_KEY })
-      addToast({ message: 'Permis resoumis — équipe HSE notifiée', type: 'success' })
+      addToast({ message: 'Permis resoumis - équipe HSE notifiée', type: 'success' })
     },
   })
 
@@ -536,7 +536,7 @@ export function usePermitTravail() {
       permitTravailApi.refuserPv(id, commentaire),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PERMIT_TRAVAIL_KEY })
-      addToast({ message: 'PV de réception refusé — prestataire notifié', type: 'success' })
+      addToast({ message: 'PV de réception refusé - prestataire notifié', type: 'success' })
     },
     onError: (error) => { if (isOfflineQueued(error)) return
       addToast({ message: 'Erreur lors du refus du PV', type: 'error' })

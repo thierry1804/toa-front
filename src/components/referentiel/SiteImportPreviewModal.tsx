@@ -61,9 +61,9 @@ export default function SiteImportPreviewModal({
             <tbody className="divide-y divide-red-100">
               {errors.map((err, index) => (
                 <tr key={index}>
-                  <td className="px-3 py-2 text-gray-500">{err.line ?? '—'}</td>
-                  <td className="px-3 py-2 text-gray-700">{err.codeSite ?? '—'}</td>
-                  <td className="px-3 py-2 text-gray-700">{err.nomSite ?? err.name ?? '—'}</td>
+                  <td className="px-3 py-2 text-gray-500">{err.line ?? '-'}</td>
+                  <td className="px-3 py-2 text-gray-700">{err.codeSite ?? '-'}</td>
+                  <td className="px-3 py-2 text-gray-700">{err.nomSite ?? err.name ?? '-'}</td>
                   <td className="px-3 py-2 text-red-700">
                     {t(`referentiel.sites.preview.reason.${err.reason}`, { defaultValue: err.reason })}
                   </td>

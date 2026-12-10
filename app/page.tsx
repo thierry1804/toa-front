@@ -15,7 +15,7 @@ export default function Home() {
           </h1>
           <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
             React 19 SPA with Vite. Keep building in the{" "}
-            <code className="font-mono text-sm">app/</code> folder — layout and
+            <code className="font-mono text-sm">app/</code> folder - layout and
             pages follow the same structure as before.
           </p>
         </div>

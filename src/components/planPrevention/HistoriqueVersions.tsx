@@ -46,7 +46,7 @@ export default function HistoriqueVersions({ versions }: HistoriqueVersionsProps
                 <li key={v.id} className="border-l-2 border-blue-200 pl-4 py-1">
                   <p className="text-sm font-medium text-gray-800">Version {v.numeroVersion}</p>
                   <p className="text-xs text-gray-500">
-                    {date} — par {createdBy}
+                    {date} - par {createdBy}
                   </p>
                   {v.motifResoumission && (
                     <p className="mt-1 text-xs text-gray-600 italic">{v.motifResoumission}</p>

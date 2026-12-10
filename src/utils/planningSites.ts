@@ -16,12 +16,12 @@ export function planningSiteLabel(planning: WithSites): { code: string; name: st
   return {
     code: single ? sites[0].codeSite : `${sites[0].codeSite}, …`,
     name: single ? sites[0].nomSite : null,
-    all: sites.map((s) => `${s.codeSite} — ${s.nomSite}`).join('\n'),
+    all: sites.map((s) => `${s.codeSite} - ${s.nomSite}`).join('\n'),
   }
 }
 
 /** Libellé sur une seule ligne : « CODE — Nom » pour un site unique, « CODE, … » sinon. */
 export function planningSiteLine(planning: WithSites): string {
   const { code, name } = planningSiteLabel(planning)
-  return name ? `${code} — ${name}` : code
+  return name ? `${code} - ${name}` : code
 }

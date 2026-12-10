@@ -77,7 +77,7 @@ export default function EquipementsTable({
                     Description du matériel/équipement/outillage
                   </p>
                   <p className="mt-1 whitespace-pre-wrap text-sm text-gray-900">
-                    {row.description || '—'}
+                    {row.description || '-'}
                   </p>
                 </div>
               ) : (
@@ -95,7 +95,7 @@ export default function EquipementsTable({
                 <div>
                   <p className="text-sm font-medium text-gray-700">Conditions d'utilisation</p>
                   <p className="mt-1 whitespace-pre-wrap text-sm text-gray-700">
-                    {row.conditionsUtilisation || '—'}
+                    {row.conditionsUtilisation || '-'}
                   </p>
                 </div>
               ) : (
@@ -113,7 +113,7 @@ export default function EquipementsTable({
                   {readonly ? (
                     <>
                       <p className="text-sm font-medium text-gray-700">Date de vérification</p>
-                      <p className="mt-1 text-sm text-gray-700">{row.dateVerification || '—'}</p>
+                      <p className="mt-1 text-sm text-gray-700">{row.dateVerification || '-'}</p>
                     </>
                   ) : (
                     <Input
@@ -128,7 +128,7 @@ export default function EquipementsTable({
                   {readonly ? (
                     <>
                       <p className="text-sm font-medium text-gray-700">Vérifié par</p>
-                      <p className="mt-1 text-sm text-gray-700">{row.verifiePar || '—'}</p>
+                      <p className="mt-1 text-sm text-gray-700">{row.verifiePar || '-'}</p>
                     </>
                   ) : (
                     <Input

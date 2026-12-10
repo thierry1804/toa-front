@@ -231,7 +231,7 @@ export default function ReferentielSitesMap({
           <span className="text-sm text-gray-500">
             {siteCount > 0
               ? `${siteCount} site${siteCount > 1 ? 's' : ''} affiché${siteCount > 1 ? 's' : ''}`
-              : 'Aucun site importé — vue Madagascar'}
+              : 'Aucun site importé - vue Madagascar'}
           </span>
           <button
             type="button"
