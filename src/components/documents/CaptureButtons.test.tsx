@@ -72,16 +72,28 @@ describe('CaptureButtons', () => {
   it('rejects unsupported types with a visible message and skips them', async () => {
     const onCapture = vi.fn().mockResolvedValue(undefined)
     const { filePicker } = await setup(onCapture)
-    const heic = new File(['x'], 'photo.heic', { type: 'image/heic' })
+    const bmp = new File(['x'], 'photo.bmp', { type: 'image/bmp' })
 
-    await selectFiles(filePicker, [heic, jpeg('ok.jpg')])
+    await selectFiles(filePicker, [bmp, jpeg('ok.jpg')])
 
     expect(onCapture).toHaveBeenCalledTimes(1)
     expect(onCapture.mock.calls[0][0].file.name).toBe('ok.jpg')
     expect(addToast).toHaveBeenCalledTimes(1)
     expect(addToast.mock.calls[0][0]).toMatchObject({ type: 'error' })
     expect(addToast.mock.calls[0][0].message).toContain('documents.uploadErrors.unsupportedType')
-    expect(addToast.mock.calls[0][0].message).toContain('photo.heic')
+    expect(addToast.mock.calls[0][0].message).toContain('photo.bmp')
+  })
+
+  it('accepts HEIC photos (default camera format on many phones)', async () => {
+    const onCapture = vi.fn().mockResolvedValue(undefined)
+    const { filePicker } = await setup(onCapture)
+    const heic = new File(['x'], 'photo.heic', { type: 'image/heic' })
+
+    await selectFiles(filePicker, [heic])
+
+    expect(onCapture).toHaveBeenCalledTimes(1)
+    expect(onCapture.mock.calls[0][0].file.name).toBe('photo.heic')
+    expect(addToast).not.toHaveBeenCalled()
   })
 
   it('rejects files over the size limit with a visible message', async () => {

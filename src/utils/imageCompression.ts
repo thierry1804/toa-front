@@ -1,4 +1,7 @@
-const COMPRESSIBLE_MIME = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp']
+// HEIC/HEIF (format par defaut de l'appareil photo sur beaucoup d'iPhone et d'Android recents) :
+// createImageBitmap le decode nativement sur Safari/iOS, d'ou sa conversion en JPEG ici. Sur les
+// navigateurs sans decodeur HEIC, le catch plus bas renvoie le fichier d'origine tel quel.
+const COMPRESSIBLE_MIME = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/heic', 'image/heif']
 
 // En dessous, la photo est déjà légère : on ne la retouche pas (évite une perte de qualité inutile).
 export const COMPRESS_THRESHOLD_BYTES = 1.5 * 1024 * 1024

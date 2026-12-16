@@ -64,7 +64,7 @@ export default function CaptureButtons({
       <input
         type="file"
         multiple={multiple}
-        accept=".pdf,.jpg,.jpeg,.png,.webp"
+        accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif"
         ref={fileRef}
         className="hidden"
         onChange={(e) => void handle('file', e.target.files, fileRef.current)}
