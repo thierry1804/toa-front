@@ -1,17 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useHasRole } from '@/features/auth/usePermission'
 import { isPushSupported, usePushSubscription } from '@/features/push/usePushSubscription'
 
-/**
- * Propose l'activation des notifications push aux roles qui en recoivent
- * reellement aujourd'hui (soumission/resoumission d'un permis ou d'un plan
- * de prevention en attente de leur decision) — cf. PushNotificationService
- * cote backend.
- */
 export function PushNotificationBanner() {
   const { t } = useTranslation()
-  const canReceivePush = useHasRole('ROLE_HSE', 'ROLE_CHEF_PROJET', 'ROLE_SUPER_ADMIN')
   const { subscribe, isSubscribing } = usePushSubscription()
   const [dismissed, setDismissed] = useState(false)
   const [permission, setPermission] = useState<NotificationPermission | null>(null)
@@ -20,7 +12,7 @@ export function PushNotificationBanner() {
     if (isPushSupported()) setPermission(Notification.permission)
   }, [])
 
-  if (!canReceivePush || dismissed || permission !== 'default') return null
+  if (dismissed || permission !== 'default') return null
 
   return (
     <div
