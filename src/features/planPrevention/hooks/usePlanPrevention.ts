@@ -322,6 +322,27 @@ export function usePlanPrevention() {
     },
   });
 
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => planPreventionApi.delete(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: PLAN_PREVENTION_KEY });
+      addToast({ message: t('planPrevention.list.deleteModal.success'), type: 'success' });
+    },
+    onError: (error: unknown) => {
+      if (isOfflineQueued(error)) return;
+      const status = (error as { response?: { status?: number } })?.response?.status;
+      if (status === 403) {
+        addToast({ message: t('planPrevention.list.deleteModal.forbidden'), type: 'error' });
+        return;
+      }
+      if (status === 409) {
+        addToast({ message: t('planPrevention.list.deleteModal.conflict'), type: 'error' });
+        return;
+      }
+      addToast({ message: t('planPrevention.list.deleteModal.error'), type: 'error' });
+    },
+  });
+
   const uploadMutation = useMutation({
     mutationFn: ({
       id,
@@ -747,9 +768,14 @@ export function usePlanPrevention() {
     return deleteRisqueMutation.mutateAsync({ planId, risqueId });
   };
 
+  const deletePlan = async (id: string): Promise<void> => {
+    await deleteMutation.mutateAsync(id);
+  };
+
   return {
     createPlan,
     updatePlan,
+    deletePlan,
     uploadDocument,
     deleteDocument,
     setDocumentNonApplicable,
@@ -766,6 +792,7 @@ export function usePlanPrevention() {
     missingDocuments,
     isCreating: createMutation.isPending,
     isUpdating: updateMutation.isPending,
+    isDeleting: deleteMutation.isPending,
     isUploading: uploadMutation.isPending,
     isImportingKmz: importKmzMutation.isPending,
     isSubmitting: soumettresMutation.isPending,

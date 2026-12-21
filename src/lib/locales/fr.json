@@ -603,13 +603,23 @@
         "corriger": "Corriger",
         "examiner": "Examiner",
         "valider": "Valider",
-        "refuser": "Refuser"
+        "refuser": "Refuser",
+        "supprimer": "Supprimer"
       },
       "filters": {
         "searchPlaceholder": "Rechercher par référence, site, processus, activité…",
         "statut": "Filtrer par statut",
         "processus": "Filtrer par processus",
         "noResults": "Aucun plan ne correspond aux filtres"
+      },
+      "deleteModal": {
+        "title": "Supprimer le plan {{reference}}",
+        "message": "Ce brouillon sera supprimé définitivement.",
+        "confirm": "Supprimer",
+        "success": "Plan de prévention supprimé avec succès.",
+        "forbidden": "Vous ne pouvez pas supprimer ce plan.",
+        "conflict": "Ce plan ne peut plus être supprimé (déjà lié à un permis).",
+        "error": "Erreur lors de la suppression du plan."
       }
     },
     "detail": {

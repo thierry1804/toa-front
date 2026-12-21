@@ -603,7 +603,17 @@
         "corriger": "Hanitsy",
         "examiner": "Hijery",
         "valider": "Hanamafy",
-        "refuser": "Hanilika"
+        "refuser": "Hanilika",
+        "supprimer": "Hamafa"
+      },
+      "deleteModal": {
+        "title": "Hamafa ny drafitra {{reference}}",
+        "message": "Ho voafafa tanteraka ity volavola ity.",
+        "confirm": "Hamafa",
+        "success": "Voafafa soa aman-tsara ny drafitra fisorohana.",
+        "forbidden": "Tsy azonao fafana ity drafitra ity.",
+        "conflict": "Tsy azo fafana intsony ity drafitra ity (misy permis mifatotra aminy).",
+        "error": "Nisy hadisoana teo am-pamafana ny drafitra."
       },
       "filters": {
         "searchPlaceholder": "Mitady amin'ny reference, toerana, dingana, asa…",

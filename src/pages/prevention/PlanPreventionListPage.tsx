@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Plus, FileText, AlertCircle, Pencil, Wrench, FileCheck } from 'lucide-react'
+import { Plus, FileText, AlertCircle, Pencil, Wrench, FileCheck, Trash2 } from 'lucide-react'
 import { PageHeader } from '@/components/layout/PageHeader'
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
@@ -9,6 +9,7 @@ import Select from '@/components/ui/Select'
 import { Card, CardContent } from '@/components/ui/Card'
 import ListPageSkeleton from '@/components/ui/ListPageSkeleton'
 import { TableIconButton } from '@/components/ui/TableIconButton'
+import { Modal, ModalFooter } from '@/components/ui/Modal'
 import {
   ListTable,
   ListTableBody,
@@ -32,6 +33,7 @@ import {
   usePlanPreventionList,
   PLAN_PREVENTION_PAGE_SIZE,
   usePlanPreventionPdf,
+  usePlanPrevention,
 } from '@/features/planPrevention/hooks/usePlanPrevention'
 import { usePermissions } from '@/features/menus/hooks/usePermissions'
 import { usePermission, useHasRole } from '@/features/auth/usePermission'
@@ -87,16 +89,20 @@ function PlanRow({
   plan,
   canResoumettre,
   canModify,
+  canDeleteMenu,
   isOwnPlan,
   isPrestataire,
   showWorkflowColumns,
+  onDelete,
 }: {
   plan: PlanPrevention
   canResoumettre: boolean
   canModify: boolean
+  canDeleteMenu: boolean
   isOwnPlan: boolean
   isPrestataire: boolean
   showWorkflowColumns: boolean
+  onDelete: (plan: PlanPrevention) => void
 }) {
   const navigate = useNavigate()
   const { t } = useTranslation()
@@ -109,6 +115,8 @@ function PlanRow({
     canResoumettre
   const isEditable =
     canModify && isOwnPlan && plan.statut === 'BROUILLON' && !hasRefusDecision
+  const canDelete =
+    canDeleteMenu && (plan.statut === 'BROUILLON' || plan.statut === 'A_CORRIGER')
   const latestExamen = plan.examens?.at(-1)
 
   return (
@@ -168,6 +176,15 @@ function PlanRow({
               <Wrench className="h-4 w-4" />
             </TableIconButton>
           )}
+          {canDelete && (
+            <TableIconButton
+              title={t('planPrevention.list.actions.supprimer')}
+              variant="danger"
+              onClick={() => onDelete(plan)}
+            >
+              <Trash2 className="h-4 w-4" />
+            </TableIconButton>
+          )}
         </ListTableActions>
       </ListTableCell>
     </ListTableRow>
@@ -180,6 +197,9 @@ export default function PlanPreventionListPage() {
   const perms = usePermissions('/prevention')
   const canCreate = perms?.canCreate ?? false
   const canModify = canCreate || (perms?.canEdit ?? false)
+  const canDeleteMenu = perms?.canDelete ?? false
+  const { deletePlan, isDeleting } = usePlanPrevention()
+  const [selectedForDelete, setSelectedForDelete] = useState<PlanPrevention | null>(null)
   const canExamine = usePermission('plan_prevention.examine')
   const canValiderHse = usePermission('plan_prevention.valider_hse')
   const canRefuserHse = usePermission('plan_prevention.refuser_hse')
@@ -384,9 +404,11 @@ export default function PlanPreventionListPage() {
                         plan={plan}
                         canResoumettre={canResoumettre}
                         canModify={canModify}
+                        canDeleteMenu={canDeleteMenu}
                         isOwnPlan={!!currentUserId && String(plan.createdBy.id) === currentUserId}
                         isPrestataire={isPrestataire}
                         showWorkflowColumns={showWorkflowColumns}
+                        onDelete={setSelectedForDelete}
                       />
                     ))}
                   </ListTableBody>
@@ -419,6 +441,33 @@ export default function PlanPreventionListPage() {
             )}
           </CardContent>
         </Card>
+      )}
+      {selectedForDelete && (
+        <Modal
+          isOpen={true}
+          onClose={() => {
+            if (!isDeleting) setSelectedForDelete(null)
+          }}
+          title={t('planPrevention.list.deleteModal.title', { reference: selectedForDelete.reference })}
+        >
+          <p className="text-sm text-gray-600">{t('planPrevention.list.deleteModal.message')}</p>
+          <ModalFooter>
+            <Button variant="secondary" onClick={() => setSelectedForDelete(null)} disabled={isDeleting}>
+              {t('common.cancel')}
+            </Button>
+            <Button
+              variant="danger"
+              onClick={async () => {
+                await deletePlan(selectedForDelete.id)
+                setSelectedForDelete(null)
+              }}
+              isLoading={isDeleting}
+            >
+              <Trash2 className="mr-2 h-4 w-4" />
+              {t('planPrevention.list.deleteModal.confirm')}
+            </Button>
+          </ModalFooter>
+        </Modal>
       )}
     </div>
   )

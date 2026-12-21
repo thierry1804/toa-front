@@ -46,6 +46,9 @@ export const planPreventionApi = {
       })
       .then((r) => r.data),
 
+  delete: (id: string): Promise<void> =>
+    api.delete(`/api/plans-prevention/${id}`).then(() => undefined),
+
   soumettre: (id: string) =>
     api.post<PlanPrevention>(`/api/plans-prevention/${id}/soumettre`).then((r) => r.data),
 

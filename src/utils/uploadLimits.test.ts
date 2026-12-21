@@ -3,13 +3,13 @@ import { checkUploadFile, MAX_UPLOAD_BYTES } from './uploadLimits'
 
 describe('checkUploadFile', () => {
   it('accepts PDF and common image formats within the size limit', () => {
-    for (const type of ['application/pdf', 'image/jpeg', 'image/png', 'image/webp']) {
+    for (const type of ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif']) {
       expect(checkUploadFile({ type, size: 1024 })).toBeNull()
     }
   })
 
-  it('rejects unsupported types such as HEIC', () => {
-    expect(checkUploadFile({ type: 'image/heic', size: 1024 })).toBe('unsupportedType')
+  it('rejects unsupported types such as BMP', () => {
+    expect(checkUploadFile({ type: 'image/bmp', size: 1024 })).toBe('unsupportedType')
     expect(checkUploadFile({ type: '', size: 1024 })).toBe('unsupportedType')
   })
 
