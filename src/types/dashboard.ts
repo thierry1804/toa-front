@@ -17,7 +17,9 @@ export interface DashboardKpisGlobal {
   nbPermisTotal?: number
   nbPermisValides: number
   nbPermisClotures: number
+  nbPermisEnCours: number
   nbPlansValides: number
+  nbPlansEnCours: number
   tauxCloture: number
   parSite: { codeSite: string; kpis: KpiValues }[]
   evolution: { periode: string; kpis: KpiValues }[]

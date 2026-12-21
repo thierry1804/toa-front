@@ -16,7 +16,7 @@ import { useTranslation } from "react-i18next";
 import type { MenuNode } from "@/types";
 import type { Intervention } from "@/types/intervention";
 import ReferentielSitesMap from "@/components/referentiel/ReferentielSitesMap";
-import { useDashboardMap } from "@/features/dashboard/hooks/useDashboardMap";
+import { useDashboardMap, type DashboardMapEnCoursFilter } from "@/features/dashboard/hooks/useDashboardMap";
 import { useDashboardKpis } from "@/features/dashboard/hooks/useDashboardKpis";
 import { canSeeSitesMap } from "@/features/dashboard/canSeeSitesMap";
 import { usePermitsTravail } from "@/features/permitTravail/hooks/usePermitTravail";
@@ -77,9 +77,10 @@ function OverviewDashboardPage() {
 
   const [filterProvider, setFilterProvider] = useState("");
   const [filterProcess, setFilterProcess] = useState("");
+  const [filterEnCours, setFilterEnCours] = useState<DashboardMapEnCoursFilter>("");
 
   const { filteredGeoJson, prestataires, processTypes, isLoading: mapLoading } =
-    useDashboardMap(filterProvider, filterProcess, { enabled: showMap });
+    useDashboardMap(filterProvider, filterProcess, filterEnCours, { enabled: showMap });
 
   const { data: kpis } = useDashboardKpis(undefined, { enabled: isSuperAdmin });
 
@@ -173,6 +174,8 @@ function OverviewDashboardPage() {
     { label: t("dashboard.kpis.nbPermis"), value: kpis?.nbPermisTotal ?? "-", href: "/permits-travail" },
     { label: t("dashboard.kpis.permisValides"), value: kpis?.nbPermisValides ?? "-", href: "/permits-travail?statut=valides" },
     { label: t("dashboard.kpis.permisClotures"), value: kpis?.nbPermisClotures ?? "-", href: "/permits-travail?statut=clotures" },
+    { label: t("dashboard.kpis.permisEnCours"), value: kpis?.nbPermisEnCours ?? "-", href: "/permits-travail?statut=EN_COURS" },
+    { label: t("dashboard.kpis.plansEnCours"), value: kpis?.nbPlansEnCours ?? "-", href: "/prevention?statut=todo" },
     {
       label: t("dashboard.kpis.tauxCloture"),
       value: kpis ? `${Math.round(kpis.tauxCloture * 100)}%` : "-",
@@ -287,12 +290,23 @@ function OverviewDashboardPage() {
                   </option>
                 ))}
               </select>
-              {(filterProvider || filterProcess) && (
+              <select
+                value={filterEnCours}
+                onChange={(e) => setFilterEnCours(e.target.value as DashboardMapEnCoursFilter)}
+                className="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:w-auto sm:min-w-[10rem]"
+                aria-label={t("dashboard.filterEnCours")}
+              >
+                <option value="">{t("dashboard.allEnCours")}</option>
+                <option value="PERMIT">{t("dashboard.kpis.permisEnCours")}</option>
+                <option value="PLAN">{t("dashboard.kpis.plansEnCours")}</option>
+              </select>
+              {(filterProvider || filterProcess || filterEnCours) && (
                 <button
                   type="button"
                   onClick={() => {
                     setFilterProvider("");
                     setFilterProcess("");
+                    setFilterEnCours("");
                   }}
                   className="cursor-pointer self-start text-xs text-blue-600 hover:text-blue-700 sm:self-center"
                 >
