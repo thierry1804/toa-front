@@ -202,6 +202,7 @@ function PermitTravailListPage() {
   const navigate = useNavigate()
   const [urlParams] = useSearchParams()
   const currentUserId = useAuthStore((s) => s.user?.id)
+  const canBypassDelete = useAuthStore((s) => s.bypassActions.includes('permit_travail.delete'))
   const groupeIdFilter = urlParams.get('groupeId')
   const canCreate = usePermission('permit_travail.create')
   const canValider = usePermission('permit_travail.valider_hse')
@@ -450,7 +451,7 @@ function PermitTravailListPage() {
                       canRefuser={canRefuser}
                       canResoumettre={canResoumettre}
                       canEdit={canEdit}
-                      canDelete={canDeletePermit(permit, currentUserId)}
+                      canDelete={canDeletePermit(permit, currentUserId, canBypassDelete)}
                       onValider={setSelectedForValider}
                       onRefuser={setSelectedForRefuser}
                       onDelete={setSelectedForDelete}

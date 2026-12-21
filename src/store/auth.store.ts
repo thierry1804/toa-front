@@ -15,10 +15,12 @@ interface User {
 interface AuthState {
   user: User | null
   permissions: string[]
+  bypassActions: string[]
   roles: string[]
   isAuthenticated: boolean
   setUser: (user: User | null) => void
   setPermissions: (permissions: string[]) => void
+  setBypassActions: (bypassActions: string[]) => void
   setRoles: (roles: string[]) => void
   logout: () => void
 }
@@ -43,6 +45,13 @@ function permissionsFromToken(): string[] {
   return Array.isArray(perms) ? perms.filter((permission): permission is string => typeof permission === 'string') : []
 }
 
+function bypassActionsFromToken(): string[] {
+  const payload = readTokenPayload()
+  if (!payload) return []
+  const bypass = payload.bypassActions
+  return Array.isArray(bypass) ? bypass.filter((action): action is string => typeof action === 'string') : []
+}
+
 function userFromStorage(): User | null {
   const stored = localStorage.getItem(USER_DATA_KEY)
   if (stored) {
@@ -65,6 +74,7 @@ function userFromStorage(): User | null {
 export const useAuthStore = create<AuthState>((set) => ({
   user: userFromStorage(),
   permissions: permissionsFromToken(),
+  bypassActions: bypassActionsFromToken(),
   roles: rolesFromToken(),
   isAuthenticated: !!localStorage.getItem('access_token'),
   setUser: (user) => {
@@ -76,11 +86,12 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ user, isAuthenticated: !!user })
   },
   setPermissions: (permissions) => set({ permissions }),
+  setBypassActions: (bypassActions) => set({ bypassActions }),
   setRoles: (roles) => set({ roles }),
   logout: () => {
     localStorage.removeItem('access_token')
     localStorage.removeItem('refresh_token')
     localStorage.removeItem(USER_DATA_KEY)
-    set({ user: null, permissions: [], roles: [], isAuthenticated: false })
+    set({ user: null, permissions: [], bypassActions: [], roles: [], isAuthenticated: false })
   },
 }))

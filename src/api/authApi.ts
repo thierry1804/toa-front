@@ -6,5 +6,7 @@ export const authApi = {
     api.post<LoginResponse>('/api/login_check', data, { _skipAuthInterceptor: true }).then((r) => r.data),
 
   getMyPermissions: () =>
-    api.get<{ permissions: string[] }>('/api/me/permissions').then((r) => r.data.permissions),
+    api
+      .get<{ permissions: string[]; bypassActions: string[] }>('/api/me/permissions')
+      .then((r) => r.data),
 }

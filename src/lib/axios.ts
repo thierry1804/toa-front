@@ -48,8 +48,14 @@ function refreshAccessToken(): Promise<string> {
           Array.isArray(rawPerms) && (rawPerms as unknown[]).length > 0
             ? (rawPerms as string[])
             : [];
+        const rawBypass = payload.bypassActions;
+        const bypassActions =
+          Array.isArray(rawBypass) && (rawBypass as unknown[]).length > 0
+            ? (rawBypass as string[])
+            : [];
         useAuthStore.getState().setRoles(roles);
         useAuthStore.getState().setPermissions(perms);
+        useAuthStore.getState().setBypassActions(bypassActions);
       }
       return newAccessToken;
     })().finally(() => {

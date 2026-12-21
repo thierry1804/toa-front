@@ -12,6 +12,12 @@ function resolvePermissions(payload: Record<string, unknown> | null): string[] {
   return Array.isArray(perms) ? perms.filter((permission): permission is string => typeof permission === 'string') : []
 }
 
+function resolveBypassActions(payload: Record<string, unknown> | null): string[] {
+  if (!payload) return []
+  const bypass = payload.bypassActions
+  return Array.isArray(bypass) ? bypass.filter((action): action is string => typeof action === 'string') : []
+}
+
 function resolveRoles(payload: Record<string, unknown> | null): string[] {
   if (!payload) return []
   const roles = payload.roles
@@ -22,6 +28,7 @@ export function useLogin() {
   const queryClient = useQueryClient()
   const setUser = useAuthStore((s) => s.setUser)
   const setPermissions = useAuthStore((s) => s.setPermissions)
+  const setBypassActions = useAuthStore((s) => s.setBypassActions)
   const setRoles = useAuthStore((s) => s.setRoles)
 
   return useMutation({
@@ -41,6 +48,7 @@ export function useLogin() {
       })
       setRoles(resolveRoles(payload))
       setPermissions(resolvePermissions(payload))
+      setBypassActions(resolveBypassActions(payload))
       // force fresh DB permissions on next AppShell render
       void queryClient.invalidateQueries({ queryKey: ['me', 'permissions'] })
     },
@@ -50,12 +58,14 @@ export function useLogin() {
 export function useRefreshPermissions() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
   const setPermissions = useAuthStore((s) => s.setPermissions)
+  const setBypassActions = useAuthStore((s) => s.setBypassActions)
 
   return useQuery({
     queryKey: ['me', 'permissions'],
     queryFn: async () => {
-      const permissions = await authApi.getMyPermissions()
+      const { permissions, bypassActions } = await authApi.getMyPermissions()
       setPermissions(permissions)
+      setBypassActions(bypassActions)
       return permissions
     },
     enabled: isAuthenticated,
