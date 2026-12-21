@@ -33,7 +33,7 @@ export function useDashboardMap(
 
   const permitsQuery = useQuery({
     queryKey: ['permits_travail', 'dashboard_map'],
-    queryFn: () => permitTravailApi.list({ itemsPerPage: 1000, statut: 'EN_COURS' }),
+    queryFn: () => permitTravailApi.list({ itemsPerPage: '1000', statut: 'EN_COURS' }),
     select: (d) => d.member,
     staleTime: 5 * 60 * 1000,
     enabled: enabled && filterEnCours === 'PERMIT',
@@ -42,7 +42,7 @@ export function useDashboardMap(
 
   const plansQuery = useQuery({
     queryKey: ['plans_prevention', 'dashboard_map'],
-    queryFn: () => planPreventionApi.list({ itemsPerPage: 1000 }),
+    queryFn: () => planPreventionApi.list({ itemsPerPage: '1000' }),
     select: (d) => d.member,
     staleTime: 5 * 60 * 1000,
     enabled: enabled && filterEnCours === 'PLAN',
