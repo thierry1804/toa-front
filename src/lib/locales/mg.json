@@ -837,6 +837,13 @@
       "deleteErrorInUse": "Ity anjara ity dia ampiasain'ny mpampiasa ary tsy azo esorina"
     }
   },
+  "push": {
+    "banner": {
+      "message": "Mahazoa fampandrenesana avy hatrany rehefa misy raharaha miandry ny fanapahan-kevitrao.",
+      "activate": "Alefaso ny fampandrenesana",
+      "dismiss": "Aoriana"
+    }
+  },
   "offline": {
     "banner": "Mode tsy misy tambajotra",
     "pending_one": "{{count}} miandry",

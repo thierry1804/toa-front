@@ -23,6 +23,9 @@ export default defineConfig({
       workbox: {
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // Gestion des evenements "push"/"notificationclick" (Web Push), ajoutee
+        // au service worker genere sans toucher a sa logique de cache existante.
+        importScripts: ['push-sw.js'],
         // Stratégie API : les données en ligne doivent toujours être fraîches (statuts, consultations,
         // documents, PDF). Le hors-ligne est assuré par la persistance React Query, le snapshot IndexedDB
         // et le cache des documents ; le cache Workbox ci-dessous n'est qu'un dernier recours réseau.

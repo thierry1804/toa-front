@@ -837,6 +837,13 @@
       "deleteErrorInUse": "Ce rôle est assigné à des utilisateurs et ne peut pas être supprimé"
     }
   },
+  "push": {
+    "banner": {
+      "message": "Recevez une alerte immédiate quand un dossier attend votre décision.",
+      "activate": "Activer les notifications",
+      "dismiss": "Plus tard"
+    }
+  },
   "offline": {
     "banner": "Mode hors-ligne",
     "pending_one": "{{count}} en attente",
