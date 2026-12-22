@@ -2025,7 +2025,7 @@
       "emptyCreate": "Créez votre premier permis de travail.",
       "emptyNoCreate": "Aucun permis disponible pour votre compte.",
       "loadingError": "Erreur lors du chargement des permis.",
-      "downloadPv": "Télécharger le PV de réception",
+      "downloadPv": "Télécharger le PV de clôture du permis",
       "groupBadge": "Groupe",
       "groupTitle": "Fait partie d'un groupe de permis",
       "groupFilterActive": "Liste filtrée sur ce groupe de permis",
@@ -2147,20 +2147,20 @@
         "commentRequiredMessage": "Le motif de refus est obligatoire.",
         "commentPlaceholder": "Expliquez les raisons du refus du PV...",
         "confirmLabel": "Refuser le PV",
-        "errorMessage": "Erreur lors du refus du PV de réception."
+        "errorMessage": "Erreur lors du refus du PV de clôture du permis."
       },
       "pvValiderModal": {
         "title": "Valider le PV - {{reference}}",
-        "descriptionPrefix": "Confirmer la validation du PV de réception pour le permis",
+        "descriptionPrefix": "Confirmer la validation du PV de clôture du permis pour le permis",
         "commentPlaceholder": "Observations de réception...",
         "confirmLabel": "Valider le PV",
-        "successMessage": "PV de réception validé avec succès.",
+        "successMessage": "PV de clôture du permis validé avec succès.",
         "signatureLabel": "Signature électronique",
         "errorNotCloture": "Le permis n'est pas clôturé.",
-        "errorPvNotGenere": "Le PV de réception n'est pas encore généré. Attendez la fin de la génération.",
+        "errorPvNotGenere": "Le PV de clôture du permis n'est pas encore généré. Attendez la fin de la génération.",
         "errorSuiviManquant": "Aucun suivi journalier trouvé pour ce permis.",
         "errorEvaluationManquante": "Aucune évaluation des risques trouvée pour ce permis.",
-        "errorGeneric": "Erreur lors de la validation du PV de réception."
+        "errorGeneric": "Erreur lors de la validation du PV de clôture du permis."
       },
       "pdfButton": {
         "generating": "Génération en cours…",

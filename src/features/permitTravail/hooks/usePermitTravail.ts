@@ -247,11 +247,11 @@ export function usePvReceptionPdf(permitId: string, opts?: { enabled?: boolean }
           }
           if (status.statut === 'GENERE') {
             stopPolling()
-            addToast({ message: 'PV de réception généré avec succès', type: 'success' })
+            addToast({ message: 'PV de clôture du permis généré avec succès', type: 'success' })
           } else if (status.statut === 'ERREUR') {
             stopPolling()
             setPollError('Erreur lors de la génération du PV')
-            addToast({ message: 'Erreur lors de la génération du PV de réception', type: 'error' })
+            addToast({ message: 'Erreur lors de la génération du PV de clôture du permis', type: 'error' })
           }
         } catch {
           // silent — keep polling
@@ -500,7 +500,7 @@ export function usePermitTravail() {
       permitTravailApi.cloturerPermit(id, { commentaire, accordClient }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PERMIT_TRAVAIL_KEY })
-      addToast({ message: 'Permis clôturé - PV de réception en cours de génération', type: 'success' })
+      addToast({ message: 'Permis clôturé - PV de clôture en cours de génération', type: 'success' })
     },
     onError: (error) => { if (isOfflineQueued(error)) return
       addToast({ message: 'Erreur lors de la clôture du permis', type: 'error' })
@@ -523,7 +523,7 @@ export function usePermitTravail() {
       queryClient.invalidateQueries({ queryKey: PERMIT_TRAVAIL_KEY })
       queryClient.invalidateQueries({ queryKey: [...INTERVENTION_KEY, 'kpis'] })
       queryClient.invalidateQueries({ queryKey: DASHBOARD_KEY })
-      addToast({ message: 'PV de réception validé avec succès', type: 'success' })
+      addToast({ message: 'PV de clôture du permis validé avec succès', type: 'success' })
       addToast({ message: 'HSE notifié pour archivage', type: 'info' })
     },
     onError: (error) => { if (isOfflineQueued(error)) return
@@ -536,7 +536,7 @@ export function usePermitTravail() {
       permitTravailApi.refuserPv(id, commentaire),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PERMIT_TRAVAIL_KEY })
-      addToast({ message: 'PV de réception refusé - prestataire notifié', type: 'success' })
+      addToast({ message: 'PV de clôture du permis refusé - prestataire notifié', type: 'success' })
     },
     onError: (error) => { if (isOfflineQueued(error)) return
       addToast({ message: 'Erreur lors du refus du PV', type: 'error' })

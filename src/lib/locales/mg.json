@@ -2025,7 +2025,7 @@
       "emptyCreate": "Hamorona ny permis asa voalohany.",
       "emptyNoCreate": "Tsy misy permis azo jerena ho an'ny kaontinao.",
       "loadingError": "Hadisoana tamin'ny fampidirana ny permis.",
-      "downloadPv": "Hisintona ny PV fandraisana",
+      "downloadPv": "Hisintona ny PV fanakatonana ny permis",
       "groupBadge": "Vondrona",
       "groupTitle": "Anisan'ny vondrona permis iray",
       "groupFilterActive": "Lisitra sivanina araka ity vondrona permis ity",
@@ -2113,7 +2113,7 @@
     "components": {
       "cloturerModal": {
         "title": "PV Tontolo iainana",
-        "banner": "<strong>Hetsika tsy azo soloana.</strong> Ho lasa amin'ny sata VOAKATONA ny permis ary hisy PV fandraisana haforonina ho azy.",
+        "banner": "<strong>Hetsika tsy azo soloana.</strong> Ho lasa amin'ny sata VOAKATONA ny permis ary hisy PV fanakatonana ny permis haforonina ho azy.",
         "documentsLabel": "Antontan-taratasy fanakatonana",
         "documentsLoading": "Mampiditra ny taratasy ilaina… tsy azo atao ny fanakatonana mandra-pahavitany.",
         "commentPlaceholder": "Antony fanakatonana, fanamarihana amin'ny fandraisana…",
@@ -2147,20 +2147,20 @@
         "commentRequiredMessage": "Ilaina ny antony ny fandavana.",
         "commentPlaceholder": "Hazavao ny antony fandavana ny PV...",
         "confirmLabel": "Hanilika ny PV",
-        "errorMessage": "Nisy hadisoana tamin'ny fandavana ny PV fandraisana."
+        "errorMessage": "Nisy hadisoana tamin'ny fandavana ny PV fanakatonana ny permis."
       },
       "pvValiderModal": {
         "title": "Hanamafy ny PV - {{reference}}",
-        "descriptionPrefix": "Hamarina ny fanamarinana ny PV fandraisana ho an'ny permis",
+        "descriptionPrefix": "Hamarina ny fanamarinana ny PV fanakatonana ny permis ho an'ny permis",
         "commentPlaceholder": "Fanamarihana amin'ny fandraisana...",
         "confirmLabel": "Hanamafy ny PV",
-        "successMessage": "Voamarina soa aman-tsara ny PV fandraisana.",
+        "successMessage": "Voamarina soa aman-tsara ny PV fanakatonana ny permis.",
         "signatureLabel": "Sonia elektronika",
         "errorNotCloture": "Tsy mbola voakatona ny permis.",
-        "errorPvNotGenere": "Tsy mbola voaforona ny PV fandraisana. Andraso ny fahavitan'ny famoronana.",
+        "errorPvNotGenere": "Tsy mbola voaforona ny PV fanakatonana ny permis. Andraso ny fahavitan'ny famoronana.",
         "errorSuiviManquant": "Tsy misy fanaraha-maso isan'andro hita ho an'ity permis ity.",
         "errorEvaluationManquante": "Tsy misy fanombanana loza hita ho an'ity permis ity.",
-        "errorGeneric": "Nisy hadisoana tamin'ny fanamarinana ny PV fandraisana."
+        "errorGeneric": "Nisy hadisoana tamin'ny fanamarinana ny PV fanakatonana ny permis."
       },
       "pdfButton": {
         "generating": "Eo am-pamoronana…",

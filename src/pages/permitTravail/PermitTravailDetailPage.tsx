@@ -585,7 +585,7 @@ export default function PermitTravailDetailPage() {
               </InfoList>
             )}
             <div>
-              <p className="mb-2 text-xs font-medium text-gray-500">PV de réception</p>
+              <p className="mb-2 text-xs font-medium text-gray-500">PV de clôture du permis</p>
               <PvReceptionButton permitId={permit.id} />
             </div>
           </div>
