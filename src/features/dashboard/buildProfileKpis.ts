@@ -6,7 +6,9 @@ import type { PlanPrevention } from '@/types/planPrevention'
 export const PROFILE_KPI_LIMIT = 6
 
 const PERMIT_TODO = ['BROUILLON', 'SOUMIS', 'REFUSE_HSE', 'REJETE', 'PV_REFUSE'] as const
-const PERMIT_VALID = ['VALIDE', 'VALIDE_HSE'] as const
+// Tout statut atteignable uniquement apres une decision HSE "VALIDE" : un permis
+// ne quitte jamais ce groupe en avancant dans son cycle de vie (EN_COURS -> cloture).
+const PERMIT_VALID = ['VALIDE', 'VALIDE_HSE', 'EN_COURS', 'CLOTURE', 'PV_VALIDE'] as const
 const PERMIT_CLOSED = ['CLOTURE', 'PV_VALIDE'] as const
 
 const PLAN_TODO = [

@@ -70,7 +70,7 @@ describe('buildProfileKpis', () => {
     )
     expect(items).toEqual([
       { key: 'permitsToHandle', value: 3 },
-      { key: 'permisValides', value: 1 },
+      { key: 'permisValides', value: 2 },
     ])
   })
 
@@ -144,7 +144,13 @@ describe('statutApiParam', () => {
       'REJETE',
       'PV_REFUSE',
     ])
-    expect(statutApiParam('valides', PERMIT_STATUT_GROUPS)).toEqual(['VALIDE', 'VALIDE_HSE'])
+    expect(statutApiParam('valides', PERMIT_STATUT_GROUPS)).toEqual([
+      'VALIDE',
+      'VALIDE_HSE',
+      'EN_COURS',
+      'CLOTURE',
+      'PV_VALIDE',
+    ])
     expect(statutApiParam('CLOTURE', PERMIT_STATUT_GROUPS)).toBe('CLOTURE')
     expect(statutApiParam('all', PERMIT_STATUT_GROUPS)).toBeUndefined()
   })
