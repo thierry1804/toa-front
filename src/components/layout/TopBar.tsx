@@ -5,13 +5,15 @@ import { useLogout } from "@/features/auth/useAuth";
 import { useOnline } from "@/hooks/useOnline";
 import { usePendingSyncCount } from "@/hooks/usePendingSyncCount";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, Menu, WifiOff } from "lucide-react";
+import { Bell, ChevronDown, Menu, RefreshCw, WifiOff, X } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Modal, ModalFooter } from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
 import { useIsFieldAgent } from "@/features/terrain/useIsFieldAgent";
 import { OfflineSnapshotButton } from "@/components/layout/OfflineSnapshotButton";
 import { UserMenu } from "@/components/layout/UserMenu";
+import { useRegisterSW } from "virtual:pwa-register/react";
+import { isPushSupported, usePushSubscription } from "@/features/push/usePushSubscription";
 
 const FlagFR = () => (
   <svg
@@ -54,6 +56,19 @@ export function TopBar() {
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
   const [logoutBlockedOpen, setLogoutBlockedOpen] = useState(false);
   const currentLang = i18n.language?.startsWith("mg") ? "mg" : "fr";
+
+  const {
+    needRefresh: [needRefresh],
+    updateServiceWorker,
+  } = useRegisterSW();
+
+  const { subscribe, isSubscribing } = usePushSubscription();
+  const [pushDismissed, setPushDismissed] = useState(false);
+  const [pushPermission, setPushPermission] = useState<NotificationPermission | null>(null);
+  useEffect(() => {
+    if (isPushSupported()) setPushPermission(Notification.permission);
+  }, []);
+  const showPushPill = !pushDismissed && pushPermission === "default";
 
   const handleLogoutClick = () => {
     if (pendingSyncCount > 0 && !isOnline) {
@@ -104,6 +119,42 @@ export function TopBar() {
         </div>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          {needRefresh && (
+            <button
+              type="button"
+              onClick={() => updateServiceWorker(true)}
+              className="flex shrink-0 items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2 py-1 text-xs font-medium text-blue-900 hover:bg-blue-100 sm:gap-1.5 sm:px-2.5"
+            >
+              <RefreshCw className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              <span className="hidden sm:inline">{t("offline.updateAvailable")}</span>
+            </button>
+          )}
+          {showPushPill && (
+            <span className="flex shrink-0 items-center gap-1 rounded-full border border-blue-200 bg-blue-50 pl-2 pr-1 py-1 text-xs font-medium text-blue-900 sm:gap-1.5 sm:pl-2.5">
+              <button
+                type="button"
+                title={t("push.banner.message")}
+                disabled={isSubscribing}
+                onClick={async () => {
+                  const ok = await subscribe();
+                  setPushPermission(Notification.permission);
+                  if (ok || Notification.permission !== "default") setPushDismissed(true);
+                }}
+                className="flex items-center gap-1 disabled:opacity-50 sm:gap-1.5"
+              >
+                <Bell className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                <span className="hidden sm:inline">{t("push.banner.activate")}</span>
+              </button>
+              <button
+                type="button"
+                aria-label={t("push.banner.dismiss")}
+                onClick={() => setPushDismissed(true)}
+                className="touch-target flex items-center justify-center rounded-full p-0.5 text-blue-700/70 hover:bg-blue-100"
+              >
+                <X className="h-3 w-3" aria-hidden />
+              </button>
+            </span>
+          )}
           {statusMessage && (
             <span
               role="status"
