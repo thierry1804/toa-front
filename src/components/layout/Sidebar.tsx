@@ -183,7 +183,7 @@ export function Sidebar() {
       >
         <div className="relative flex h-14 items-center border-b border-gray-200 bg-white px-4">
           <img
-            src="/images/TOA.png"
+            src="/images/toa-logo.webp"
             alt="TOA"
             className={`${collapsed ? "mx-auto h-6 w-auto" : "h-7 w-auto"}`}
           />

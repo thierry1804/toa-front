@@ -112,7 +112,7 @@ export function TopBar() {
             </button>
           )}
           <img
-            src="/images/TOA.png"
+            src="/images/toa-logo.webp"
             alt="TOA"
             className="h-6 w-auto shrink-0 lg:hidden"
           />

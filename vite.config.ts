@@ -19,7 +19,7 @@ export default defineConfig({
         // VITE_PWA_DEV=true uniquement pour tester le PWA / le hors-ligne.
         enabled: process.env.VITE_PWA_DEV === 'true',
       },
-      includeAssets: ['icons/*.png', 'apple-touch-icon.png', 'images/TOA.png'],
+      includeAssets: ['icons/*.png', 'apple-touch-icon.png', 'images/TOA.png', 'images/toa-logo.webp'],
       workbox: {
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
