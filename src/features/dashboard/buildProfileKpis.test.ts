@@ -69,7 +69,7 @@ describe('buildProfileKpis', () => {
       },
     )
     expect(items).toEqual([
-      { key: 'permitsToHandle', value: 3 },
+      { key: 'permitsToHandle', value: 1 },
       { key: 'permisValides', value: 2 },
     ])
   })
@@ -101,7 +101,7 @@ describe('buildProfileKpis', () => {
       },
     )
     expect(items).toEqual([
-      { key: 'plansToHandle', value: 2 },
+      { key: 'plansToHandle', value: 1 },
       { key: 'plansValides', value: 1 },
       { key: 'interventionsEnCours', value: 1 },
       { key: 'interventionsPlanifiees', value: 2 },
@@ -137,13 +137,7 @@ describe('statutMatchesFilter', () => {
 
 describe('statutApiParam', () => {
   it('expands KPI groups into statut arrays for the list API', () => {
-    expect(statutApiParam('todo', PERMIT_STATUT_GROUPS)).toEqual([
-      'BROUILLON',
-      'SOUMIS',
-      'REFUSE_HSE',
-      'REJETE',
-      'PV_REFUSE',
-    ])
+    expect(statutApiParam('todo', PERMIT_STATUT_GROUPS)).toEqual(['SOUMIS'])
     expect(statutApiParam('valides', PERMIT_STATUT_GROUPS)).toEqual([
       'VALIDE',
       'VALIDE_HSE',
