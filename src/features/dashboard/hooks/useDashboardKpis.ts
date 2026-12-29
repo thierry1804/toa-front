@@ -46,3 +46,16 @@ export function useDashboardKpisEvolution(
     enabled: options?.enabled !== false,
   })
 }
+
+export function useDashboardKpisPermitsBreakdown(
+  filters?: DashboardKpisFilters,
+  options?: DashboardQueryOptions,
+) {
+  return useQuery({
+    queryKey: [...DASHBOARD_KEY, 'permits_breakdown', filters],
+    queryFn: () => dashboardApi.getPermitsBreakdown(filters),
+    staleTime: REFETCH_MS,
+    refetchInterval: options?.enabled === false ? false : REFETCH_MS,
+    enabled: options?.enabled !== false,
+  })
+}

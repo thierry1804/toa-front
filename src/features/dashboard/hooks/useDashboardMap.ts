@@ -11,6 +11,9 @@ import type { SiteGeoJsonFeature } from '@/types/referentiel'
 /** Statuts correspondant a "en cours" (cf. DashboardKpisService::computeGlobal). */
 const PLAN_STATUTS_EN_COURS_EXCLUS = ['VALIDE_HSE', 'REFUSE_HSE']
 
+/** Permis actuellement autorises a travailler (cf. EtatTravaux::PERMIS_AUTORISES cote back). */
+const PERMIT_STATUTS_EN_COURS = ['VALIDE', 'VALIDE_HSE', 'EN_COURS', 'PV_REFUSE']
+
 export type DashboardMapEnCoursFilter = '' | 'PERMIT' | 'PLAN'
 
 export function useDashboardMap(
@@ -33,7 +36,7 @@ export function useDashboardMap(
 
   const permitsQuery = useQuery({
     queryKey: ['permits_travail', 'dashboard_map'],
-    queryFn: () => permitTravailApi.list({ itemsPerPage: '1000', statut: 'EN_COURS' }),
+    queryFn: () => permitTravailApi.list({ itemsPerPage: '1000' }),
     select: (d) => d.member,
     staleTime: 5 * 60 * 1000,
     enabled: enabled && filterEnCours === 'PERMIT',
@@ -50,7 +53,10 @@ export function useDashboardMap(
   })
 
   const plannings = useMemo(() => planningsQuery.data ?? [], [planningsQuery.data])
-  const permitsEnCours = useMemo(() => permitsQuery.data ?? [], [permitsQuery.data])
+  const permitsEnCours = useMemo(
+    () => (permitsQuery.data ?? []).filter((p) => PERMIT_STATUTS_EN_COURS.includes(p.statut)),
+    [permitsQuery.data],
+  )
   const plansEnCours = useMemo(
     () => (plansQuery.data ?? []).filter((p) => !PLAN_STATUTS_EN_COURS_EXCLUS.includes(p.statut)),
     [plansQuery.data],

@@ -4,6 +4,7 @@ import type {
   DashboardKpisSiteItem,
   DashboardKpisEvolutionItem,
   DashboardKpisFilters,
+  DashboardKpisPermitsBreakdown,
 } from '@/types/dashboard'
 
 export const dashboardApi = {
@@ -31,6 +32,17 @@ export const dashboardApi = {
     if (codeSite) params.codeSite = codeSite
     return api
       .get<DashboardKpisEvolutionItem[]>('/api/dashboard/kpis/evolution', { params })
+      .then((r) => r.data)
+  },
+
+  getPermitsBreakdown: (filters?: DashboardKpisFilters) => {
+    const params: Record<string, string> = {}
+    if (filters?.codeSite)  params.codeSite  = filters.codeSite
+    if (filters?.periode)   params.periode   = filters.periode
+    if (filters?.dateDebut) params.dateDebut = filters.dateDebut
+    if (filters?.dateFin)   params.dateFin   = filters.dateFin
+    return api
+      .get<DashboardKpisPermitsBreakdown>('/api/dashboard/kpis/permits-breakdown', { params })
       .then((r) => r.data)
   },
 }

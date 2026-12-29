@@ -44,3 +44,20 @@ export interface DashboardKpisFilters {
   dateDebut?: string
   dateFin?: string
 }
+
+export interface PermitsBreakdownRow {
+  groupe: string
+  count: number
+  pct: number
+}
+
+export interface DashboardKpisPermitsBreakdown {
+  parProcessus: {
+    crees: PermitsBreakdownRow[]
+    clotures: PermitsBreakdownRow[]
+  }
+  parEntreprise: {
+    crees: PermitsBreakdownRow[]
+    clotures: PermitsBreakdownRow[]
+  }
+}
