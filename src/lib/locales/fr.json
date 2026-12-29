@@ -104,6 +104,17 @@
       "planningEnCours": "Planifications en cours",
       "usersActive": "Utilisateurs actifs"
     },
+    "permitsBreakdown": {
+      "title": "Répartition des permis",
+      "crees": "Permis créés",
+      "clotures": "Permis clôturés",
+      "parProcessus": "Par processus",
+      "parEntreprise": "Par entreprise prestataire",
+      "groupe": "Groupe",
+      "count": "Nombre",
+      "pct": "Part",
+      "empty": "Aucune donnée"
+    },
     "stats": {
       "activePermits": "Permis actifs",
       "pending": "En attente",

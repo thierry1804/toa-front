@@ -17,7 +17,8 @@ import type { MenuNode } from "@/types";
 import type { Intervention } from "@/types/intervention";
 import ReferentielSitesMap from "@/components/referentiel/ReferentielSitesMap";
 import { useDashboardMap, type DashboardMapEnCoursFilter } from "@/features/dashboard/hooks/useDashboardMap";
-import { useDashboardKpis } from "@/features/dashboard/hooks/useDashboardKpis";
+import { useDashboardKpis, useDashboardKpisPermitsBreakdown } from "@/features/dashboard/hooks/useDashboardKpis";
+import { PermitsBreakdownTables } from "@/features/dashboard/components/PermitsBreakdownTables";
 import { canSeeSitesMap } from "@/features/dashboard/canSeeSitesMap";
 import { usePermitsTravail } from "@/features/permitTravail/hooks/usePermitTravail";
 import { usePermitTravailLabels } from "@/features/permitTravail/usePermitTravailLabels";
@@ -83,6 +84,10 @@ function OverviewDashboardPage() {
     useDashboardMap(filterProvider, filterProcess, filterEnCours, { enabled: showMap });
 
   const { data: kpis } = useDashboardKpis(undefined, { enabled: isSuperAdmin });
+  const canViewKpisBreakdown = usePermission("dashboard.kpis.view");
+  const { data: permitsBreakdown } = useDashboardKpisPermitsBreakdown(undefined, {
+    enabled: canViewKpisBreakdown,
+  });
 
   const viewableRoutes = useMemo(() => {
     if (menuError && menuItems.length === 0) {
@@ -334,6 +339,13 @@ function OverviewDashboardPage() {
       {isSuperAdmin && <StatStrip items={superAdminStatItems} />}
       {!isSuperAdmin && profileStatItems.length > 0 && (
         <StatStrip items={profileStatItems} />
+      )}
+
+      {canViewKpisBreakdown && permitsBreakdown && (
+        <PermitsBreakdownTables
+          parProcessus={permitsBreakdown.parProcessus}
+          parEntreprise={permitsBreakdown.parEntreprise}
+        />
       )}
 
       {!menuLoaded ? (

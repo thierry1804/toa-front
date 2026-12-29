@@ -104,6 +104,17 @@
       "planningEnCours": "Fandrindrana mandeha",
       "usersActive": "Mpampiasa mavitrika"
     },
+    "permitsBreakdown": {
+      "title": "Fizarana ny permis",
+      "crees": "Permis noforonina",
+      "clotures": "Permis voatapitra",
+      "parProcessus": "Araka ny karazana",
+      "parEntreprise": "Araka ny orinasa mpanatanteraka",
+      "groupe": "Sokajy",
+      "count": "Isa",
+      "pct": "Anjara",
+      "empty": "Tsy misy angona"
+    },
     "stats": {
       "activePermits": "Permis mavitrika",
       "pending": "Miandry",
