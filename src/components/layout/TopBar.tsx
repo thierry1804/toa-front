@@ -130,20 +130,20 @@ export function TopBar() {
             </button>
           )}
           {showPushPill && (
-            <span className="flex shrink-0 items-center gap-1 rounded-full border border-blue-200 bg-blue-50 pl-2 pr-1 py-1 text-xs font-medium text-blue-900 sm:gap-1.5 sm:pl-2.5">
+            <span className="flex shrink-0 items-center gap-0.5 rounded-full border border-blue-200 bg-blue-50 p-1 text-blue-900">
               <button
                 type="button"
-                title={t("push.banner.message")}
+                title={t("push.banner.activate")}
+                aria-label={t("push.banner.activate")}
                 disabled={isSubscribing}
                 onClick={async () => {
                   const ok = await subscribe();
                   setPushPermission(Notification.permission);
                   if (ok || Notification.permission !== "default") setPushDismissed(true);
                 }}
-                className="flex items-center gap-1 disabled:opacity-50 sm:gap-1.5"
+                className="flex items-center justify-center rounded-full p-0.5 disabled:opacity-50"
               >
                 <Bell className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                <span className="hidden sm:inline">{t("push.banner.activate")}</span>
               </button>
               <button
                 type="button"
