@@ -67,31 +67,39 @@ export function NotificationBell() {
             )}
           </div>
 
-          <div className="border-b border-gray-100 px-3 py-2">
+          <div className="flex items-center justify-between gap-2 border-b border-gray-100 px-3 py-2.5">
+            <span className="text-xs font-medium text-gray-700">{t("push.panel.label")}</span>
             {!isPushSupported() ? (
-              <p className="text-xs text-gray-400">{t("push.panel.unsupported")}</p>
-            ) : pushPermission === "granted" ? (
-              <button
-                type="button"
-                onClick={async () => {
-                  await unsubscribe();
-                  setPushPermission("default");
-                }}
-                className="text-xs font-medium text-blue-600 hover:text-blue-800"
-              >
-                {t("push.panel.disable")}
-              </button>
+              <span className="text-[11px] text-gray-400">{t("push.panel.unsupported")}</span>
+            ) : pushPermission === "denied" ? (
+              <span className="text-[11px] text-gray-400">{t("push.panel.blocked")}</span>
             ) : (
               <button
                 type="button"
-                disabled={isSubscribing || pushPermission === "denied"}
+                role="switch"
+                aria-checked={pushPermission === "granted"}
+                aria-label={
+                  pushPermission === "granted" ? t("push.panel.disable") : t("push.panel.enable")
+                }
+                disabled={isSubscribing}
                 onClick={async () => {
-                  await subscribe();
-                  setPushPermission(Notification.permission);
+                  if (pushPermission === "granted") {
+                    await unsubscribe();
+                    setPushPermission("default");
+                  } else {
+                    await subscribe();
+                    setPushPermission(Notification.permission);
+                  }
                 }}
-                className="text-xs font-medium text-blue-600 hover:text-blue-800 disabled:cursor-not-allowed disabled:text-gray-400"
+                className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                  pushPermission === "granted" ? "bg-blue-600" : "bg-gray-300"
+                }`}
               >
-                {t("push.panel.enable")}
+                <span
+                  className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
+                    pushPermission === "granted" ? "translate-x-[18px]" : "translate-x-[2px]"
+                  }`}
+                />
               </button>
             )}
           </div>

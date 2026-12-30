@@ -856,10 +856,12 @@
     },
     "panel": {
       "title": "Notifications",
+      "label": "Notifications push",
       "enable": "Activer les notifications push",
       "disable": "Désactiver les notifications push",
       "enabled": "Notifications activées",
       "unsupported": "Non prises en charge sur ce navigateur",
+      "blocked": "Bloquées dans les réglages du navigateur",
       "markAllRead": "Tout marquer comme lu",
       "empty": "Aucune notification pour le moment"
     }

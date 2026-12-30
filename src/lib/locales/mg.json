@@ -856,10 +856,12 @@
     },
     "panel": {
       "title": "Fampandrenesana",
+      "label": "Fampandrenesana push",
       "enable": "Alefaso ny fampandrenesana push",
       "disable": "Ajanony ny fampandrenesana push",
       "enabled": "Fampandrenesana alefa",
       "unsupported": "Tsy raisin'ity navigatra ity",
+      "blocked": "Voasakana ao amin'ny kirakiran'ny navigatra",
       "markAllRead": "Marino ho efa novakiana daholo",
       "empty": "Tsy misy fampandrenesana amin'izao"
     }
