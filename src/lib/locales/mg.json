@@ -115,6 +115,40 @@
       "pct": "Anjara",
       "empty": "Tsy misy angona"
     },
+    "customKpi": {
+      "title": "KPI nohavaozina",
+      "create": "Mamorona KPI",
+      "empty": "Mbola tsy misy KPI nohavaozina",
+      "form": {
+        "title": "KPI nohavaozina vaovao",
+        "label": "Anaran'ny KPI",
+        "labelPlaceholder": "Ohatra: Permis isaky ny tobiny",
+        "entite": "Loharanon-kevitra",
+        "dimension": "Vondrona araka",
+        "metrique": "Fandrefesana",
+        "metriqueCount": "Isa",
+        "metriquePercentage": "Isa + isan-jato",
+        "statutFiltre": "Sivana araka ny sata (tsy voatery)",
+        "statutFiltreNone": "Ny sata rehetra",
+        "submit": "Mamorona",
+        "cancel": "Aoka"
+      },
+      "entities": {
+        "permit_travail": "Permis de travail",
+        "plan_prevention": "Plan de prévention",
+        "intervention": "Intervention"
+      },
+      "dimensions": {
+        "processus": "Karazana",
+        "statut": "Sata",
+        "type": "Karazana",
+        "codeSite": "Kaody tobiny",
+        "entreprise": "Orinasa mpanatanteraka",
+        "typeIntervention": "Karazana fidirana an-tsehatra",
+        "process": "Tetikasa"
+      },
+      "deleteConfirm": "Fafao ity KPI nohavaozina ity ?"
+    },
     "stats": {
       "activePermits": "Permis mavitrika",
       "pending": "Miandry",

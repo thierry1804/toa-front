@@ -19,6 +19,7 @@ import ReferentielSitesMap from "@/components/referentiel/ReferentielSitesMap";
 import { useDashboardMap, type DashboardMapEnCoursFilter } from "@/features/dashboard/hooks/useDashboardMap";
 import { useDashboardKpis, useDashboardKpisPermitsBreakdown } from "@/features/dashboard/hooks/useDashboardKpis";
 import { PermitsBreakdownTables } from "@/features/dashboard/components/PermitsBreakdownTables";
+import { CustomKpiSection } from "@/features/dashboard/components/CustomKpiSection";
 import { canSeeSitesMap } from "@/features/dashboard/canSeeSitesMap";
 import { usePermitsTravail } from "@/features/permitTravail/hooks/usePermitTravail";
 import { usePermitTravailLabels } from "@/features/permitTravail/usePermitTravailLabels";
@@ -347,6 +348,8 @@ function OverviewDashboardPage() {
           parEntreprise={permitsBreakdown.parEntreprise}
         />
       )}
+
+      <CustomKpiSection enabled={canViewKpisBreakdown} />
 
       {!menuLoaded ? (
         <div className="grid gap-4 lg:grid-cols-2">

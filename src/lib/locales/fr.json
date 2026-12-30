@@ -115,6 +115,40 @@
       "pct": "Part",
       "empty": "Aucune donnée"
     },
+    "customKpi": {
+      "title": "KPI personnalisés",
+      "create": "Créer un KPI",
+      "empty": "Aucun KPI personnalisé pour le moment",
+      "form": {
+        "title": "Nouveau KPI personnalisé",
+        "label": "Nom du KPI",
+        "labelPlaceholder": "Ex. Permis par site",
+        "entite": "Source de données",
+        "dimension": "Regrouper par",
+        "metrique": "Mesure",
+        "metriqueCount": "Nombre",
+        "metriquePercentage": "Nombre + pourcentage",
+        "statutFiltre": "Filtrer sur un statut (optionnel)",
+        "statutFiltreNone": "Tous les statuts",
+        "submit": "Créer",
+        "cancel": "Annuler"
+      },
+      "entities": {
+        "permit_travail": "Permis de travail",
+        "plan_prevention": "Plan de prévention",
+        "intervention": "Intervention"
+      },
+      "dimensions": {
+        "processus": "Processus",
+        "statut": "Statut",
+        "type": "Type",
+        "codeSite": "Code site",
+        "entreprise": "Entreprise prestataire",
+        "typeIntervention": "Type d'intervention",
+        "process": "Projet"
+      },
+      "deleteConfirm": "Supprimer ce KPI personnalisé ?"
+    },
     "stats": {
       "activePermits": "Permis actifs",
       "pending": "En attente",
