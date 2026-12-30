@@ -5,7 +5,7 @@ import { useLogout } from "@/features/auth/useAuth";
 import { useOnline } from "@/hooks/useOnline";
 import { usePendingSyncCount } from "@/hooks/usePendingSyncCount";
 import { useTranslation } from "react-i18next";
-import { Bell, ChevronDown, Menu, RefreshCw, WifiOff, X } from "lucide-react";
+import { ChevronDown, Menu, RefreshCw, WifiOff } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Modal, ModalFooter } from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
@@ -13,7 +13,7 @@ import { useIsFieldAgent } from "@/features/terrain/useIsFieldAgent";
 import { OfflineSnapshotButton } from "@/components/layout/OfflineSnapshotButton";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { useRegisterSW } from "virtual:pwa-register/react";
-import { isPushSupported, usePushSubscription } from "@/features/push/usePushSubscription";
+import { NotificationBell } from "@/features/notifications/NotificationBell";
 
 const FlagFR = () => (
   <svg
@@ -62,13 +62,6 @@ export function TopBar() {
     updateServiceWorker,
   } = useRegisterSW();
 
-  const { subscribe, isSubscribing } = usePushSubscription();
-  const [pushDismissed, setPushDismissed] = useState(false);
-  const [pushPermission, setPushPermission] = useState<NotificationPermission | null>(null);
-  useEffect(() => {
-    if (isPushSupported()) setPushPermission(Notification.permission);
-  }, []);
-  const showPushPill = !pushDismissed && pushPermission === "default";
 
   const handleLogoutClick = () => {
     if (pendingSyncCount > 0 && !isOnline) {
@@ -129,32 +122,6 @@ export function TopBar() {
               <span className="hidden sm:inline">{t("offline.updateAvailable")}</span>
             </button>
           )}
-          {showPushPill && (
-            <span className="flex shrink-0 items-center gap-0.5 rounded-full border border-blue-200 bg-blue-50 px-1.5 py-1 text-blue-900">
-              <button
-                type="button"
-                title={t("push.banner.activate")}
-                aria-label={t("push.banner.activate")}
-                disabled={isSubscribing}
-                onClick={async () => {
-                  const ok = await subscribe();
-                  setPushPermission(Notification.permission);
-                  if (ok || Notification.permission !== "default") setPushDismissed(true);
-                }}
-                className="flex items-center justify-center disabled:opacity-50"
-              >
-                <Bell className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              </button>
-              <button
-                type="button"
-                aria-label={t("push.banner.dismiss")}
-                onClick={() => setPushDismissed(true)}
-                className="flex items-center justify-center text-blue-700/70 hover:text-blue-900"
-              >
-                <X className="h-3 w-3" aria-hidden />
-              </button>
-            </span>
-          )}
           {statusMessage && (
             <span
               role="status"
@@ -166,6 +133,7 @@ export function TopBar() {
             </span>
           )}
           <OfflineSnapshotButton />
+          <NotificationBell />
           <div className="relative" ref={langRef}>
             <button
               type="button"

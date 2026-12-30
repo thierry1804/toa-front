@@ -853,6 +853,15 @@
       "message": "Recevez une alerte immédiate quand un dossier attend votre décision.",
       "activate": "Activer les notifications",
       "dismiss": "Plus tard"
+    },
+    "panel": {
+      "title": "Notifications",
+      "enable": "Activer les notifications push",
+      "disable": "Désactiver les notifications push",
+      "enabled": "Notifications activées",
+      "unsupported": "Non prises en charge sur ce navigateur",
+      "markAllRead": "Tout marquer comme lu",
+      "empty": "Aucune notification pour le moment"
     }
   },
   "offline": {

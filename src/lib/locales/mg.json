@@ -853,6 +853,15 @@
       "message": "Mahazoa fampandrenesana avy hatrany rehefa misy raharaha miandry ny fanapahan-kevitrao.",
       "activate": "Alefaso ny fampandrenesana",
       "dismiss": "Aoriana"
+    },
+    "panel": {
+      "title": "Fampandrenesana",
+      "enable": "Alefaso ny fampandrenesana push",
+      "disable": "Ajanony ny fampandrenesana push",
+      "enabled": "Fampandrenesana alefa",
+      "unsupported": "Tsy raisin'ity navigatra ity",
+      "markAllRead": "Marino ho efa novakiana daholo",
+      "empty": "Tsy misy fampandrenesana amin'izao"
     }
   },
   "offline": {

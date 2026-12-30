@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import api from "@/lib/axios";
 import { useAuthStore } from "@/store/auth.store";
+import { invalidateNotifications } from "@/features/notifications/useNotifications";
 
 const MERCURE_URL = import.meta.env.VITE_MERCURE_URL as string | undefined;
 
@@ -12,6 +14,7 @@ const MERCURE_URL = import.meta.env.VITE_MERCURE_URL as string | undefined;
 export function useNotificationSound() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     if (!isAuthenticated || !MERCURE_URL) return;
@@ -32,6 +35,7 @@ export function useNotificationSound() {
           audioRef.current?.play().catch(() => {
             // lecture bloquee par le navigateur (pas d'interaction utilisateur encore) : ignore
           });
+          invalidateNotifications(queryClient);
         };
       })
       .catch(() => {
@@ -42,5 +46,5 @@ export function useNotificationSound() {
       cancelled = true;
       eventSource?.close();
     };
-  }, [isAuthenticated]);
+  }, [isAuthenticated, queryClient]);
 }
