@@ -8,12 +8,14 @@ import { useSyncOnReconnect } from '@/hooks/useSyncOnReconnect'
 import { useAutoSnapshot } from '@/hooks/useAutoSnapshot'
 import { FieldAgentTabBar } from '@/components/layout/FieldAgentTabBar'
 import { useIsFieldAgent } from '@/features/terrain/useIsFieldAgent'
+import { useNotificationSound } from '@/features/notifications/useNotificationSound'
 
 export function AppShell() {
   useLoadMenu()
   useRefreshPermissions()
   useSyncOnReconnect()
   useAutoSnapshot()
+  useNotificationSound()
   const isFieldAgent = useIsFieldAgent()
 
   return (
