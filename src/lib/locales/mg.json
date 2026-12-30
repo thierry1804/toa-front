@@ -863,6 +863,8 @@
       "unsupported": "Tsy raisin'ity navigatra ity",
       "blocked": "Voasakana ao amin'ny kirakiran'ny navigatra",
       "markAllRead": "Marino ho efa novakiana daholo",
+      "delete": "Fafao",
+      "deleteAll": "Fafao daholo",
       "empty": "Tsy misy fampandrenesana amin'izao"
     }
   },

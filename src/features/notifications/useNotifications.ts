@@ -27,12 +27,24 @@ export function useNotifications() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY }),
   })
 
+  const remove = useMutation({
+    mutationFn: notificationApi.remove,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY }),
+  })
+
+  const removeAll = useMutation({
+    mutationFn: notificationApi.removeAll,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: NOTIFICATIONS_KEY }),
+  })
+
   return {
     unreadCount: query.data?.unreadCount ?? 0,
     items: query.data?.items ?? [],
     isLoading: query.isLoading,
     markRead: markRead.mutate,
     markAllRead: markAllRead.mutate,
+    remove: remove.mutate,
+    removeAll: removeAll.mutate,
   }
 }
 

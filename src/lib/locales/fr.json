@@ -863,6 +863,8 @@
       "unsupported": "Non prises en charge sur ce navigateur",
       "blocked": "Bloquées dans les réglages du navigateur",
       "markAllRead": "Tout marquer comme lu",
+      "delete": "Supprimer",
+      "deleteAll": "Tout supprimer",
       "empty": "Aucune notification pour le moment"
     }
   },

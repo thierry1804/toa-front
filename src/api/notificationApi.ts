@@ -22,4 +22,10 @@ export const notificationApi = {
 
   markAllRead: () =>
     api.post<{ unreadCount: number }>('/api/notifications/read-all').then((r) => r.data),
+
+  remove: (id: string) =>
+    api.delete<{ unreadCount: number }>(`/api/notifications/${id}`).then((r) => r.data),
+
+  removeAll: () =>
+    api.delete<{ unreadCount: number }>('/api/notifications').then((r) => r.data),
 }

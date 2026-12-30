@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { formatDistanceToNow } from "date-fns";
 import { fr } from "date-fns/locale";
-import { Bell } from "lucide-react";
+import { Bell, X } from "lucide-react";
 import { isPushSupported, usePushSubscription } from "@/features/push/usePushSubscription";
 import { useNotifications } from "@/features/notifications/useNotifications";
 import type { NotificationLogItem } from "@/api/notificationApi";
@@ -20,7 +20,7 @@ export function NotificationBell() {
     if (isPushSupported()) setPushPermission(Notification.permission);
   }, []);
 
-  const { unreadCount, items, markRead, markAllRead } = useNotifications();
+  const { unreadCount, items, markRead, markAllRead, remove, removeAll } = useNotifications();
 
   useEffect(() => {
     if (!open) return;
@@ -56,15 +56,26 @@ export function NotificationBell() {
         <div className="fixed inset-x-3 top-16 z-50 rounded-lg border border-gray-200 bg-white shadow-lg sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-1 sm:w-80">
           <div className="flex items-center justify-between border-b border-gray-100 px-3 py-2">
             <p className="text-sm font-semibold text-gray-900">{t("push.panel.title")}</p>
-            {unreadCount > 0 && (
-              <button
-                type="button"
-                onClick={() => markAllRead()}
-                className="text-xs font-medium text-blue-600 hover:text-blue-800"
-              >
-                {t("push.panel.markAllRead")}
-              </button>
-            )}
+            <div className="flex items-center gap-2">
+              {unreadCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => markAllRead()}
+                  className="text-xs font-medium text-blue-600 hover:text-blue-800"
+                >
+                  {t("push.panel.markAllRead")}
+                </button>
+              )}
+              {items.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => removeAll()}
+                  className="text-xs font-medium text-gray-500 hover:text-red-600"
+                >
+                  {t("push.panel.deleteAll")}
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="flex items-center justify-between gap-2 border-b border-gray-100 px-3 py-2.5">
@@ -111,13 +122,14 @@ export function NotificationBell() {
               </li>
             ) : (
               items.map((item) => (
-                <li key={item.id}>
+                <li
+                  key={item.id}
+                  className={`flex items-start gap-1 border-b border-gray-50 ${item.read ? "" : "bg-blue-50/60"}`}
+                >
                   <button
                     type="button"
                     onClick={() => handleItemClick(item)}
-                    className={`flex w-full flex-col gap-0.5 border-b border-gray-50 px-3 py-2.5 text-left transition-colors hover:bg-gray-50 ${
-                      item.read ? "" : "bg-blue-50/60"
-                    }`}
+                    className="flex min-w-0 flex-1 flex-col gap-0.5 px-3 py-2.5 text-left transition-colors hover:bg-gray-50"
                   >
                     <div className="flex items-center gap-1.5">
                       {!item.read && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />}
@@ -127,6 +139,14 @@ export function NotificationBell() {
                     <p className="text-[11px] text-gray-400">
                       {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true, locale: fr })}
                     </p>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={t("push.panel.delete")}
+                    onClick={() => remove(item.id)}
+                    className="shrink-0 p-2.5 text-gray-400 hover:text-red-600"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden />
                   </button>
                 </li>
               ))
