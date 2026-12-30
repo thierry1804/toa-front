@@ -53,7 +53,7 @@ export function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-1 w-80 max-w-[90vw] rounded-lg border border-gray-200 bg-white shadow-lg">
+        <div className="fixed inset-x-3 top-16 z-50 rounded-lg border border-gray-200 bg-white shadow-lg sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-1 sm:w-80">
           <div className="flex items-center justify-between border-b border-gray-100 px-3 py-2">
             <p className="text-sm font-semibold text-gray-900">{t("push.panel.title")}</p>
             {unreadCount > 0 && (
