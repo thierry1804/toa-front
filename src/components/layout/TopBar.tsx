@@ -130,7 +130,7 @@ export function TopBar() {
             </button>
           )}
           {showPushPill && (
-            <span className="flex shrink-0 items-center gap-0.5 rounded-full border border-blue-200 bg-blue-50 p-1 text-blue-900">
+            <span className="flex shrink-0 items-center gap-0.5 rounded-full border border-blue-200 bg-blue-50 px-1.5 py-1 text-blue-900">
               <button
                 type="button"
                 title={t("push.banner.activate")}
@@ -141,7 +141,7 @@ export function TopBar() {
                   setPushPermission(Notification.permission);
                   if (ok || Notification.permission !== "default") setPushDismissed(true);
                 }}
-                className="flex items-center justify-center rounded-full p-0.5 disabled:opacity-50"
+                className="flex items-center justify-center disabled:opacity-50"
               >
                 <Bell className="h-3.5 w-3.5 shrink-0" aria-hidden />
               </button>
@@ -149,7 +149,7 @@ export function TopBar() {
                 type="button"
                 aria-label={t("push.banner.dismiss")}
                 onClick={() => setPushDismissed(true)}
-                className="touch-target flex items-center justify-center rounded-full p-0.5 text-blue-700/70 hover:bg-blue-100"
+                className="flex items-center justify-center text-blue-700/70 hover:text-blue-900"
               >
                 <X className="h-3 w-3" aria-hidden />
               </button>
