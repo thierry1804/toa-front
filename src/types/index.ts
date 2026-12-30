@@ -186,6 +186,20 @@ export interface MenuAccessUpdate {
   canDelete?: boolean
 }
 
+export interface RoleAction {
+  '@id': string
+  id: number
+  roleName: string
+  actionKey: string
+  bypassOwnership: boolean
+}
+
+export interface RoleActionCreate {
+  roleName: string
+  actionKey: string
+  bypassOwnership?: boolean
+}
+
 export interface Role {
   '@id': string
   id: number

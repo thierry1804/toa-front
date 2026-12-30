@@ -796,7 +796,11 @@
     "systemRoleProtected": "Les rôles système ne peuvent pas être supprimés",
     "management": {
       "description": "Gérer les droits d'accès des rôles aux menus de la plateforme",
-      "permissionsMatrix": "Matrice des permissions"
+      "permissionsMatrix": "Matrice des permissions",
+      "kpisAccess": {
+        "title": "Accès aux KPI du tableau de bord",
+        "description": "Autoriser ou retirer, par rôle, la création et l'affichage de la répartition des permis (par processus / par entreprise) sur le tableau de bord"
+      }
     },
     "stats": {
       "total": "Total",

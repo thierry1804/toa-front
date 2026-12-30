@@ -796,7 +796,11 @@
     "systemRoleProtected": "Ny anjara raki-teny dia tsy azo esorina",
     "management": {
       "description": "Mitantana ny zon'ny anjara asa amin'ny menio ao amin'ny sehatra",
-      "permissionsMatrix": "Tabilaon'ny alalana"
+      "permissionsMatrix": "Tabilaon'ny alalana",
+      "kpisAccess": {
+        "title": "Fidirana amin'ny KPI an'ny tabilaom-baomieran",
+        "description": "Alefaso na esory, isaky ny anjara asa, ny fahafahana mamorona sy mampiseho ny fitsinjarana ny alalana (araka ny dingana / araka ny orinasa) eo amin'ny tabilaom-baomieran"
+      }
     },
     "stats": {
       "total": "Totaly",

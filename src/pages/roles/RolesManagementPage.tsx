@@ -3,6 +3,7 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { Card, CardContent, CardSectionHeader } from '@/components/ui/Card'
 import MenuMatrix from '@/components/menus/MenuMatrix'
 import { useRoleManagement } from '@/features/roles/hooks/useRoleManagement'
+import { DashboardKpisAccess } from '@/features/roles/components/DashboardKpisAccess'
 
 export default function RolesManagementPage() {
   const { t } = useTranslation()
@@ -30,6 +31,12 @@ export default function RolesManagementPage() {
             onToggle={toggle}
             isLoading={isLoading}
           />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="p-4">
+          <DashboardKpisAccess />
         </CardContent>
       </Card>
     </div>
