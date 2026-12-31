@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { X } from "lucide-react";
+import { Pencil, X } from "lucide-react";
 import {
   ResponsiveContainer,
   BarChart,
@@ -18,9 +18,11 @@ import type { CustomKpiDefinition } from "@/types/customKpi";
 
 export function CustomKpiCard({
   definition,
+  onEdit,
   onDelete,
 }: {
   definition: CustomKpiDefinition;
+  onEdit: (def: CustomKpiDefinition) => void;
   onDelete: (def: CustomKpiDefinition) => void;
 }) {
   const { t } = useTranslation();
@@ -33,14 +35,24 @@ export function CustomKpiCard({
     <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
       <div className="mb-2 flex items-center justify-between">
         <h3 className="text-sm font-semibold text-gray-900">{definition.label}</h3>
-        <button
-          type="button"
-          onClick={() => onDelete(definition)}
-          aria-label={t("common.delete")}
-          className="text-gray-400 hover:text-red-600"
-        >
-          <X className="h-4 w-4" aria-hidden />
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onEdit(definition)}
+            aria-label={t("common.edit")}
+            className="text-gray-400 hover:text-blue-600"
+          >
+            <Pencil className="h-4 w-4" aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={() => onDelete(definition)}
+            aria-label={t("common.delete")}
+            className="text-gray-400 hover:text-red-600"
+          >
+            <X className="h-4 w-4" aria-hidden />
+          </button>
+        </div>
       </div>
 
       {isLoading ? (

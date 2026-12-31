@@ -5,7 +5,7 @@ import { Modal, ModalFooter } from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
-import type { CustomKpiCreate, CustomKpiDisplayType, CustomKpiOptions } from "@/types/customKpi";
+import type { CustomKpiCreate, CustomKpiDefinition, CustomKpiDisplayType, CustomKpiOptions } from "@/types/customKpi";
 
 const DISPLAY_TYPE_ICONS: Record<CustomKpiDisplayType, React.ElementType> = {
   table: Table2,
@@ -19,6 +19,8 @@ interface CustomKpiBuilderFormProps {
   options: CustomKpiOptions;
   isSubmitting: boolean;
   onSubmit: (data: CustomKpiCreate) => Promise<void>;
+  /** When set, the form prefills from this definition and submits an edit instead of a creation. */
+  editing?: CustomKpiDefinition | null;
 }
 
 export function CustomKpiBuilderForm({
@@ -27,18 +29,19 @@ export function CustomKpiBuilderForm({
   options,
   isSubmitting,
   onSubmit,
+  editing = null,
 }: CustomKpiBuilderFormProps) {
   const { t } = useTranslation();
 
-  const [label, setLabel] = useState("");
-  const [entite, setEntite] = useState(options.entities[0] ?? "");
+  const [label, setLabel] = useState(editing?.label ?? "");
+  const [entite, setEntite] = useState(editing?.entite ?? options.entities[0] ?? "");
   const dimensionsForEntite = useMemo(() => options.dimensions[entite] ?? [], [options, entite]);
-  const [dimension, setDimension] = useState(dimensionsForEntite[0] ?? "");
-  const [metrique, setMetrique] = useState<"count" | "percentage">("count");
-  const [statutFiltre, setStatutFiltre] = useState("");
+  const [dimension, setDimension] = useState(editing?.dimension ?? dimensionsForEntite[0] ?? "");
+  const [metrique, setMetrique] = useState<"count" | "percentage">(editing?.metrique ?? "count");
+  const [statutFiltre, setStatutFiltre] = useState(editing?.statutFiltre ?? "");
   const statutsForEntite = options.statuts[entite] ?? [];
   const displayTypes = options.displayTypes.length > 0 ? options.displayTypes : (["table", "bar", "pie"] as const);
-  const [displayType, setDisplayType] = useState<CustomKpiDisplayType>(displayTypes[0]);
+  const [displayType, setDisplayType] = useState<CustomKpiDisplayType>(editing?.displayType ?? displayTypes[0]);
   const [error, setError] = useState<string | null>(null);
 
   function handleEntiteChange(value: string) {
@@ -56,7 +59,11 @@ export function CustomKpiBuilderForm({
 
   async function handleSubmit() {
     setError(null);
-    if (!label.trim() || !entite || !dimension) {
+    if (!label.trim()) {
+      setError(t("dashboard.customKpi.form.labelRequired"));
+      return;
+    }
+    if (!entite || !dimension) {
       setError(t("common.error"));
       return;
     }
@@ -70,13 +77,25 @@ export function CustomKpiBuilderForm({
         displayType,
       });
       handleClose();
-    } catch {
-      setError(t("common.error"));
+    } catch (err) {
+      const code =
+        err && typeof err === "object" && "response" in err
+          ? (err as { response?: { data?: { error?: string } } }).response?.data?.error
+          : undefined;
+      setError(
+        code
+          ? t(`dashboard.customKpi.errors.${code}`, { defaultValue: t("common.error") })
+          : t("common.error"),
+      );
     }
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title={t("dashboard.customKpi.form.title")}>
+    <Modal
+      isOpen={isOpen}
+      onClose={handleClose}
+      title={editing ? t("dashboard.customKpi.form.titleEdit") : t("dashboard.customKpi.form.title")}
+    >
       <div className="space-y-4">
         <Input
           label={t("dashboard.customKpi.form.label")}
@@ -163,7 +182,7 @@ export function CustomKpiBuilderForm({
           {t("dashboard.customKpi.form.cancel")}
         </Button>
         <Button onClick={() => void handleSubmit()} isLoading={isSubmitting}>
-          {t("dashboard.customKpi.form.submit")}
+          {editing ? t("dashboard.customKpi.form.submitEdit") : t("dashboard.customKpi.form.submit")}
         </Button>
       </ModalFooter>
     </Modal>

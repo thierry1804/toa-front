@@ -9,6 +9,9 @@ export const customKpiApi = {
   create: (data: CustomKpiCreate) =>
     api.post<CustomKpiDefinition>('/api/dashboard/custom-kpis', data).then((r) => r.data),
 
+  update: (id: string, data: CustomKpiCreate) =>
+    api.patch<CustomKpiDefinition>(`/api/dashboard/custom-kpis/${id}`, data).then((r) => r.data),
+
   remove: (id: string) => api.delete(`/api/dashboard/custom-kpis/${id}`),
 
   getData: (id: string) =>

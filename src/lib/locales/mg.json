@@ -121,8 +121,10 @@
       "empty": "Mbola tsy misy KPI nohavaozina",
       "form": {
         "title": "KPI nohavaozina vaovao",
+        "titleEdit": "Hanova ny KPI nohavaozina",
         "label": "Anaran'ny KPI",
         "labelPlaceholder": "Ohatra: Permis isaky ny tobiny",
+        "labelRequired": "Takiana ny anaran'ny KPI",
         "entite": "Loharanon-kevitra",
         "dimension": "Vondrona araka",
         "metrique": "Fandrefesana",
@@ -132,6 +134,7 @@
         "statutFiltreNone": "Ny sata rehetra",
         "displayType": "Fomba fampisehoana",
         "submit": "Mamorona",
+        "submitEdit": "Tehirizo",
         "cancel": "Aoka"
       },
       "entities": {
@@ -143,6 +146,14 @@
         "table": "Tabilao",
         "bar": "Tsanganana",
         "pie": "Boribory"
+      },
+      "errors": {
+        "custom_kpi_label_required": "Takiana ny anaran'ny KPI",
+        "custom_kpi_invalid_entite": "Loharanon-kevitra tsy mety",
+        "custom_kpi_invalid_dimension": "Vondrona tsy mety amin'ity loharanon-kevitra ity",
+        "custom_kpi_invalid_metrique": "Fandrefesana tsy mety",
+        "custom_kpi_invalid_statut": "Sata tsy mety amin'ity loharanon-kevitra ity",
+        "custom_kpi_invalid_display_type": "Fomba fampisehoana tsy mety"
       },
       "dimensions": {
         "processus": "Karazana",

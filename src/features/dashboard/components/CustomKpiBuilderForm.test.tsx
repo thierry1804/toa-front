@@ -98,4 +98,66 @@ describe("CustomKpiBuilderForm", () => {
       displayType: "pie",
     });
   });
+
+  it("shows an explicit error when the label is left blank", async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined);
+    const { container } = await render(
+      <CustomKpiBuilderForm
+        isOpen
+        onClose={() => {}}
+        options={options}
+        isSubmitting={false}
+        onSubmit={onSubmit}
+      />,
+    );
+
+    const submitButton = [...container.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("dashboard.customKpi.form.submit"),
+    )!;
+    await click(submitButton);
+
+    expect(container.textContent).toContain("dashboard.customKpi.form.labelRequired");
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("prefills from the definition being edited and submits the update", async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined);
+    const editing = {
+      id: "abc-123",
+      label: "Repartition par entreprise",
+      entite: "plan_prevention",
+      dimension: "process",
+      metrique: "count" as const,
+      statutFiltre: null,
+      displayType: "bar" as const,
+      createdAt: "2026-01-01T00:00:00+00:00",
+    };
+    const { container } = await render(
+      <CustomKpiBuilderForm
+        isOpen
+        onClose={() => {}}
+        options={options}
+        editing={editing}
+        isSubmitting={false}
+        onSubmit={onSubmit}
+      />,
+    );
+
+    const input = container.querySelector("input") as HTMLInputElement;
+    expect(input.value).toBe("Repartition par entreprise");
+
+    const submitButton = [...container.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("dashboard.customKpi.form.submitEdit"),
+    )!;
+    await click(submitButton);
+
+    expect(onSubmit).toHaveBeenCalledWith({
+      label: "Repartition par entreprise",
+      entite: "plan_prevention",
+      dimension: "process",
+      metrique: "count",
+      statutFiltre: null,
+      displayType: "bar",
+    });
+  });
 });

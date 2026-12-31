@@ -28,6 +28,11 @@ export function useCustomKpis(enabled: boolean) {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: CUSTOM_KPIS_KEY }),
   })
 
+  const update = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: CustomKpiCreate }) => customKpiApi.update(id, data),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: CUSTOM_KPIS_KEY }),
+  })
+
   const remove = useMutation({
     mutationFn: (id: string) => customKpiApi.remove(id),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: CUSTOM_KPIS_KEY }),
@@ -37,6 +42,7 @@ export function useCustomKpis(enabled: boolean) {
     definitions: query.data ?? [],
     isLoading: query.isLoading,
     create,
+    update,
     remove,
   }
 }

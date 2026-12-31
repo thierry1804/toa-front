@@ -121,8 +121,10 @@
       "empty": "Aucun KPI personnalisé pour le moment",
       "form": {
         "title": "Nouveau KPI personnalisé",
+        "titleEdit": "Modifier le KPI personnalisé",
         "label": "Nom du KPI",
         "labelPlaceholder": "Ex. Permis par site",
+        "labelRequired": "Le nom du KPI est obligatoire",
         "entite": "Source de données",
         "dimension": "Regrouper par",
         "metrique": "Mesure",
@@ -132,6 +134,7 @@
         "statutFiltreNone": "Tous les statuts",
         "displayType": "Présentation",
         "submit": "Créer",
+        "submitEdit": "Enregistrer",
         "cancel": "Annuler"
       },
       "entities": {
@@ -143,6 +146,14 @@
         "table": "Tableau",
         "bar": "Barres",
         "pie": "Camembert"
+      },
+      "errors": {
+        "custom_kpi_label_required": "Le nom du KPI est obligatoire",
+        "custom_kpi_invalid_entite": "Source de données invalide",
+        "custom_kpi_invalid_dimension": "Regroupement invalide pour cette source",
+        "custom_kpi_invalid_metrique": "Mesure invalide",
+        "custom_kpi_invalid_statut": "Statut invalide pour cette source",
+        "custom_kpi_invalid_display_type": "Type de présentation invalide"
       },
       "dimensions": {
         "processus": "Processus",

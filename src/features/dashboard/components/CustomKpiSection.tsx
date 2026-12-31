@@ -11,8 +11,9 @@ import type { CustomKpiDefinition } from "@/types/customKpi";
 export function CustomKpiSection({ enabled }: { enabled: boolean }) {
   const { t } = useTranslation();
   const { data: options } = useCustomKpiOptions(enabled);
-  const { definitions, create, remove } = useCustomKpis(enabled);
+  const { definitions, create, update, remove } = useCustomKpis(enabled);
   const [formOpen, setFormOpen] = useState(false);
+  const [editTarget, setEditTarget] = useState<CustomKpiDefinition | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<CustomKpiDefinition | null>(null);
 
   if (!enabled) return null;
@@ -21,7 +22,13 @@ export function CustomKpiSection({ enabled }: { enabled: boolean }) {
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold text-gray-900">{t("dashboard.customKpi.title")}</h2>
-        <Button size="sm" onClick={() => setFormOpen(true)}>
+        <Button
+          size="sm"
+          onClick={() => {
+            setEditTarget(null);
+            setFormOpen(true);
+          }}
+        >
           <Plus className="h-4 w-4" aria-hidden />
           {t("dashboard.customKpi.create")}
         </Button>
@@ -32,19 +39,33 @@ export function CustomKpiSection({ enabled }: { enabled: boolean }) {
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {definitions.map((def) => (
-            <CustomKpiCard key={def.id} definition={def} onDelete={setDeleteTarget} />
+            <CustomKpiCard
+              key={def.id}
+              definition={def}
+              onEdit={(d) => {
+                setEditTarget(d);
+                setFormOpen(true);
+              }}
+              onDelete={setDeleteTarget}
+            />
           ))}
         </div>
       )}
 
       {options && (
         <CustomKpiBuilderForm
+          key={editTarget?.id ?? "new"}
           isOpen={formOpen}
           onClose={() => setFormOpen(false)}
           options={options}
-          isSubmitting={create.isPending}
+          editing={editTarget}
+          isSubmitting={editTarget ? update.isPending : create.isPending}
           onSubmit={async (data) => {
-            await create.mutateAsync(data);
+            if (editTarget) {
+              await update.mutateAsync({ id: editTarget.id, data });
+            } else {
+              await create.mutateAsync(data);
+            }
           }}
         />
       )}
