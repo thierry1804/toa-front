@@ -1,3 +1,5 @@
+export type CustomKpiDisplayType = 'table' | 'bar' | 'pie'
+
 export interface CustomKpiDefinition {
   id: string
   label: string
@@ -5,6 +7,7 @@ export interface CustomKpiDefinition {
   dimension: string
   metrique: 'count' | 'percentage'
   statutFiltre: string | null
+  displayType: CustomKpiDisplayType
   createdAt: string
 }
 
@@ -12,6 +15,7 @@ export interface CustomKpiOptions {
   entities: string[]
   dimensions: Record<string, string[]>
   statuts: Record<string, string[]>
+  displayTypes: CustomKpiDisplayType[]
 }
 
 export interface CustomKpiRow {
@@ -31,4 +35,5 @@ export interface CustomKpiCreate {
   dimension: string
   metrique: 'count' | 'percentage'
   statutFiltre?: string | null
+  displayType: CustomKpiDisplayType
 }

@@ -1,6 +1,19 @@
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+} from "recharts";
 import { useCustomKpiData } from "@/features/dashboard/hooks/useCustomKpis";
+import { colorForIndex } from "@/features/dashboard/customKpiPalette";
 import type { CustomKpiDefinition } from "@/types/customKpi";
 
 export function CustomKpiCard({
@@ -12,6 +25,9 @@ export function CustomKpiCard({
 }) {
   const { t } = useTranslation();
   const { data, isLoading } = useCustomKpiData(definition.id);
+
+  const rows = data?.rows ?? [];
+  const valueKey = data?.isPct ? "pct" : "count";
 
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
@@ -29,25 +45,81 @@ export function CustomKpiCard({
 
       {isLoading ? (
         <p className="py-2 text-xs text-gray-400">{t("common.loading")}</p>
-      ) : !data || data.rows.length === 0 ? (
+      ) : rows.length === 0 ? (
         <p className="py-2 text-xs text-gray-400">{t("dashboard.permitsBreakdown.empty")}</p>
+      ) : definition.displayType === "bar" ? (
+        <ResponsiveContainer width="100%" height={220}>
+          <BarChart data={rows} margin={{ top: 5, right: 10, left: 0, bottom: 5 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+            <XAxis dataKey="groupe" tick={{ fontSize: 11 }} />
+            <YAxis tick={{ fontSize: 11 }} unit={data?.isPct ? "%" : ""} />
+            <Tooltip />
+            <Bar dataKey={valueKey} radius={[4, 4, 0, 0]}>
+              {rows.map((_, idx) => (
+                <Cell key={idx} fill={colorForIndex(idx)} />
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      ) : definition.displayType === "pie" ? (
+        <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <ResponsiveContainer width={180} height={180}>
+            <PieChart>
+              <Pie
+                data={rows}
+                dataKey={valueKey}
+                nameKey="groupe"
+                cx="50%"
+                cy="50%"
+                outerRadius={75}
+                innerRadius={32}
+                paddingAngle={2}
+              >
+                {rows.map((_, idx) => (
+                  <Cell key={idx} fill={colorForIndex(idx)} />
+                ))}
+              </Pie>
+              <Tooltip />
+            </PieChart>
+          </ResponsiveContainer>
+          <ul className="space-y-1.5 text-sm">
+            {rows.map((r, idx) => (
+              <li key={r.groupe} className="flex items-center gap-2">
+                <span
+                  className="inline-block h-3 w-3 shrink-0 rounded-full"
+                  style={{ backgroundColor: colorForIndex(idx) }}
+                />
+                <span className="text-gray-700">{r.groupe}</span>
+                <span className="font-semibold text-gray-900">
+                  {data?.isPct ? `${r.pct}%` : r.count}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : (
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-xs text-gray-500">
               <th className="pb-1 font-medium">{t("dashboard.permitsBreakdown.groupe")}</th>
               <th className="pb-1 text-right font-medium">{t("dashboard.permitsBreakdown.count")}</th>
-              {data.isPct && (
+              {data?.isPct && (
                 <th className="pb-1 text-right font-medium">{t("dashboard.permitsBreakdown.pct")}</th>
               )}
             </tr>
           </thead>
           <tbody>
-            {data.rows.map((r) => (
+            {rows.map((r, idx) => (
               <tr key={r.groupe} className="border-t border-gray-100">
-                <td className="py-1.5 text-gray-700">{r.groupe}</td>
+                <td className="py-1.5 text-gray-700">
+                  <span
+                    className="mr-2 inline-block h-2.5 w-2.5 shrink-0 rounded-full align-middle"
+                    style={{ backgroundColor: colorForIndex(idx) }}
+                  />
+                  {r.groupe}
+                </td>
                 <td className="py-1.5 text-right tabular-nums text-gray-700">{r.count}</td>
-                {data.isPct && (
+                {data?.isPct && (
                   <td className="py-1.5 text-right tabular-nums text-gray-500">{r.pct}%</td>
                 )}
               </tr>

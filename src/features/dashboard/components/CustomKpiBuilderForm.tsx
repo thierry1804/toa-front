@@ -1,10 +1,17 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Table2, BarChart2, PieChart } from "lucide-react";
 import { Modal, ModalFooter } from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
-import type { CustomKpiCreate, CustomKpiOptions } from "@/types/customKpi";
+import type { CustomKpiCreate, CustomKpiDisplayType, CustomKpiOptions } from "@/types/customKpi";
+
+const DISPLAY_TYPE_ICONS: Record<CustomKpiDisplayType, React.ElementType> = {
+  table: Table2,
+  bar: BarChart2,
+  pie: PieChart,
+};
 
 interface CustomKpiBuilderFormProps {
   isOpen: boolean;
@@ -30,6 +37,8 @@ export function CustomKpiBuilderForm({
   const [metrique, setMetrique] = useState<"count" | "percentage">("count");
   const [statutFiltre, setStatutFiltre] = useState("");
   const statutsForEntite = options.statuts[entite] ?? [];
+  const displayTypes = options.displayTypes.length > 0 ? options.displayTypes : (["table", "bar", "pie"] as const);
+  const [displayType, setDisplayType] = useState<CustomKpiDisplayType>(displayTypes[0]);
   const [error, setError] = useState<string | null>(null);
 
   function handleEntiteChange(value: string) {
@@ -58,6 +67,7 @@ export function CustomKpiBuilderForm({
         dimension,
         metrique,
         statutFiltre: statutFiltre || null,
+        displayType,
       });
       handleClose();
     } catch {
@@ -116,6 +126,35 @@ export function CustomKpiBuilderForm({
             ...statutsForEntite.map((s) => ({ value: s, label: s })),
           ]}
         />
+        <div>
+          <span className="mb-1 block text-sm font-medium text-gray-700">
+            {t("dashboard.customKpi.form.displayType")}
+          </span>
+          <div role="radiogroup" className="flex gap-2">
+            {displayTypes.map((dt) => {
+              const Icon = DISPLAY_TYPE_ICONS[dt];
+              const active = displayType === dt;
+              return (
+                <button
+                  key={dt}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  disabled={isSubmitting}
+                  onClick={() => setDisplayType(dt)}
+                  className={`flex flex-1 flex-col items-center gap-1 rounded-lg border px-3 py-2 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                    active
+                      ? "border-blue-500 bg-blue-50 text-blue-700"
+                      : "border-gray-300 text-gray-600 hover:bg-gray-50"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden />
+                  {t(`dashboard.customKpi.displayTypes.${dt}`, { defaultValue: dt })}
+                </button>
+              );
+            })}
+          </div>
+        </div>
         {error && <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</div>}
       </div>
 

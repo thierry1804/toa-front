@@ -14,6 +14,7 @@ const options: CustomKpiOptions = {
     permit_travail: ["BROUILLON", "CLOTURE"],
     plan_prevention: ["VALIDE_HSE"],
   },
+  displayTypes: ["table", "bar", "pie"],
 };
 
 async function type(input: HTMLInputElement, value: string) {
@@ -78,6 +79,11 @@ describe("CustomKpiBuilderForm", () => {
     await choose(metriqueSelect, "percentage");
     await choose(statutSelect, "CLOTURE");
 
+    const pieButton = [...container.querySelectorAll('button[role="radio"]')].find((b) =>
+      b.textContent?.includes("pie"),
+    )!;
+    await click(pieButton);
+
     const submitButton = [...container.querySelectorAll("button")].find((b) =>
       b.textContent?.includes("dashboard.customKpi.form.submit"),
     )!;
@@ -89,6 +95,7 @@ describe("CustomKpiBuilderForm", () => {
       dimension: "statut",
       metrique: "percentage",
       statutFiltre: "CLOTURE",
+      displayType: "pie",
     });
   });
 });

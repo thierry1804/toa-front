@@ -130,6 +130,7 @@
         "metriquePercentage": "Nombre + pourcentage",
         "statutFiltre": "Filtrer sur un statut (optionnel)",
         "statutFiltreNone": "Tous les statuts",
+        "displayType": "Présentation",
         "submit": "Créer",
         "cancel": "Annuler"
       },
@@ -137,6 +138,11 @@
         "permit_travail": "Permis de travail",
         "plan_prevention": "Plan de prévention",
         "intervention": "Intervention"
+      },
+      "displayTypes": {
+        "table": "Tableau",
+        "bar": "Barres",
+        "pie": "Camembert"
       },
       "dimensions": {
         "processus": "Processus",

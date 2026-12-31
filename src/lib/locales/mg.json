@@ -130,6 +130,7 @@
         "metriquePercentage": "Isa + isan-jato",
         "statutFiltre": "Sivana araka ny sata (tsy voatery)",
         "statutFiltreNone": "Ny sata rehetra",
+        "displayType": "Fomba fampisehoana",
         "submit": "Mamorona",
         "cancel": "Aoka"
       },
@@ -137,6 +138,11 @@
         "permit_travail": "Permis de travail",
         "plan_prevention": "Plan de prévention",
         "intervention": "Intervention"
+      },
+      "displayTypes": {
+        "table": "Tabilao",
+        "bar": "Tsanganana",
+        "pie": "Boribory"
       },
       "dimensions": {
         "processus": "Karazana",
