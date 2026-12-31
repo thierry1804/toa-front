@@ -133,6 +133,12 @@
         "statutFiltre": "Filtrer sur un statut (optionnel)",
         "statutFiltreNone": "Tous les statuts",
         "displayType": "Présentation",
+        "sortOrder": "Tri",
+        "topN": "Limiter aux N premières catégories",
+        "topNPlaceholder": "Ex. 5 (vide = pas de limite)",
+        "topNInvalid": "Doit être un nombre entre 1 et 50",
+        "colorTheme": "Palette de couleurs",
+        "showDataLabels": "Afficher les valeurs sur le graphique",
         "submit": "Créer",
         "submitEdit": "Enregistrer",
         "cancel": "Annuler"
@@ -145,7 +151,22 @@
       "displayTypes": {
         "table": "Tableau",
         "bar": "Barres",
-        "pie": "Camembert"
+        "pie": "Camembert",
+        "line": "Courbe",
+        "area": "Aires",
+        "donut": "Anneau"
+      },
+      "sortOrders": {
+        "valueDesc": "Valeur décroissante",
+        "valueAsc": "Valeur croissante",
+        "labelAsc": "Alphabétique"
+      },
+      "colorThemes": {
+        "default": "Défaut",
+        "ocean": "Océan",
+        "sunset": "Coucher de soleil",
+        "forest": "Forêt",
+        "mono": "Monochrome"
       },
       "errors": {
         "custom_kpi_label_required": "Le nom du KPI est obligatoire",
@@ -153,7 +174,10 @@
         "custom_kpi_invalid_dimension": "Regroupement invalide pour cette source",
         "custom_kpi_invalid_metrique": "Mesure invalide",
         "custom_kpi_invalid_statut": "Statut invalide pour cette source",
-        "custom_kpi_invalid_display_type": "Type de présentation invalide"
+        "custom_kpi_invalid_display_type": "Type de présentation invalide",
+        "custom_kpi_invalid_sort_order": "Tri invalide",
+        "custom_kpi_invalid_color_theme": "Palette de couleurs invalide",
+        "custom_kpi_invalid_top_n": "La limite doit être entre 1 et 50"
       },
       "dimensions": {
         "processus": "Processus",

@@ -14,7 +14,9 @@ const options: CustomKpiOptions = {
     permit_travail: ["BROUILLON", "CLOTURE"],
     plan_prevention: ["VALIDE_HSE"],
   },
-  displayTypes: ["table", "bar", "pie"],
+  displayTypes: ["table", "bar", "pie", "line", "area", "donut"],
+  sortOrders: ["valueDesc", "valueAsc", "labelAsc"],
+  colorThemes: ["default", "ocean", "sunset", "forest", "mono"],
 };
 
 async function type(input: HTMLInputElement, value: string) {
@@ -96,7 +98,89 @@ describe("CustomKpiBuilderForm", () => {
       metrique: "percentage",
       statutFiltre: "CLOTURE",
       displayType: "pie",
+      sortOrder: "valueDesc",
+      topN: null,
+      colorTheme: "default",
+      showDataLabels: false,
     });
+  });
+
+  it("submits the chosen sort order, top N, color theme and data labels", async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined);
+    const { container } = await render(
+      <CustomKpiBuilderForm
+        isOpen
+        onClose={() => {}}
+        options={options}
+        isSubmitting={false}
+        onSubmit={onSubmit}
+      />,
+    );
+
+    const input = container.querySelector("input") as HTMLInputElement;
+    await type(input, "Top 3 par statut");
+
+    const selects = [...container.querySelectorAll("select")] as HTMLSelectElement[];
+    const [, , , , sortOrderSelect] = selects;
+    await choose(sortOrderSelect, "labelAsc");
+
+    const topNInput = container.querySelector('input[type="number"]') as HTMLInputElement;
+    await type(topNInput, "3");
+
+    const forestButton = [...container.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("forest"),
+    )!;
+    await click(forestButton);
+
+    const checkbox = container.querySelector('input[type="checkbox"]') as HTMLInputElement;
+    await act(async () => {
+      checkbox.click();
+    });
+
+    const submitButton = [...container.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("dashboard.customKpi.form.submit"),
+    )!;
+    await click(submitButton);
+
+    expect(onSubmit).toHaveBeenCalledWith({
+      label: "Top 3 par statut",
+      entite: "permit_travail",
+      dimension: "processus",
+      metrique: "count",
+      statutFiltre: null,
+      displayType: "table",
+      sortOrder: "labelAsc",
+      topN: 3,
+      colorTheme: "forest",
+      showDataLabels: true,
+    });
+  });
+
+  it("rejects a top N outside the 1-50 range", async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined);
+    const { container } = await render(
+      <CustomKpiBuilderForm
+        isOpen
+        onClose={() => {}}
+        options={options}
+        isSubmitting={false}
+        onSubmit={onSubmit}
+      />,
+    );
+
+    const input = container.querySelector("input") as HTMLInputElement;
+    await type(input, "Label valide");
+
+    const topNInput = container.querySelector('input[type="number"]') as HTMLInputElement;
+    await type(topNInput, "999");
+
+    const submitButton = [...container.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes("dashboard.customKpi.form.submit"),
+    )!;
+    await click(submitButton);
+
+    expect(container.textContent).toContain("dashboard.customKpi.form.topNInvalid");
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 
   it("shows an explicit error when the label is left blank", async () => {
@@ -130,6 +214,10 @@ describe("CustomKpiBuilderForm", () => {
       metrique: "count" as const,
       statutFiltre: null,
       displayType: "bar" as const,
+      sortOrder: "valueDesc" as const,
+      topN: null,
+      colorTheme: "default" as const,
+      showDataLabels: false,
       createdAt: "2026-01-01T00:00:00+00:00",
     };
     const { container } = await render(
@@ -158,6 +246,10 @@ describe("CustomKpiBuilderForm", () => {
       metrique: "count",
       statutFiltre: null,
       displayType: "bar",
+      sortOrder: "valueDesc",
+      topN: null,
+      colorTheme: "default",
+      showDataLabels: false,
     });
   });
 });

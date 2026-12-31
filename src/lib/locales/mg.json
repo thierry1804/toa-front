@@ -133,6 +133,12 @@
         "statutFiltre": "Sivana araka ny sata (tsy voatery)",
         "statutFiltreNone": "Ny sata rehetra",
         "displayType": "Fomba fampisehoana",
+        "sortOrder": "Filaharana",
+        "topN": "Mamerina amin'ny N voalohany",
+        "topNPlaceholder": "Ohatra: 5 (foana = tsy misy fetra)",
+        "topNInvalid": "Tokony ho isa eo anelanelan'ny 1 sy 50",
+        "colorTheme": "Lokon'ny tsanganana",
+        "showDataLabels": "Asehoy ny sanda eo amin'ny tsanganana",
         "submit": "Mamorona",
         "submitEdit": "Tehirizo",
         "cancel": "Aoka"
@@ -145,7 +151,22 @@
       "displayTypes": {
         "table": "Tabilao",
         "bar": "Tsanganana",
-        "pie": "Boribory"
+        "pie": "Boribory",
+        "line": "Tsipika",
+        "area": "Faritra",
+        "donut": "Peratra"
+      },
+      "sortOrders": {
+        "valueDesc": "Sanda midina",
+        "valueAsc": "Sanda miakatra",
+        "labelAsc": "Alfabetika"
+      },
+      "colorThemes": {
+        "default": "Tsotra",
+        "ocean": "Ranomasina",
+        "sunset": "Masoandro milentika",
+        "forest": "Ala",
+        "mono": "Lokon-tokana"
       },
       "errors": {
         "custom_kpi_label_required": "Takiana ny anaran'ny KPI",
@@ -153,7 +174,10 @@
         "custom_kpi_invalid_dimension": "Vondrona tsy mety amin'ity loharanon-kevitra ity",
         "custom_kpi_invalid_metrique": "Fandrefesana tsy mety",
         "custom_kpi_invalid_statut": "Sata tsy mety amin'ity loharanon-kevitra ity",
-        "custom_kpi_invalid_display_type": "Fomba fampisehoana tsy mety"
+        "custom_kpi_invalid_display_type": "Fomba fampisehoana tsy mety",
+        "custom_kpi_invalid_sort_order": "Filaharana tsy mety",
+        "custom_kpi_invalid_color_theme": "Lokon'ny tsanganana tsy mety",
+        "custom_kpi_invalid_top_n": "Tokony ho eo anelanelan'ny 1 sy 50 ny fetra"
       },
       "dimensions": {
         "processus": "Karazana",

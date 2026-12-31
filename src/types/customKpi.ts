@@ -1,4 +1,6 @@
-export type CustomKpiDisplayType = 'table' | 'bar' | 'pie'
+export type CustomKpiDisplayType = 'table' | 'bar' | 'pie' | 'line' | 'area' | 'donut'
+export type CustomKpiSortOrder = 'valueDesc' | 'valueAsc' | 'labelAsc'
+export type CustomKpiColorTheme = 'default' | 'ocean' | 'sunset' | 'forest' | 'mono'
 
 export interface CustomKpiDefinition {
   id: string
@@ -8,6 +10,10 @@ export interface CustomKpiDefinition {
   metrique: 'count' | 'percentage'
   statutFiltre: string | null
   displayType: CustomKpiDisplayType
+  sortOrder: CustomKpiSortOrder
+  topN: number | null
+  colorTheme: CustomKpiColorTheme
+  showDataLabels: boolean
   createdAt: string
 }
 
@@ -16,6 +22,8 @@ export interface CustomKpiOptions {
   dimensions: Record<string, string[]>
   statuts: Record<string, string[]>
   displayTypes: CustomKpiDisplayType[]
+  sortOrders: CustomKpiSortOrder[]
+  colorThemes: CustomKpiColorTheme[]
 }
 
 export interface CustomKpiRow {
@@ -36,4 +44,8 @@ export interface CustomKpiCreate {
   metrique: 'count' | 'percentage'
   statutFiltre?: string | null
   displayType: CustomKpiDisplayType
+  sortOrder: CustomKpiSortOrder
+  topN: number | null
+  colorTheme: CustomKpiColorTheme
+  showDataLabels: boolean
 }
