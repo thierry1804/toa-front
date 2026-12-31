@@ -13,6 +13,7 @@ export function CustomKpiSection({ enabled }: { enabled: boolean }) {
   const { data: options } = useCustomKpiOptions(enabled);
   const { definitions, create, update, remove } = useCustomKpis(enabled);
   const [formOpen, setFormOpen] = useState(false);
+  const [formKey, setFormKey] = useState(0);
   const [editTarget, setEditTarget] = useState<CustomKpiDefinition | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<CustomKpiDefinition | null>(null);
 
@@ -26,6 +27,7 @@ export function CustomKpiSection({ enabled }: { enabled: boolean }) {
           size="sm"
           onClick={() => {
             setEditTarget(null);
+            setFormKey((k) => k + 1);
             setFormOpen(true);
           }}
         >
@@ -44,6 +46,7 @@ export function CustomKpiSection({ enabled }: { enabled: boolean }) {
               definition={def}
               onEdit={(d) => {
                 setEditTarget(d);
+                setFormKey((k) => k + 1);
                 setFormOpen(true);
               }}
               onDelete={setDeleteTarget}
@@ -54,7 +57,7 @@ export function CustomKpiSection({ enabled }: { enabled: boolean }) {
 
       {options && (
         <CustomKpiBuilderForm
-          key={editTarget?.id ?? "new"}
+          key={formKey}
           isOpen={formOpen}
           onClose={() => setFormOpen(false)}
           options={options}

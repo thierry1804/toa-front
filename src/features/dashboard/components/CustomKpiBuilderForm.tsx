@@ -52,8 +52,6 @@ export function CustomKpiBuilderForm({
 
   function handleClose() {
     if (isSubmitting) return;
-    setLabel("");
-    setError(null);
     onClose();
   }
 
